@@ -1,0 +1,23 @@
+-- =============================================================================
+-- Simulation ground truth (evaluation only).
+--
+-- Written by the fault injector, read ONLY by the eval harness. DQ-RCA must
+-- never read this schema: doing so would leak the expected answer into the
+-- diagnosis. Kept in a separate schema to make that boundary explicit.
+-- =============================================================================
+
+CREATE SCHEMA IF NOT EXISTS sim;
+
+CREATE TABLE sim.injected_faults (
+    scenario_id      text        NOT NULL,
+    seed             integer     NOT NULL,
+    batch_id         text        NOT NULL,
+    fault            text        NOT NULL,
+    target_dataset   text        NOT NULL,
+    params           jsonb       NOT NULL DEFAULT '{}'::jsonb,
+    expected_origin  text        NOT NULL,
+    expected_cause   text        NOT NULL,
+    causal_change_id text,
+    injected_at      timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (scenario_id, seed, batch_id)
+);

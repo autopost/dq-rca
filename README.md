@@ -1,0 +1,47 @@
+# DQ-RCA — Root-Cause Analysis for Data-Quality Incidents
+
+An agentic system that watches a data pipeline, detects data-quality incidents
+(anomalies, schema drift, volume and freshness problems), diagnoses the probable root
+cause, and proposes remediations with explanations a human can review.
+
+Detection is deterministic statistics over table profiles. LLM agents (orchestrated with
+LangGraph) do what statistics cannot: reason over lineage, runs and recent changes to find
+*why* something broke, and propose *how* to fix it, grounded in cited evidence.
+
+> **Status: under construction.** The architecture-first README with diagrams lands once
+> the agent graph is in place. Until then, the design is documented in:
+>
+> - [docs/adr/](docs/adr/README.md): architecture decision records
+> - [docs/integration.md](docs/integration.md): what DQ-RCA needs from a host platform
+> - [docs/evaluation.md](docs/evaluation.md): testing and evaluation strategy
+
+## Development
+
+Requires Python 3.12+, [uv](https://docs.astral.sh/uv/) and Docker.
+
+```bash
+make install   # dependencies
+make up        # PostgreSQL with schema from sql/
+make check     # lint, type check, unit tests
+```
+
+## Repository layout
+
+```
+config/            catalog.yaml (owners, tiers, data contracts)
+sql/               schema, split by owner: pipeline, meta, state, simulation
+src/dq_rca/
+  domain/          Pydantic contracts shared by all components; no I/O
+  ports/           interfaces to the outside world
+  adapters/        port implementations (Postgres, YAML, native runner, ...)
+  generator/       synthetic pipeline and fault injection
+  profiling/       table profiles from aggregate SQL
+  detection/       Monitor: declared and learned checks
+  classification/  Anomaly-Classifier: correlation over lineage, severity
+  agents/          Root-Cause-Diagnoser, Remediation-Proposer
+  graph/           LangGraph orchestration
+  reporting/       incident reports
+  evaluation/      eval harness
+tests/             unit, graph and integration tests
+docs/              ADRs, integration and evaluation guides
+```

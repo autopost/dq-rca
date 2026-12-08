@@ -1,0 +1,23 @@
+# Single PostgreSQL instance for the local demo (ADR-0001).
+# In a real deployment the observed warehouse and DQ-RCA's own store are separate
+# databases; here they share one instance and are separated by schema.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dq_rca
+      POSTGRES_PASSWORD: dq_rca
+      POSTGRES_DB: dq_rca
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dq_rca -d dq_rca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

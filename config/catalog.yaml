@@ -1,0 +1,90 @@
+# Declared metadata for the simulated e-commerce pipeline.
+#
+# Intent, not observation: owners, tiers and data contracts. Lineage is NOT declared
+# here; it is derived from runtime run events (ADR-0008).
+
+datasets:
+
+  # --- External sources: appear in lineage, not profiled ---------------------
+  src.orders_service:
+    kind: source
+    owner: team-orders
+    tier: tier-3
+    description: Order management service (operational system).
+
+  src.payments_api:
+    kind: source
+    owner: team-payments
+    tier: tier-3
+    description: Payment provider integration.
+
+  # --- Raw: landed as-is -------------------------------------------------------
+  raw.orders:
+    owner: team-data-platform
+    tier: tier-3
+    batch: { time_column: loaded_at, grain: 1h }
+    contract:
+      freshness_sla: 2h
+      columns:
+        order_id:    { type: text,      nullable: false, unique: true }
+        customer_id: { type: text,      nullable: false }
+        country:     { type: text,      nullable: false }
+        amount:      { type: numeric,   nullable: false, min: 0, max: 10000 }
+        currency:    { type: text,      nullable: false }
+        created_at:  { type: timestamptz, nullable: false }
+
+  raw.payments:
+    owner: team-data-platform
+    tier: tier-3
+    batch: { time_column: loaded_at, grain: 1h }
+    contract:
+      freshness_sla: 2h
+      columns:
+        payment_id: { type: text,    nullable: false, unique: true }
+        order_id:   { type: text,    nullable: false }
+        amount:     { type: numeric, nullable: false, min: 0, max: 10000 }
+        method:     { type: text }
+        status:     { type: text,    nullable: false }
+
+  # --- Staging -----------------------------------------------------------------
+  staging.orders_enriched:
+    owner: team-data-platform
+    tier: tier-3
+    batch: { time_column: loaded_at, grain: 1h }
+    contract:
+      freshness_sla: 3h
+      columns:
+        order_id:       { type: text,    nullable: false, unique: true }
+        customer_id:    { type: text,    nullable: false }
+        country:        { type: text,    nullable: false }
+        order_amount:   { type: numeric, nullable: false, min: 0, max: 10000 }
+        paid_amount:    { type: numeric, min: 0, max: 10000, max_null_rate: 0.05 }
+        payment_status: { type: text,    max_null_rate: 0.05 }
+
+  # --- Marts -------------------------------------------------------------------
+  mart.daily_revenue:
+    owner: team-finance-analytics
+    tier: tier-1
+    description: Feeds the CFO revenue dashboard and financial reporting.
+    batch: { time_column: loaded_at, grain: 1h }
+    contract:
+      freshness_sla: 4h
+      columns:
+        revenue_date:  { type: date,    nullable: false }
+        country:       { type: text,    nullable: false }
+        gross_revenue: { type: numeric, nullable: false, min: 0 }
+        order_count:   { type: integer, nullable: false, min: 0 }
+
+  mart.customer_segments:
+    owner: team-marketing-analytics
+    tier: tier-2
+    pii: true
+    description: Customer segmentation for campaigns. Contains customer identifiers.
+    batch: { time_column: loaded_at, grain: 1h }
+    contract:
+      freshness_sla: 6h
+      columns:
+        customer_id:    { type: text,    nullable: false, unique: true }
+        segment:        { type: text,    nullable: false }
+        lifetime_value: { type: numeric, min: 0 }
+        order_count:    { type: integer, min: 0 }

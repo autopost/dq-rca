@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy
+      - name: Unit and graph tests
+        run: uv run pytest -m "not integration"
+
+  schema:
+    # Applies sql/*.sql to a clean PostgreSQL in the same order as docker-entrypoint-initdb.d.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: dq_rca
+          POSTGRES_PASSWORD: dq_rca
+          POSTGRES_DB: dq_rca
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dq_rca -d dq_rca"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Apply schema
+        env:
+          PGPASSWORD: dq_rca
+        run: |
+          for f in sql/*.sql; do
+            echo "applying $f"
+            psql -h localhost -U dq_rca -d dq_rca -v ON_ERROR_STOP=1 -f "$f"
+          done
