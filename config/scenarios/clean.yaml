@@ -1,0 +1,9 @@
+id: clean
+description: >
+  Control scenario: no fault, the same routine change noise. Any incident raised here is
+  a false positive.
+at_batch: { randint: [28, 33] }
+distractors:
+  - { kind: deploy, target: src.orders_service, offset: 0, description: "Release {version}: order confirmation emails" }
+expected:
+  cause: none

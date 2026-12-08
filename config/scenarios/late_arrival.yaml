@@ -1,0 +1,15 @@
+id: late_arrival
+description: >
+  One source delivers a batch hours late. Downstream jobs run on schedule without it: the
+  freshness SLA is violated and the staging join sees the batch as incomplete.
+at_batch: { randint: [28, 33] }
+inject:
+  fault: delay_load
+  target: { choice: [raw.orders, raw.payments] }
+  params:
+    delay_hours: { uniform: [2.5, 4.0] }
+distractors:
+  - { kind: infra_change, target: warehouse, offset: 0, description: Connection pooler restarted }
+  - { kind: deploy, target: build_daily_revenue, offset: 0, description: "Release {version}: rename CTE" }
+expected:
+  cause: upstream_delay

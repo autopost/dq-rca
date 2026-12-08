@@ -111,32 +111,40 @@ layers above do not already cover.
 ```yaml
 # config/scenarios/column_rename.yaml
 id: column_rename
+at_batch: { randint: [28, 33] }          # onset varies per seed
 inject:
-  at_batch: 31
   fault: rename_column
-  target: raw.orders
-  params: { from: customer_id, to: "{random: [cust_id, customer_ref, client_id]}" }
-  change_event: { kind: deploy, service: orders_service, version: v2.3 }
+  target: raw.orders                     # the target is the expected origin
+  params:
+    from: customer_id
+    to: { choice: [cust_id, customer_ref, client_id] }
+  change_event:                          # the causal change
+    kind: deploy
+    target: src.orders_service
+    description: "Release {version}: customer API v2 rollout"
 
-distractors:                         # red herrings in the change log
-  - { kind: deploy, service: payments_api, at_batch: 31 }
-  - { kind: config_change, target: bi.revenue_dashboard, at_batch: 30 }
+distractors:                             # red herrings, placed relative to the onset
+  - { kind: deploy, target: src.payments_api, offset: 0, description: "Release {version}: 3DS flow update" }
+  - { kind: config_change, target: bi.revenue_dashboard, offset: -1, description: Revenue dashboard filters reworked }
 
 expected:
-  origin_dataset: raw.orders
-  cause: UPSTREAM_SCHEMA_CHANGE
-  causal_change: deploy:orders_service:v2.3
+  cause: upstream_schema_change
 ```
+
+`dq-rca sim run <scenario> --seed N` resolves the random values, runs the pipeline and
+writes the ground truth (origin, cause, causal change id) to `sim.injected_faults`.
+Routine change noise is generated across the whole run on top of the planted
+distractors. How faults are injected is described in ADR-0016.
 
 | Scenario | Symptom | True cause |
 |---|---|---|
-| `column_rename` | schema drift in raw, 100% null downstream | upstream service deploy |
-| `unit_change` | `amount` ×100, range violation | API version switched cents/dollars |
-| `partner_feed_outage` | volume −30%, `country` distribution shift | regional source down |
-| `duplicate_load` | volume ×2 | job re-run |
-| `late_arrival` | freshness SLA violated | upstream delay |
-| `partial_null_bug` | null rate 0.1% → 15% in one column | mapping bug after transformation deploy |
-| `clean` | none (control) | none |
+| `column_rename` | new column in `raw.orders`, `customer_id` 100% null downstream, `customer_segments` empty | upstream service deploy |
+| `unit_change` | `raw.payments.amount` ×100, revenue ×100 downstream; schema unchanged | API release switched euros to cents |
+| `partner_feed_outage` | volume −15…30% for 1–3 batches, one region missing; payments still arrive | regional partner feed down (no change event) |
+| `duplicate_load` | volume ×2 and duplicate keys in one raw table, propagated to staging | load re-run without dedup |
+| `late_arrival` | load 2.5–4 h late; staging batch empty or without payments | upstream delay |
+| `partial_null_bug` | null rate +10…20 pp in one staging column; raw is clean | mapping bug in a transformation release |
+| `clean` | none (control; same change noise) | none |
 
 **Anti-overfitting measures:**
 

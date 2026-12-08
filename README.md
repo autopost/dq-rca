@@ -23,12 +23,20 @@ Requires Python 3.12+, [uv](https://docs.astral.sh/uv/) and Docker.
 make install   # dependencies
 make up        # PostgreSQL with schema from sql/
 make check     # lint, type check, unit tests
+make test-integration                     # simulated pipeline end to end (needs `make up`)
+```
+
+Run the simulated pipeline with one injected fault:
+
+```bash
+uv run dq-rca sim list                    # scenarios and their true causes
+uv run dq-rca sim run unit_change --seed 2
 ```
 
 ## Repository layout
 
 ```
-config/            catalog.yaml (owners, tiers, data contracts)
+config/            catalog.yaml (owners, tiers, data contracts), scenarios/ (fault injection)
 sql/               schema, split by owner: pipeline, meta, state, simulation
 src/dq_rca/
   domain/          Pydantic contracts shared by all components; no I/O

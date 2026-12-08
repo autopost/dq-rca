@@ -23,8 +23,9 @@ jobs:
       - name: Unit and graph tests
         run: uv run pytest -m "not integration"
 
-  schema:
-    # Applies sql/*.sql to a clean PostgreSQL in the same order as docker-entrypoint-initdb.d.
+  integration:
+    # Applies sql/*.sql to a clean PostgreSQL in the same order as docker-entrypoint-initdb.d,
+    # then runs the integration tests (simulated pipeline end to end).
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -47,3 +48,11 @@ jobs:
             echo "applying $f"
             psql -h localhost -U dq_rca -d dq_rca -v ON_ERROR_STOP=1 -f "$f"
           done
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - name: Integration tests
+        env:
+          DQ_RCA_DATABASE_URL: postgresql://dq_rca:dq_rca@localhost:5432/dq_rca
+        run: uv run pytest -m integration

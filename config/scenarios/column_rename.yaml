@@ -1,0 +1,20 @@
+id: column_rename
+description: >
+  orders_service renames customer_id in its payload. The loader lands the new field as a
+  new column; customer_id is empty from the onset on, in raw and downstream.
+at_batch: { randint: [28, 33] }
+inject:
+  fault: rename_column
+  target: raw.orders
+  params:
+    from: customer_id
+    to: { choice: [cust_id, customer_ref, client_id] }
+  change_event:
+    kind: deploy
+    target: src.orders_service
+    description: "Release {version}: customer API v2 rollout"
+distractors:
+  - { kind: deploy, target: src.payments_api, offset: 0, description: "Release {version}: 3DS flow update" }
+  - { kind: config_change, target: bi.revenue_dashboard, offset: -1, description: Revenue dashboard filters reworked }
+expected:
+  cause: upstream_schema_change

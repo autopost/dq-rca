@@ -1,4 +1,4 @@
-.PHONY: install up down db-reset lint fmt typecheck test test-integration check
+.PHONY: install up down db-reset sim lint fmt typecheck test test-integration check
 
 install:            ## Install runtime and dev dependencies
 	uv sync
@@ -12,6 +12,11 @@ down:               ## Stop PostgreSQL (data volume is kept)
 db-reset:           ## Drop the data volume and re-create the schema
 	docker compose down -v
 	docker compose up -d --wait
+
+SCENARIO ?= column_rename
+SEED ?= 1
+sim:                ## Run one scenario: make sim SCENARIO=unit_change SEED=2
+	uv run dq-rca sim run $(SCENARIO) --seed $(SEED)
 
 lint:
 	uv run ruff check .

@@ -1,0 +1,20 @@
+id: unit_change
+description: >
+  payments_api starts sending amounts in cents instead of euros. The schema is unchanged;
+  values are 100x larger in raw.payments, staging paid_amount and mart revenue.
+at_batch: { randint: [28, 33] }
+inject:
+  fault: scale_field
+  target: raw.payments
+  params:
+    field: amount
+    factor: 100
+  change_event:
+    kind: deploy
+    target: src.payments_api
+    description: "Release {version}: migrate to provider API v3"
+distractors:
+  - { kind: deploy, target: build_daily_revenue, offset: 0, description: "Release {version}: add country index hint" }
+  - { kind: infra_change, target: warehouse, offset: -1, description: Storage volume resized }
+expected:
+  cause: semantic_change

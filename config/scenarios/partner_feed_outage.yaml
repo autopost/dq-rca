@@ -1,0 +1,17 @@
+id: partner_feed_outage
+description: >
+  A regional partner feed of orders_service is down for one to three batches. Orders from
+  that region are not delivered; their payments still arrive. Volume drops and the country
+  mix shifts. No change event: outages are not deployments.
+at_batch: { randint: [28, 33] }
+inject:
+  fault: drop_region
+  target: raw.orders
+  params:
+    region: { choice: [north_america, uk_ireland, dach, western_europe, central_eastern_europe] }
+    duration: { randint: [1, 3] }
+distractors:
+  - { kind: deploy, target: src.orders_service, offset: -1, description: "Release {version}: order history pagination" }
+  - { kind: config_change, target: src.payments_api, offset: 0, description: Fraud score threshold adjusted }
+expected:
+  cause: upstream_outage

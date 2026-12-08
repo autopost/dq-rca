@@ -1,0 +1,20 @@
+id: partial_null_bug
+description: >
+  A release of build_orders_enriched loses one column for a share of the rows. Raw data
+  is clean; the null rate jumps in staging and the defect propagates to the marts.
+at_batch: { randint: [28, 33] }
+inject:
+  fault: nullify_column
+  target: staging.orders_enriched
+  params:
+    column: { choice: [country, payment_status] }
+    rate: { uniform: [0.10, 0.20] }
+  change_event:
+    kind: deploy
+    target: build_orders_enriched
+    description: "Release {version}: refactor enrichment mapping"
+distractors:
+  - { kind: deploy, target: src.orders_service, offset: 0, description: "Release {version}: promo code support" }
+  - { kind: deploy, target: build_customer_segments, offset: 0, description: "Release {version}: segment thresholds as constants" }
+expected:
+  cause: transformation_bug

@@ -1,0 +1,13 @@
+id: duplicate_load
+description: >
+  An operator re-runs the load of one batch without deduplication. Row counts double in
+  the raw table; duplicates propagate through the join to staging and marts.
+at_batch: { randint: [28, 33] }
+inject:
+  fault: rerun_load
+  target: { choice: [raw.orders, raw.payments] }
+distractors:
+  - { kind: infra_change, target: scheduler, offset: 0, description: Scheduler restarted after node rotation }
+  - { kind: deploy, target: build_orders_enriched, offset: -1, description: "Release {version}: column comments" }
+expected:
+  cause: duplicate_load

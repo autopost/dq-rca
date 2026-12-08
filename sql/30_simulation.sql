@@ -13,11 +13,12 @@ CREATE TABLE sim.injected_faults (
     seed             integer     NOT NULL,
     batch_id         text        NOT NULL,
     fault            text        NOT NULL,
-    target_dataset   text        NOT NULL,
+    target_dataset   text,
     params           jsonb       NOT NULL DEFAULT '{}'::jsonb,
-    expected_origin  text        NOT NULL,
+    expected_origin  text,
     expected_cause   text        NOT NULL,
     causal_change_id text,
     injected_at      timestamptz NOT NULL DEFAULT now(),
+    CHECK ((fault = 'none') = (target_dataset IS NULL)),
     PRIMARY KEY (scenario_id, seed, batch_id)
 );
