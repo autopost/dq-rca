@@ -20,3 +20,4 @@ record that supersedes the old one.
 | [0012](0012-metrics-first-detection.md) | Metrics-first detection; no row data to the LLM | Accepted |
 | [0013](0013-propose-never-apply.md) | Propose, never apply; bounded agent loops | Accepted |
 | [0014](0014-domain-independent-of-orchestrator.md) | Domain contracts independent of the orchestrator | Accepted |
+| [0015](0015-catalog-discovered-vs-declared.md) | Catalog: discover facts, declare only intent; defaults for undeclared datasets | Accepted |

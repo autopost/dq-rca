@@ -3,6 +3,10 @@
 The catalog holds owners, criticality tiers and data contracts. It is versioned with the
 code and reviewed like code. Observed metadata (runs, lineage, changes) lives elsewhere;
 see ``domain.runs`` and ADR-0008.
+
+Declaration is optional per dataset: an undeclared dataset gets the catalog defaults and is
+still monitored by learned checks (ADR-0015). Only consumer-facing datasets need a tier;
+upstream datasets inherit criticality through the effective tier.
 """
 
 from collections.abc import Iterable, Iterator
@@ -90,15 +94,31 @@ class DatasetSpec(DomainModel):
         return self
 
 
+class DatasetDefaults(DomainModel):
+    """Spec applied to datasets that are observed but not declared (ADR-0015)."""
+
+    owner: str = "unassigned"
+    tier: Tier = Tier.TIER_3
+    batch: BatchSpec | None = BatchSpec(time_column="loaded_at", grain="1h")
+
+
 class Catalog(DomainModel):
-    datasets: dict[str, DatasetSpec]
+    defaults: DatasetDefaults = Field(default_factory=DatasetDefaults)
+    datasets: dict[str, DatasetSpec] = Field(default_factory=dict)
+
+    def is_declared(self, dataset: str) -> bool:
+        return dataset in self.datasets
 
     def spec(self, dataset: str) -> DatasetSpec:
-        try:
-            return self.datasets[dataset]
-        except KeyError:
-            raise KeyError(f"dataset {dataset!r} is not declared in the catalog") from None
+        """Declared spec, or one built from the defaults: no contract, learned checks only."""
+        declared = self.datasets.get(dataset)
+        if declared is not None:
+            return declared
+        return DatasetSpec(
+            owner=self.defaults.owner, tier=self.defaults.tier, batch=self.defaults.batch
+        )
 
     def tables(self) -> Iterator[str]:
-        """Names of all profiled datasets."""
+        """Names of declared profiled datasets. Undeclared ones are discovered from the
+        warehouse or from run events, not listed here."""
         return (name for name, spec in self.datasets.items() if spec.kind is DatasetKind.TABLE)

@@ -5,7 +5,15 @@ import pytest
 from pydantic import ValidationError
 
 from dq_rca.adapters.catalog.yaml_catalog import YamlCatalogSource
-from dq_rca.domain import BatchSpec, ColumnContract, DatasetKind, DatasetSpec, Tier
+from dq_rca.domain import (
+    BatchSpec,
+    Catalog,
+    ColumnContract,
+    DatasetDefaults,
+    DatasetKind,
+    DatasetSpec,
+    Tier,
+)
 
 
 def test_most_critical_tier() -> None:
@@ -51,7 +59,26 @@ def test_repository_catalog_is_valid(repo_root: Path) -> None:
     assert all(catalog.spec(name).contract is not None for name in catalog.tables())
 
 
-def test_unknown_dataset_has_clear_error(repo_root: Path) -> None:
-    catalog = YamlCatalogSource(repo_root / "config" / "catalog.yaml").load()
-    with pytest.raises(KeyError, match="not declared"):
-        catalog.spec("raw.nope")
+def test_undeclared_dataset_gets_defaults() -> None:
+    catalog = Catalog()
+    spec = catalog.spec("raw.undeclared")
+
+    assert not catalog.is_declared("raw.undeclared")
+    assert (spec.owner, spec.tier, spec.contract) == ("unassigned", Tier.TIER_3, None)
+    assert spec.batch == BatchSpec(time_column="loaded_at", grain="1h")
+
+
+def test_defaults_are_configurable() -> None:
+    catalog = Catalog.model_validate(
+        {"defaults": {"owner": "team-data-platform", "tier": "tier-2", "batch": None}}
+    )
+    spec = catalog.spec("raw.undeclared")
+
+    assert (spec.owner, spec.tier, spec.batch) == ("team-data-platform", Tier.TIER_2, None)
+
+
+def test_declared_spec_wins_over_defaults() -> None:
+    declared = DatasetSpec(owner="team-finance", tier=Tier.TIER_1)
+    catalog = Catalog(defaults=DatasetDefaults(), datasets={"mart.x": declared})
+
+    assert catalog.spec("mart.x") is declared

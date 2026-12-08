@@ -2,6 +2,14 @@
 #
 # Intent, not observation: owners, tiers and data contracts. Lineage is NOT declared
 # here; it is derived from runtime run events (ADR-0008).
+#
+# Declaring a dataset is optional. Undeclared datasets get `defaults` and are monitored
+# by learned checks only; only consumer-facing datasets need a tier (ADR-0015).
+
+defaults:
+  owner: unassigned
+  tier: tier-3
+  batch: { time_column: loaded_at, grain: 1h }
 
 datasets:
 

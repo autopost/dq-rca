@@ -124,6 +124,28 @@ datasets:
         amount:      { type: numeric, min: 0, max: 10000 }
 ```
 
+### Scaling the catalog
+
+The demo catalog is a hand-written YAML file. On a large platform, most of it should
+not be written by hand (ADR-0015):
+
+| Metadata | Where it comes from | Written by hand? |
+|---|---|---|
+| Datasets, columns, types | Warehouse `information_schema`, profiler | No |
+| Lineage | Run events (OpenLineage, dbt artifacts) | No |
+| Owners | Existing catalog, dbt `meta`, code ownership | Usually not |
+| Tier, SLA, contracts, PII | Data contracts next to the producer's code, or catalog tags | Yes, for consumer-facing datasets only |
+
+- **Declaration is optional.** An undeclared dataset gets the catalog `defaults`
+  (owner `unassigned`, tier-3, `loaded_at` batches, no contract) and is still monitored
+  by learned checks.
+- **Tier the consumer edge.** Tag marts, dashboards and ML features; upstream datasets
+  inherit criticality through the effective tier.
+- **Reuse the existing catalog.** `CatalogSource` is a port: read DataHub, OpenMetadata
+  or dbt `schema.yml` instead of maintaining a second copy.
+- **Stretch:** `dq-rca catalog suggest` drafts contracts from learned baselines for the
+  owning team to review.
+
 ---
 
 ## 3. Triggers
@@ -172,7 +194,7 @@ without OpenLineage support.
 ## 6. Integration checklist
 
 - [ ] **L0:** read-only warehouse role created; DQ-RCA store provisioned
-- [ ] **L0:** catalog entries for key tables: owner, tier, batch time column, contract
+- [ ] **L0:** catalog `defaults` set; entries for consumer-facing tables: owner, tier, contract
 - [ ] **L0:** timer trigger scheduled (freshness cadence ≤ smallest SLA)
 - [ ] **L1:** OpenLineage enabled in the orchestrator (Airflow provider / `dbt-ol`)
 - [ ] **L1:** `RunEventSource` configured; event trigger enabled
