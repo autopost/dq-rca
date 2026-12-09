@@ -11,11 +11,12 @@ from collections.abc import Sequence
 from datetime import date, datetime
 from decimal import Decimal
 
-from psycopg import Connection, sql
+import psycopg
+from psycopg import Connection, Rollback, sql
 from pydantic import JsonValue
 
 from dq_rca.domain import BatchRef, ColumnProfile, ColumnSchema, DatasetProfile, DatasetSpec
-from dq_rca.ports import Clock
+from dq_rca.ports import Clock, ExplainResult
 
 NUMERIC_TYPES = frozenset({"smallint", "integer", "bigint", "numeric", "real", "double precision"})
 TEXT_TYPES = frozenset({"text", "character varying", "character"})
@@ -204,3 +205,41 @@ def _plain(value: object) -> JsonValue:
     if isinstance(value, date | datetime):
         return value.isoformat()
     return str(value)
+
+
+class PostgresSqlValidator:
+    """``SqlValidator`` for PostgreSQL: ``EXPLAIN`` in a read-only transaction, rolled back.
+
+    ``EXPLAIN`` without ``ANALYZE`` plans a statement without running it, and Postgres
+    accepts it for INSERT, UPDATE and DELETE in a read-only transaction while refusing
+    to execute them. So even a statement that slipped past the policy check could not
+    change data. Needs an autocommit connection, so the transaction is our own.
+    """
+
+    def __init__(self, conn: Connection, *, timeout: str = "5s") -> None:
+        self._conn = conn
+        self._timeout = timeout
+
+    def explain(self, statement: str) -> ExplainResult:
+        try:
+            with self._conn.transaction():
+                self._conn.execute("SET TRANSACTION READ ONLY")
+                self._conn.execute(
+                    sql.SQL("SET LOCAL statement_timeout = {}").format(sql.Literal(self._timeout))
+                )
+                rows = self._conn.execute(
+                    sql.SQL("EXPLAIN (VERBOSE) ") + sql.SQL(statement)
+                ).fetchall()
+                raise Rollback()
+        except Rollback:
+            pass
+        except psycopg.Error as error:
+            return ExplainResult(error=_database_error(error))
+        return ExplainResult(plan=[str(row[0]) for row in rows])
+
+
+def _database_error(error: psycopg.Error) -> str:
+    message = error.diag.message_primary or str(error).strip().splitlines()[0]
+    if error.diag.message_hint:
+        message += f" (hint: {error.diag.message_hint})"
+    return message

@@ -195,6 +195,28 @@ class PostgresStateStore:
             (_json(report), report.incident.incident_id),
         )
 
+    # --- Not part of the port: read-side queries for the CLI ------------------------
+
+    def incidents_with_reports(self) -> list[tuple[Incident, datetime, IncidentReport | None]]:
+        """Every incident, oldest first, with when it opened and its latest report."""
+        rows = self._conn.execute(
+            "SELECT incident, opened_at, report FROM dq.incidents ORDER BY opened_at, incident_id"
+        ).fetchall()
+        return [
+            (
+                Incident.model_validate(incident),
+                opened_at,
+                IncidentReport.model_validate(report) if report is not None else None,
+            )
+            for incident, opened_at, report in rows
+        ]
+
+    def report(self, incident_id: str) -> IncidentReport | None:
+        row = self._conn.execute(
+            "SELECT report FROM dq.incidents WHERE incident_id = %s", (incident_id,)
+        ).fetchone()
+        return IncidentReport.model_validate(row[0]) if row and row[0] is not None else None
+
 
 def _json(model: BaseModel) -> Jsonb:
     return Jsonb(model.model_dump(mode="json"))

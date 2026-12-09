@@ -6,7 +6,14 @@ thread from its Postgres checkpoint.
 
 import typer
 
-from dq_rca.domain import HumanRequest
+from dq_rca.domain import HumanRequest, HumanRequestKind
+
+
+def resume_hint(request: HumanRequest) -> str:
+    command = f"dq-rca resume '{request.incident_id}'"
+    if request.kind is HumanRequestKind.APPROVAL:
+        return f'{command} --approve   or   {command} --reject "why"'
+    return f'{command} --answer "..."'
 
 
 class ConsoleHumanGate:
@@ -14,7 +21,7 @@ class ConsoleHumanGate:
         typer.echo(
             f"[{request.kind.value}] incident {request.incident_id} is waiting for a human:\n"
             f"  {request.question}\n"
-            f'  answer with: dq-rca resume {request.incident_id} --answer "..."'
+            f"  {resume_hint(request)}"
         )
 
 

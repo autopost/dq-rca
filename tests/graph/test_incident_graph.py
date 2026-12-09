@@ -103,7 +103,7 @@ def run_graph(
         sources=PrefetchSources(store=store(), catalog=Catalog(), clock=ManualClock(NOW)),
         gate=gate,
         sink=sink,
-        config=config or AgentConfig(),
+        config=config or AgentConfig(propose=False),
     )
     graph = build_incident_graph(deps, InMemorySaver())
     start: IncidentState = {"incident": incident(level)}
@@ -188,14 +188,16 @@ def test_tool_budget_is_enforced_by_the_graph() -> None:
             tool_call("get_profile_history", dataset="raw.orders"),
             submit(hypotheses=[hypothesis()]),
         ],
-        config=AgentConfig(tool_budget=1),
+        config=AgentConfig(tool_budget=1, propose=False),
     )
     assert result["tool_calls"] == 1
     assert model.bound_tools[1] == ["submit_diagnosis"]
 
 
 def test_k0_is_context_stuffing() -> None:
-    _, model, *_ = run_graph([submit(hypotheses=[hypothesis()])], config=AgentConfig(tool_budget=0))
+    _, model, *_ = run_graph(
+        [submit(hypotheses=[hypothesis()])], config=AgentConfig(tool_budget=0, propose=False)
+    )
     assert model.bound_tools[0] == ["submit_diagnosis"]
 
 
@@ -248,3 +250,15 @@ def test_low_confidence_asks_a_human_once_and_resumes() -> None:
 def test_change_relation(target: str, relation: str) -> None:
     lineage = store().lineage()
     assert change_relation(target, "raw.orders", lineage) == relation
+
+
+def test_tools_accept_run_ids_as_the_model_sees_them() -> None:
+    # A real model passed `run:<id>` (the evidence id) to compare_schemas.
+    result, *_ = run_graph(
+        [
+            tool_call("compare_schemas", run_a="run:run-30", run_b="run-31"),
+            submit(hypotheses=[hypothesis("upstream_schema_change", 0.9, FINDING)]),
+        ]
+    )
+    [diff] = [e for e in result["evidence"] if e.startswith("schema_diff:")]
+    assert "removed customer_id" in result["evidence"][diff].summary

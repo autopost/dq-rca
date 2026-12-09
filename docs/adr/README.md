@@ -25,3 +25,4 @@ record that supersedes the old one.
 | [0017](0017-batch-watermarks-and-lockstep-evaluation.md) | Batch watermarks; lockstep evaluation on one clock | Accepted |
 | [0018](0018-learned-checks-and-incident-lifecycle.md) | Learned checks, tuned thresholds, persistent-incident deduplication | Accepted |
 | [0019](0019-incident-graph-per-thread.md) | One incident graph thread per incident; enforced tool budget; Haiku | Accepted |
+| [0020](0020-remediation-validation-and-approval.md) | Remediation SQL checked by policy and EXPLAIN; approval with one revision | Accepted |

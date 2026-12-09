@@ -41,6 +41,18 @@ uv run dq-rca detect column_rename --seeds 1               # incidents and their
 uv run dq-rca detect all --seeds 1-3 --level L0 --level L1 # detection summary per level
 ```
 
+Investigate with the agents on the live model (`claude-haiku-5-5`; needs
+`ANTHROPIC_API_KEY` in `.env`, about $0.005 per incident). Incidents that need a human
+pause durably while the simulation goes on; answer them afterwards:
+
+```bash
+uv run dq-rca investigate column_rename --seed 1 --level L2
+uv run dq-rca incidents                                     # status, and what each waits for
+uv run dq-rca report 'inc:b0031:raw.orders'                 # the full report as Markdown
+uv run dq-rca resume 'inc:b0031:raw.orders' --reject "repair b0031 with a SQL backfill"
+uv run dq-rca resume 'inc:b0031:raw.orders' --approve
+```
+
 ## Repository layout
 
 ```

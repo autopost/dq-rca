@@ -15,8 +15,10 @@ class MarkdownFileSink:
 
     def publish(self, report: IncidentReport) -> None:
         self.directory.mkdir(parents=True, exist_ok=True)
-        name = re.sub(r"[^A-Za-z0-9._-]+", "_", report.incident.incident_id)
-        (self.directory / f"{name}.md").write_text(render_markdown(report))
+        self.path(report.incident.incident_id).write_text(render_markdown(report))
+
+    def path(self, incident_id: str) -> Path:
+        return self.directory / f"{re.sub(r'[^A-Za-z0-9._-]+', '_', incident_id)}.md"
 
 
 class ListSink:

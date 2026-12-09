@@ -19,8 +19,8 @@ detection runtime through an `on_incident` hook. The runtime does not import Lan
 **A2. Flow.** `prefetch` -> `diagnose` <-> `tools` -> `ground` -> optional HITL #1
 (`request_context` -> `await_context` -> `diagnose`) -> `report`. A failed grounding
 check returns to `diagnose` with a critique, at most `max_retries` (2) times, then
-escalates with no diagnosis. The Proposer, validation and HITL #2 are added in the same
-shape (step 4b).
+escalates with no diagnosis. The Proposer, validation and HITL #2 follow in the same
+shape (ADR-0020).
 
 **A3. HITL #1** triggers once per incident, when the primary hypothesis is `unknown` or
 below confidence 0.6. The question is built from the diagnosis's `open_questions`; the
@@ -37,8 +37,10 @@ bound to the level's tools plus `submit_diagnosis` with `tool_choice="any"`; onc
 spent, only `submit_diagnosis` is bound and forced. K = 0 is the context-stuffing
 baseline.
 
-**A6. Model.** `claude-haiku-5-5` for every LLM call, temperature 0. No stronger model
-is used, including for comparison; the eval records model id, tokens and cost.
+**A6. Model.** `claude-haiku-5-5` for every LLM call. The model rejects `temperature`,
+so runs are not deterministic; the eval uses several seeds and reports the spread. No
+stronger model is used, including for comparison; the eval records model id, tokens and
+cost.
 
 **A9. Investigations run synchronously inside the lockstep step**, so prefetch and
 tools see runs, profiles and change events as of the moment the incident opened.

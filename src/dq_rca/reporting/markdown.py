@@ -1,6 +1,6 @@
 """Markdown rendering of an incident report: what happened, why, and on what evidence."""
 
-from dq_rca.domain import Hypothesis, IncidentReport
+from dq_rca.domain import Hypothesis, IncidentReport, RemediationPhase, RemediationPlan
 
 
 def render_markdown(report: IncidentReport) -> str:
@@ -39,6 +39,13 @@ def render_markdown(report: IncidentReport) -> str:
             lines += ["", "**Open questions:**", ""]
             lines += [f"- {q}" for q in report.diagnosis.open_questions]
 
+    if report.pending_request is not None:
+        request = report.pending_request
+        lines += ["", f"## Waiting for a human ({request.kind.value})", "", request.question]
+
+    if report.plan is not None:
+        lines += _plan(report.plan, report.plan_approved)
+
     if report.notes:
         lines += ["", "## Notes", ""]
         lines += [f"- {note}" for note in report.notes]
@@ -62,4 +69,37 @@ def _hypothesis(rank: int, hypothesis: Hypothesis) -> list[str]:
             f"   - Ruled out: {alternative.alternative}: {alternative.reason}"
             + (f" ({cited})" if cited else "")
         )
+    return lines
+
+
+APPROVAL = {True: "approved by a human", False: "rejected by a human", None: "not approved"}
+
+
+def _plan(plan: RemediationPlan, approved: bool | None) -> list[str]:
+    lines = [
+        "",
+        f"## Remediation plan ({APPROVAL[approved]})",
+        "",
+        plan.summary,
+        "",
+        "Proposed only: DQ-RCA does not apply changes.",
+    ]
+    number = 0
+    for phase in RemediationPhase:
+        actions = plan.actions_in(phase)
+        if not actions:
+            continue
+        lines += ["", f"### {phase.value.capitalize()}", ""]
+        for action in actions:
+            number += 1
+            target = f" on `{action.target_dataset}`" if action.target_dataset else ""
+            lines += [
+                f"{number}. **{action.title}** ({action.kind.value}{target}; risk "
+                f"{action.risk.value}, {'reversible' if action.reversible else 'irreversible'})",
+                f"   {action.rationale}",
+                "",
+                "   ```" + ("sql" if action.kind.value in ("sql", "backfill") else ""),
+                *[f"   {line}" for line in action.artifact.splitlines()],
+                "   ```",
+            ]
     return lines

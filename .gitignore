@@ -19,3 +19,6 @@ build/
 .DS_Store
 .idea/
 .vscode/
+
+# Generated incident reports (dq-rca investigate / resume)
+reports/

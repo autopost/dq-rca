@@ -205,7 +205,8 @@ class InvestigationTools:
         )
 
     def _run(self, run_id: str) -> PipelineRun:
-        run = self._store.run(run_id)
+        # Accept the evidence id (``run:<id>``), the form the model sees in the brief.
+        run = self._store.run(run_id.removeprefix("run:"))
         if run is None:
             raise ToolError(f"unknown run {run_id!r}")
         return run
