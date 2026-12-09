@@ -66,8 +66,9 @@ datasets:
         customer_id:    { type: text,    nullable: false }
         country:        { type: text,    nullable: false }
         order_amount:   { type: numeric, nullable: false, min: 0, max: 10000 }
-        paid_amount:    { type: numeric, min: 0, max: 10000, max_null_rate: 0.05 }
-        payment_status: { type: text,    max_null_rate: 0.05 }
+        # About 3% of orders are unpaid when the batch lands; 0.08 leaves room for noise.
+        paid_amount:    { type: numeric, min: 0, max: 10000, max_null_rate: 0.08 }
+        payment_status: { type: text,    max_null_rate: 0.08 }
 
   # --- Marts -------------------------------------------------------------------
   mart.daily_revenue:

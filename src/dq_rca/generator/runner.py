@@ -1,27 +1,26 @@
 """Native pipeline runner: executes jobs and emits run events (ADR-0008, ADR-0010).
 
 Each job runs in its own transaction together with its run event, so the warehouse and
-``meta`` never disagree about what ran. The schema fingerprint of every input and output
-is read from the catalog at run time: observed, not declared.
-
-The fingerprint is opaque and only compared between runs of this emitter. It is
-deliberately not shared with DQ-RCA's profiler (ADR-0016: the generator does not import
-the DQ-RCA core).
+``meta`` never disagree about what ran. The schema of every input and output is read
+from the database at run time: observed, not declared. It is recorded as a list of
+fields, like OpenLineage's schema facet; consumers fingerprint it themselves.
 """
 
-import hashlib
 import uuid
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Sequence
 from datetime import datetime, timedelta
 from decimal import Decimal
 from random import Random
 
 from psycopg import Connection, sql
+from psycopg.types.json import Jsonb
 
 from dq_rca.generator.jobs import LoadJob, Statement, TransformJob
 from dq_rca.generator.shop import Record
 
 VersionLookup = Callable[[str, datetime], str]
+Schema = list[dict[str, str]]
+"""Fields as ``[{"name": ..., "type": ...}]``, in column order."""
 
 _PG_TYPES: dict[type, str] = {
     str: "text",
@@ -30,11 +29,6 @@ _PG_TYPES: dict[type, str] = {
     float: "double precision",
     datetime: "timestamp with time zone",
 }
-
-
-def fingerprint(columns: Iterable[tuple[str, str]]) -> str:
-    canonical = "\n".join(sorted(f"{name}:{data_type}" for name, data_type in columns))
-    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
 
 
 class PipelineRunner:
@@ -61,7 +55,7 @@ class PipelineRunner:
                 job.name,
                 batch_id,
                 at,
-                inputs=[(job.source, fingerprint(source_schema.items()) if records else None)],
+                inputs=[(job.source, _fields(source_schema) if records else None)],
                 outputs=[job.dataset],
             )
 
@@ -74,7 +68,7 @@ class PipelineRunner:
                 job.name,
                 batch_id,
                 at,
-                inputs=[(dataset, self._table_fingerprint(dataset)) for dataset in job.inputs],
+                inputs=[(dataset, self._table_schema(dataset)) for dataset in job.inputs],
                 outputs=[job.output],
             )
 
@@ -83,7 +77,7 @@ class PipelineRunner:
         job_name: str,
         batch_id: str,
         started_at: datetime,
-        inputs: Sequence[tuple[str, str | None]],
+        inputs: Sequence[tuple[str, Schema | None]],
         outputs: Sequence[str],
     ) -> None:
         run_id = uuid.UUID(int=self._rng.getrandbits(128), version=4)
@@ -101,13 +95,16 @@ class PipelineRunner:
                 finished_at,
             ),
         )
-        io = [(dataset, "input", schema_hash) for dataset, schema_hash in inputs]
-        io += [(dataset, "output", self._table_fingerprint(dataset)) for dataset in outputs]
+        io = [(dataset, "input", schema) for dataset, schema in inputs]
+        io += [(dataset, "output", self._table_schema(dataset)) for dataset in outputs]
         with self._conn.cursor() as cur:
             cur.executemany(
-                "INSERT INTO meta.run_io (run_id, dataset, direction, schema_hash) "
+                "INSERT INTO meta.run_io (run_id, dataset, direction, schema) "
                 "VALUES (%s, %s, %s, %s)",
-                [(run_id, *row) for row in io],
+                [
+                    (run_id, dataset, direction, Jsonb(schema) if schema is not None else None)
+                    for dataset, direction, schema in io
+                ],
             )
         self.runs += 1
 
@@ -129,18 +126,22 @@ class PipelineRunner:
         schema, table = dataset.split(".", 1)
         rows = self._conn.execute(
             "SELECT column_name, data_type FROM information_schema.columns "
-            "WHERE table_schema = %s AND table_name = %s",
+            "WHERE table_schema = %s AND table_name = %s ORDER BY ordinal_position",
             (schema, table),
         ).fetchall()
         return {name: data_type for name, data_type in rows}
 
-    def _table_fingerprint(self, dataset: str) -> str:
-        return fingerprint(self._columns(dataset).items())
+    def _table_schema(self, dataset: str) -> Schema:
+        return _fields(self._columns(dataset))
 
 
 def _table(dataset: str) -> sql.Identifier:
     schema, table = dataset.split(".", 1)
     return sql.Identifier(schema, table)
+
+
+def _fields(columns: dict[str, str]) -> Schema:
+    return [{"name": name, "type": data_type} for name, data_type in columns.items()]
 
 
 def _record_schema(records: Sequence[Record]) -> dict[str, str]:

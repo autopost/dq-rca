@@ -1,7 +1,7 @@
 """Pipeline job definitions: loaders and in-warehouse SQL transformations (ELT).
 
 Each job declares its inputs and outputs, as an OpenLineage integration does for an
-operator; the runner records them per run together with the schema fingerprint it
+operator; the runner records them per run together with the schema it
 observes at run time (ADR-0008, ADR-0016). ``offset`` is when the job runs, relative to
 the end of the batch window.
 

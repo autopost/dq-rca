@@ -33,6 +33,14 @@ uv run dq-rca sim list                    # scenarios and their true causes
 uv run dq-rca sim run unit_change --seed 2
 ```
 
+Run a scenario through detection and classification (deterministic, no LLM), with
+DQ-RCA advancing in lockstep with the simulated pipeline:
+
+```bash
+uv run dq-rca detect column_rename --seeds 1               # incidents and their findings
+uv run dq-rca detect all --seeds 1-3 --level L0 --level L1 # detection summary per level
+```
+
 ## Repository layout
 
 ```
@@ -41,11 +49,11 @@ sql/               schema, split by owner: pipeline, meta, state, simulation
 src/dq_rca/
   domain/          Pydantic contracts shared by all components; no I/O
   ports/           interfaces to the outside world
-  adapters/        port implementations (Postgres, YAML, native runner, ...)
-  generator/       synthetic pipeline and fault injection
-  profiling/       table profiles from aggregate SQL
-  detection/       Monitor: declared and learned checks
-  classification/  Anomaly-Classifier: correlation over lineage, severity
+  adapters/        port implementations (Postgres profiler and store, YAML catalog, ...)
+  generator/       synthetic pipeline and fault injection (the observed system)
+  detection/       Monitor: declared and learned checks over profiles
+  classification/  Anomaly-Classifier: correlation over lineage, severity, deduplication
+  runtime/         when to profile and classify: run events, watermarks, timer windows
   agents/          Root-Cause-Diagnoser, Remediation-Proposer
   graph/           LangGraph orchestration
   reporting/       incident reports

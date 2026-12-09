@@ -14,8 +14,13 @@ class CheckKind(StrEnum):
     """Value outside a declared min/max."""
     OUTLIER = "outlier"
     """Statistic far from its learned baseline."""
+    UNIQUENESS = "uniqueness"
+    """Duplicate values in a column declared unique."""
+    DISTRIBUTION = "distribution"
+    """Mix of categorical values shifted from its learned baseline."""
     VOLUME = "volume"
     FRESHNESS = "freshness"
+    """Data arrived late, or has not arrived by the batch watermark."""
 
 
 class RuleSource(StrEnum):

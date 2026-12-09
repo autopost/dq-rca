@@ -59,13 +59,13 @@ def test_column_rename(conn: psycopg.Connection, repo_root: Path) -> None:
     assert _one(conn, null_rate.format("raw.orders"), onset) == 1.0
     assert _one(conn, null_rate.format("staging.orders_enriched"), onset) == 1.0
     assert _one(conn, f"SELECT count({new_column}) FROM raw.orders WHERE batch_id = %s", onset)
-    schema_hashes = conn.execute(
-        "SELECT r.batch_id, io.schema_hash FROM meta.pipeline_runs r "
+    schemas = conn.execute(
+        "SELECT r.batch_id, io.schema::text FROM meta.pipeline_runs r "
         "JOIN meta.run_io io USING (run_id) "
         "WHERE io.dataset = 'raw.orders' AND io.direction = 'output' AND r.batch_id IN (%s, %s)",
         (before, onset),
     ).fetchall()
-    assert len({schema_hash for _, schema_hash in schema_hashes}) == 2
+    assert len({schema for _, schema in schemas}) == 2
 
 
 def test_unit_change(conn: psycopg.Connection, repo_root: Path) -> None:

@@ -21,13 +21,15 @@ CREATE TABLE meta.pipeline_runs (
 CREATE INDEX ON meta.pipeline_runs (batch_id);
 CREATE INDEX ON meta.pipeline_runs (job_name, started_at DESC);
 
--- Datasets read and written by each run, with the schema fingerprint observed at
--- that moment. A schema_hash change between two runs is evidence of schema drift.
+-- Datasets read and written by each run, with the schema observed at that moment:
+-- a list of {"name", "type"} fields, the shape of OpenLineage's schema facet. A schema
+-- change between two runs is evidence of schema drift. Consumers fingerprint it
+-- themselves, so run events and profiles compare on the same fingerprint.
 CREATE TABLE meta.run_io (
-    run_id       uuid NOT NULL REFERENCES meta.pipeline_runs (run_id) ON DELETE CASCADE,
-    dataset      text NOT NULL,
-    direction    text NOT NULL CHECK (direction IN ('input', 'output')),
-    schema_hash  text,
+    run_id       uuid  NOT NULL REFERENCES meta.pipeline_runs (run_id) ON DELETE CASCADE,
+    dataset      text  NOT NULL,
+    direction    text  NOT NULL CHECK (direction IN ('input', 'output')),
+    schema       jsonb,
     PRIMARY KEY (run_id, dataset, direction)
 );
 CREATE INDEX ON meta.run_io (dataset);

@@ -22,3 +22,5 @@ record that supersedes the old one.
 | [0014](0014-domain-independent-of-orchestrator.md) | Domain contracts independent of the orchestrator | Accepted |
 | [0015](0015-catalog-discovered-vs-declared.md) | Catalog: discover facts, declare only intent; defaults for undeclared datasets | Accepted |
 | [0016](0016-synthetic-pipeline-and-fault-injection.md) | Synthetic pipeline; faults injected where they happen | Accepted |
+| [0017](0017-batch-watermarks-and-lockstep-evaluation.md) | Batch watermarks; lockstep evaluation on one clock | Accepted |
+| [0018](0018-learned-checks-and-incident-lifecycle.md) | Learned checks, tuned thresholds, persistent-incident deduplication | Accepted |

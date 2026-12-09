@@ -64,6 +64,9 @@ class Incident(DomainModel):
     severity_rationale: str
     possibly_related: list[str] = Field(default_factory=list)
     """L0 only: incidents in the same window that could not be correlated without lineage."""
+    ongoing_batches: list[str] = Field(default_factory=list)
+    """Later batches in which the same anomaly persisted; attached instead of opening new
+    incidents (ADR-0018)."""
 
     @model_validator(mode="after")
     def _origin_has_a_finding(self) -> Self:

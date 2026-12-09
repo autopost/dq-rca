@@ -11,6 +11,7 @@ from typing import Self
 from pydantic import Field, model_validator
 
 from dq_rca.domain._base import DomainModel
+from dq_rca.domain.profiles import ColumnSchema, schema_fingerprint
 
 
 class RunStatus(StrEnum):
@@ -21,8 +22,14 @@ class RunStatus(StrEnum):
 
 class DatasetIO(DomainModel):
     dataset: str
-    schema_hash: str | None = None
-    """``schema_fingerprint`` of the dataset as the run saw it."""
+    columns: list[ColumnSchema] | None = None
+    """Schema of the dataset as the run saw it (OpenLineage schema facet); ``None`` when
+    the emitter does not report it."""
+
+    @property
+    def schema_hash(self) -> str | None:
+        """Same fingerprint as ``DatasetProfile.schema_hash``, so both sides compare."""
+        return schema_fingerprint(self.columns) if self.columns is not None else None
 
 
 class PipelineRun(DomainModel):

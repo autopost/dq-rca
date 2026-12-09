@@ -6,7 +6,7 @@ compares a profile with the history of previous profiles; it never scans rows.
 
 import hashlib
 from collections.abc import Iterable
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Self
 
 from pydantic import Field, model_validator
@@ -58,6 +58,9 @@ class ColumnProfile(DomainModel):
     p05: float | None = None
     p50: float | None = None
     p95: float | None = None
+    top_values: dict[str, float] | None = None
+    """Shares of the most frequent values among non-null rows, for low-cardinality text
+    columns; ``None`` when not profiled. Drives distribution checks (ADR-0018)."""
 
 
 class DatasetProfile(DomainModel):
@@ -66,6 +69,11 @@ class DatasetProfile(DomainModel):
     profiled_at: datetime
     row_count: int = Field(ge=0)
     latest_record_at: datetime | None = None
+    """Latest value of the dataset's time column, over the whole dataset."""
+    freshness_lag: timedelta | None = None
+    """How late the batch arrived. L1: from the batch's first run to the first run that
+    produced this dataset. L0: from ``latest_record_at`` to the time of profiling. Set
+    by the Monitor, not by the warehouse."""
     columns: list[ColumnSchema]
     column_profiles: dict[str, ColumnProfile] = Field(default_factory=dict)
 
