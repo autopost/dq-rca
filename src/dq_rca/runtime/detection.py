@@ -11,11 +11,14 @@ that into a continuation of the existing incident rather than a new one.
 its time column. A window is profiled once ``window_end + settle`` has passed, and all
 datasets' findings for that window are classified together, without lineage.
 
+Each newly opened incident is handed to ``on_incident``; in a deployment that starts its
+incident graph (A1). The runtime itself knows nothing about LangGraph.
+
 Batch state is kept in memory: the runtime is a single long-lived process per
 deployment. Persisting it in the store is a straightforward extension.
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
@@ -66,6 +69,7 @@ class DetectionRuntime:
         clock: Clock,
         runs: RunEventSource | None = None,
         config: RuntimeConfig | None = None,
+        on_incident: Callable[[Incident], object] | None = None,
     ) -> None:
         if level.has_lineage and runs is None:
             raise ValueError(f"integration level {level} needs a RunEventSource")
@@ -76,6 +80,7 @@ class DetectionRuntime:
         self._store = store
         self._clock = clock
         self._runs = runs
+        self._on_incident = on_incident
         self._batches: dict[str, _Batch] = {}
         self._known_outputs: set[str] = set()
         self._next_window: dict[str, datetime] = {}
@@ -177,6 +182,8 @@ class DetectionRuntime:
             taken.add(incident.incident_id)
             self._store.save_incident(incident, now)
             opened.append(incident)
+            if self._on_incident is not None:
+                self._on_incident(incident)
         return opened
 
 

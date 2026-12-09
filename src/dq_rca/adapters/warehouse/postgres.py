@@ -8,8 +8,11 @@ volume; warehouse adapters for Snowflake or BigQuery would use approximate ones
 """
 
 from collections.abc import Sequence
+from datetime import date, datetime
+from decimal import Decimal
 
 from psycopg import Connection, sql
+from pydantic import JsonValue
 
 from dq_rca.domain import BatchRef, ColumnProfile, ColumnSchema, DatasetProfile, DatasetSpec
 from dq_rca.ports import Clock
@@ -36,11 +39,11 @@ class PostgresProfiler:
 
     def profile(self, dataset: str, spec: DatasetSpec, batch: BatchRef) -> DatasetProfile:
         table = _table(dataset)
-        columns = self._schema(dataset)
+        columns = table_schema(self._conn, dataset)
         time_column = spec.batch.time_column if spec.batch else None
         technical = {self._batch_column, time_column}
         profiled = [c for c in columns if c.name not in technical]
-        where, params = self._filter(batch, time_column)
+        where, params = batch_filter(batch, time_column, self._batch_column)
 
         row_count, column_profiles = self._aggregate(table, profiled, where, params)
         latest = None
@@ -57,33 +60,6 @@ class PostgresProfiler:
             latest_record_at=latest,
             columns=columns,
             column_profiles=column_profiles,
-        )
-
-    def _schema(self, dataset: str) -> list[ColumnSchema]:
-        schema, table = dataset.split(".", 1)
-        rows = self._conn.execute(
-            "SELECT column_name, data_type, is_nullable = 'YES' FROM information_schema.columns "
-            "WHERE table_schema = %s AND table_name = %s ORDER BY ordinal_position",
-            (schema, table),
-        ).fetchall()
-        if not rows:
-            raise LookupError(f"dataset {dataset!r} does not exist in the warehouse")
-        return [ColumnSchema(name=n, data_type=t, nullable=nullable) for n, t, nullable in rows]
-
-    def _filter(
-        self, batch: BatchRef, time_column: str | None
-    ) -> tuple[sql.Composable, dict[str, object]]:
-        if batch.window_start is not None and batch.window_end is not None:
-            if time_column is None:
-                raise ValueError("a time-window batch needs a time column in the catalog")
-            column = sql.Identifier(time_column)
-            return (
-                sql.SQL("{} >= %(start)s AND {} < %(end)s").format(column, column),
-                {"start": batch.window_start, "end": batch.window_end},
-            )
-        return (
-            sql.SQL("{} = %(batch_id)s").format(sql.Identifier(self._batch_column)),
-            {"batch_id": batch.batch_id},
         )
 
     def _aggregate(
@@ -156,6 +132,75 @@ class PostgresProfiler:
         return {str(value): count / non_null for value, count in rows}
 
 
+def batch_filter(
+    batch: BatchRef, time_column: str | None, batch_column: str
+) -> tuple[sql.Composable, dict[str, object]]:
+    """Rows of one batch: a time window at L0, a batch id at L1+."""
+    if batch.window_start is not None and batch.window_end is not None:
+        if time_column is None:
+            raise ValueError("a time-window batch needs a time column in the catalog")
+        column = sql.Identifier(time_column)
+        return (
+            sql.SQL("{} >= %(start)s AND {} < %(end)s").format(column, column),
+            {"start": batch.window_start, "end": batch.window_end},
+        )
+    return (
+        sql.SQL("{} = %(batch_id)s").format(sql.Identifier(batch_column)),
+        {"batch_id": batch.batch_id},
+    )
+
+
+def table_schema(conn: Connection, dataset: str) -> list[ColumnSchema]:
+    schema, table = dataset.split(".", 1)
+    rows = conn.execute(
+        "SELECT column_name, data_type, is_nullable = 'YES' FROM information_schema.columns "
+        "WHERE table_schema = %s AND table_name = %s ORDER BY ordinal_position",
+        (schema, table),
+    ).fetchall()
+    if not rows:
+        raise LookupError(f"dataset {dataset!r} does not exist in the warehouse")
+    return [ColumnSchema(name=n, data_type=t, nullable=nullable) for n, t, nullable in rows]
+
+
 def _table(dataset: str) -> sql.Identifier:
     schema, table = dataset.split(".", 1)
     return sql.Identifier(schema, table)
+
+
+class PostgresRowSampler:
+    """``RowSampler`` for PostgreSQL: a few rows of one batch, requested columns only."""
+
+    def __init__(self, conn: Connection, *, batch_column: str = "batch_id") -> None:
+        self._conn = conn
+        self._batch_column = batch_column
+
+    def sample(
+        self,
+        dataset: str,
+        spec: DatasetSpec,
+        batch: BatchRef,
+        columns: Sequence[str],
+        limit: int,
+    ) -> list[dict[str, JsonValue]]:
+        known = {c.name for c in table_schema(self._conn, dataset)}
+        selected = [c for c in columns if c in known]
+        if not selected:
+            return []
+        where, params = batch_filter(
+            batch, spec.batch.time_column if spec.batch else None, self._batch_column
+        )
+        query = sql.SQL("SELECT {} FROM {} WHERE {} ORDER BY 1 LIMIT %(limit)s").format(
+            sql.SQL(", ").join(map(sql.Identifier, selected)), _table(dataset), where
+        )
+        rows = self._conn.execute(query, {**params, "limit": limit}).fetchall()
+        return [{c: _plain(v) for c, v in zip(selected, row, strict=True)} for row in rows]
+
+
+def _plain(value: object) -> JsonValue:
+    if value is None or isinstance(value, str | int | float | bool):
+        return value
+    if isinstance(value, Decimal):
+        return float(value)
+    if isinstance(value, date | datetime):
+        return value.isoformat()
+    return str(value)

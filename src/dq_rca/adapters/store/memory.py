@@ -31,6 +31,15 @@ class InMemoryStateStore:
         runs = (run for run in self._runs.values() if run.batch_id == batch_id)
         return sorted(runs, key=lambda run: run.started_at)
 
+    def run(self, run_id: str) -> PipelineRun | None:
+        return self._runs.get(run_id)
+
+    def previous_run(self, job_name: str, before: datetime) -> PipelineRun | None:
+        earlier = [
+            r for r in self._runs.values() if r.job_name == job_name and r.started_at < before
+        ]
+        return max(earlier, key=lambda r: r.started_at, default=None)
+
     def lineage(self) -> LineageGraph:
         edges = {
             (i.dataset, o.dataset, run.job_name)
@@ -54,6 +63,9 @@ class InMemoryStateStore:
             if d == dataset and batch_id != exclude_batch
         ]
         return sorted(profiles, key=lambda p: p.profiled_at, reverse=True)[:limit]
+
+    def profile(self, dataset: str, batch_id: str) -> DatasetProfile | None:
+        return self._profiles.get((dataset, batch_id))
 
     def replace_findings(
         self, dataset: str, batch_id: str, findings: Sequence[Finding], detected_at: datetime

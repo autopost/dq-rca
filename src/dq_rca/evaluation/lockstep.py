@@ -6,6 +6,7 @@ exactly as they were at that moment, including schemas, which a replay over fini
 tables could not reproduce. Only this harness imports both the generator and the core.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -20,6 +21,7 @@ from dq_rca.detection import DetectionConfig, Monitor
 from dq_rca.domain import Catalog, Incident, IntegrationLevel
 from dq_rca.generator.scenario import ResolvedScenario, ScenarioSpec
 from dq_rca.generator.simulation import Simulation, SimulationResult, reset
+from dq_rca.ports import Clock
 from dq_rca.runtime import DetectionRuntime, RuntimeConfig
 
 STATE_SCHEMA_FILE = "20_state.sql"
@@ -81,7 +83,14 @@ def run_detection(
     detection: DetectionConfig | None = None,
     runtime_config: RuntimeConfig | None = None,
     step: timedelta = DEFAULT_STEP,
+    investigator: Callable[[Clock], Callable[[Incident], object]] | None = None,
 ) -> DetectionRun:
+    """Run ``spec`` in lockstep.
+
+    ``investigator`` builds, after the reset, the callable that investigates each new
+    incident. It runs synchronously with the clock stopped, so the agents see the world
+    as of the moment the incident opened (A9).
+    """
     reset(conn, sql_dir)
     reset_state(conn, sql_dir)
     scenario = spec.resolve(seed)
@@ -96,6 +105,7 @@ def run_detection(
         clock=clock,
         runs=NativeRunEventSource(conn) if level.has_lineage else None,
         config=runtime_config,
+        on_incident=investigator(clock) if investigator else None,
     )
 
     # Stop one settle period after the last action: the last batch's watermark has

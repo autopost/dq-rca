@@ -1,7 +1,11 @@
-"""LangGraph orchestration (build step 4).
+"""LangGraph orchestration (build step 4, ADR-0019).
 
-Run graph: profile -> monitor -> classify -> fan-out (``Send``) -> report.
-Incident subgraph: prefetch -> diagnose <-> grounding check -> [HITL #1] ->
-propose <-> validate -> [HITL #2] -> report. Every loop has a retry budget; exhaustion
-escalates (ADR-0013). Graph state is a TypedDict carrying domain models (ADR-0014).
+One incident graph thread per incident (``thread_id = incident_id``), started by the
+detection runtime when it opens an incident:
+
+    prefetch -> diagnose <-> tools -> ground -> [HITL #1] -> (propose <-> validate ->
+    [HITL #2]) -> report
+
+Every loop has a budget; exhaustion escalates (ADR-0013). Graph state is a TypedDict
+carrying domain models (ADR-0014). Detection and classification stay plain code.
 """

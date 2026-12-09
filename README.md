@@ -54,8 +54,8 @@ src/dq_rca/
   detection/       Monitor: declared and learned checks over profiles
   classification/  Anomaly-Classifier: correlation over lineage, severity, deduplication
   runtime/         when to profile and classify: run events, watermarks, timer windows
-  agents/          Root-Cause-Diagnoser, Remediation-Proposer
-  graph/           LangGraph orchestration
+  agents/          Diagnoser (prefetch, tools, grounding), Remediation-Proposer
+  graph/           incident graph: one LangGraph thread per incident
   reporting/       incident reports
   evaluation/      eval harness
 tests/             unit, graph and integration tests

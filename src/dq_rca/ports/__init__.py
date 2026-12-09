@@ -5,7 +5,7 @@ implement them. Nothing in the core imports an adapter, so a host platform is in
 by adding adapters, never by changing the core. See docs/integration.md.
 
 External inputs and outputs:
-    WarehouseProfiler, RunEventSource, ChangeEventSource, CatalogSource,
+    WarehouseProfiler, RowSampler, RunEventSource, ChangeEventSource, CatalogSource,
     IncidentSink, HumanGate
 DQ-RCA's own state and time:
     StateStore, Clock
@@ -16,6 +16,7 @@ from dq_rca.ports.changes import ChangeEventSource
 from dq_rca.ports.clock import Clock
 from dq_rca.ports.human import HumanGate
 from dq_rca.ports.runs import RunEventSource
+from dq_rca.ports.sampler import RowSampler
 from dq_rca.ports.sinks import IncidentSink
 from dq_rca.ports.store import StateStore
 from dq_rca.ports.warehouse import WarehouseProfiler
@@ -26,6 +27,7 @@ __all__ = [
     "Clock",
     "HumanGate",
     "IncidentSink",
+    "RowSampler",
     "RunEventSource",
     "StateStore",
     "WarehouseProfiler",

@@ -29,6 +29,12 @@ class StateStore(Protocol):
         """Runs of ``batch_id`` seen so far, oldest first."""
         ...
 
+    def run(self, run_id: str) -> PipelineRun | None: ...
+
+    def previous_run(self, job_name: str, before: datetime) -> PipelineRun | None:
+        """The latest run of ``job_name`` that started before ``before``."""
+        ...
+
     def lineage(self) -> LineageGraph:
         """Lineage derived from ingested run events; empty at integration level L0."""
         ...
@@ -43,6 +49,8 @@ class StateStore(Protocol):
     ) -> Sequence[DatasetProfile]:
         """Most recent profiles of ``dataset``, newest first; the baseline window."""
         ...
+
+    def profile(self, dataset: str, batch_id: str) -> DatasetProfile | None: ...
 
     def replace_findings(
         self, dataset: str, batch_id: str, findings: Sequence[Finding], detected_at: datetime

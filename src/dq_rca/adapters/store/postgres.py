@@ -69,6 +69,20 @@ class PostgresStateStore:
         ).fetchall()
         return [PipelineRun.model_validate(row[0]) for row in rows]
 
+    def run(self, run_id: str) -> PipelineRun | None:
+        row = self._conn.execute(
+            "SELECT run FROM dq.run_events WHERE run_id = %s", (run_id,)
+        ).fetchone()
+        return PipelineRun.model_validate(row[0]) if row else None
+
+    def previous_run(self, job_name: str, before: datetime) -> PipelineRun | None:
+        row = self._conn.execute(
+            "SELECT run FROM dq.run_events WHERE job_name = %s AND started_at < %s "
+            "ORDER BY started_at DESC LIMIT 1",
+            (job_name, before),
+        ).fetchone()
+        return PipelineRun.model_validate(row[0]) if row else None
+
     def lineage(self) -> LineageGraph:
         rows = self._conn.execute(
             "SELECT upstream, downstream, job_name FROM dq.lineage_edges ORDER BY 1, 2, 3"
@@ -103,6 +117,13 @@ class PostgresStateStore:
             (dataset, exclude_batch, limit),
         ).fetchall()
         return [DatasetProfile.model_validate(row[0]) for row in rows]
+
+    def profile(self, dataset: str, batch_id: str) -> DatasetProfile | None:
+        row = self._conn.execute(
+            "SELECT profile FROM dq.profile_history WHERE dataset = %s AND batch_id = %s",
+            (dataset, batch_id),
+        ).fetchone()
+        return DatasetProfile.model_validate(row[0]) if row else None
 
     def replace_findings(
         self, dataset: str, batch_id: str, findings: Sequence[Finding], detected_at: datetime
