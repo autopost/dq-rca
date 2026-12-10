@@ -1,0 +1,816 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0033:staging.orders_enriched": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_019DqwXCktrFyrWxGdQkUPMn",
+       "input": {
+        "run_id": "a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Hm28CkhQBkktYSGRfL33TX",
+       "input": {
+        "run_a": "a6898187-106d-4705-a556-788fc0fb605f",
+        "run_b": "a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01424HvJTSDVLKc9Z1rhHJD1",
+       "input": {
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260f2-efd2-75a5-962e-f8d9d82276d1-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtRPD2xdMNrRZjih3qD9",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3906,
+       "output_tokens": 235,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "id": "toolu_019DqwXCktrFyrWxGdQkUPMn",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "a6898187-106d-4705-a556-788fc0fb605f",
+        "run_b": "a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "id": "toolu_01Hm28CkhQBkktYSGRfL33TX",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_01424HvJTSDVLKc9Z1rhHJD1",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3906,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 235,
+      "total_tokens": 4141
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01CzpEyqwGzhxKyDDEcCQWi8",
+       "input": {
+        "columns": [
+         "payment_status"
+        ],
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_0111pYgtfsaQ7sNCngyGf3LV",
+       "input": {
+        "column": "payment_status",
+        "dataset": "raw.payments"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260f2-f588-76cd-9a44-2911364516fe-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtSrU2yjsHNuomTKj4h1",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4489,
+       "output_tokens": 154,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "columns": [
+         "payment_status"
+        ],
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_01CzpEyqwGzhxKyDDEcCQWi8",
+       "name": "sample_rows",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "column": "payment_status",
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_0111pYgtfsaQ7sNCngyGf3LV",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4489,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 154,
+      "total_tokens": 4643
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01CwTgCTiiHNBQHPCkTZ9rcg",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage or upstream_schema_change in src.payments_api / src.orders_service",
+            "evidence": [
+             "profile:staging.orders_enriched@b0033:upstream",
+             "schema_diff:a6898187..a6898187"
+            ],
+            "reason": "Upstream inputs raw.orders and raw.payments have no nulls in b0033 and no schema change; the payments config changes (chg-0006, chg-0007) and orders_service 2.3.0 (chg-0008) are upstream but do not show null effects in raw inputs."
+           },
+           {
+            "alternative": "Downstream job change (build_customer_segments chg-0010) causing the null",
+            "evidence": [
+             "change:chg-0010",
+             "run:4ab6d54e-f387-4829-bdab-ef2b927c67af"
+            ],
+            "reason": "That job runs after the origin and cannot write nulls into staging.orders_enriched."
+           },
+           {
+            "alternative": "Normal variance",
+            "evidence": [
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Baseline null rate is 2-4.6% across b0026-b0032; b0033 at 14.6% is a clear outlier (z=+15.9)."
+           }
+          ],
+          "statement": "The build_orders_enriched v1.1.0 deploy (chg-0009, 2026-03-03 09:33) introduced a defect in the enrichment mapping of payment_status, causing roughly 14.6% of rows in staging.orders_enriched batch b0033 to be null. Upstream inputs (raw.orders, raw.payments) show no nulls and no schema change, and the output schema is unchanged, so the null introduction happens inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/learned/null_rate",
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared",
+           "profile_history:staging.orders_enriched:payment_status",
+           "run:a6898187-106d-4705-a556-788fc0fb605f",
+           "change:chg-0009",
+           "profile:staging.orders_enriched@b0033:upstream"
+          ]
+         },
+         {
+          "cause": "unknown",
+          "confidence": 0.1,
+          "statement": "Transient upstream_delay or duplicate_load is unlikely; lag stayed at 10 min and row counts (658) are in the normal range.",
+          "supporting_evidence": [
+           "profile_history:staging.orders_enriched:payment_status"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Diff the build_orders_enriched v1.0.0 vs v1.1.0 payment_status mapping/join logic (the refactored enrichment mapping) to confirm the defect.",
+         "Check whether the null rows correlate with a specific join key or status code (e.g., new payment statuses or unmatched raw.payments keys).",
+         "Confirm whether the 'failed' payment status rows or promo-code orders from orders_service 2.3.0 are being mapped to null."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26104-9a87-72a9-b3a5-6012bdacadb2-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtSrZ8K54yhR8gNXyxTJ",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3938,
+       "output_tokens": 1025,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage or upstream_schema_change in src.payments_api / src.orders_service",
+            "evidence": [
+             "profile:staging.orders_enriched@b0033:upstream",
+             "schema_diff:a6898187..a6898187"
+            ],
+            "reason": "Upstream inputs raw.orders and raw.payments have no nulls in b0033 and no schema change; the payments config changes (chg-0006, chg-0007) and orders_service 2.3.0 (chg-0008) are upstream but do not show null effects in raw inputs."
+           },
+           {
+            "alternative": "Downstream job change (build_customer_segments chg-0010) causing the null",
+            "evidence": [
+             "change:chg-0010",
+             "run:4ab6d54e-f387-4829-bdab-ef2b927c67af"
+            ],
+            "reason": "That job runs after the origin and cannot write nulls into staging.orders_enriched."
+           },
+           {
+            "alternative": "Normal variance",
+            "evidence": [
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Baseline null rate is 2-4.6% across b0026-b0032; b0033 at 14.6% is a clear outlier (z=+15.9)."
+           }
+          ],
+          "statement": "The build_orders_enriched v1.1.0 deploy (chg-0009, 2026-03-03 09:33) introduced a defect in the enrichment mapping of payment_status, causing roughly 14.6% of rows in staging.orders_enriched batch b0033 to be null. Upstream inputs (raw.orders, raw.payments) show no nulls and no schema change, and the output schema is unchanged, so the null introduction happens inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/learned/null_rate",
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared",
+           "profile_history:staging.orders_enriched:payment_status",
+           "run:a6898187-106d-4705-a556-788fc0fb605f",
+           "change:chg-0009",
+           "profile:staging.orders_enriched@b0033:upstream"
+          ]
+         },
+         {
+          "cause": "unknown",
+          "confidence": 0.1,
+          "statement": "Transient upstream_delay or duplicate_load is unlikely; lag stayed at 10 min and row counts (658) are in the normal range.",
+          "supporting_evidence": [
+           "profile_history:staging.orders_enriched:payment_status"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Diff the build_orders_enriched v1.0.0 vs v1.1.0 payment_status mapping/join logic (the refactored enrichment mapping) to confirm the defect.",
+         "Check whether the null rows correlate with a specific join key or status code (e.g., new payment statuses or unmatched raw.payments keys).",
+         "Confirm whether the 'failed' payment status rows or promo-code orders from orders_service 2.3.0 are being mapped to null."
+        ]
+       },
+       "id": "toolu_01CwTgCTiiHNBQHPCkTZ9rcg",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3938,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1025,
+      "total_tokens": 4963
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01GzDGNKSExXs49y4CAZazKg",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notification_route:\n  incident: inc:b0033:staging.orders_enriched\n  action: hold_consumers\n  datasets:\n    - mart.daily_revenue   # tier-1, finance-analytics\n    - mart.customer_segments  # tier-2, marketing-analytics\n  batch_id: b0033\n  message: >\n    staging.orders_enriched batch b0033 has payment_status null_rate 14.6% (allowed 8%).\n    Do not publish or refresh marts from b0033 until the correction is verified.\n    Previous batches b0026-b0032 remain valid.",
+          "kind": "alert",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold downstream consumption of batch b0033"
+         },
+         {
+          "artifact": "Team-data-platform on-call must pause scheduled runs of build_orders_enriched at v1.1.0 so no further batches are written with the defective payment_status mapping. Leave build_customer_segments v1.1.0 paused too until batch b0033 is rebuilt, since it consumed the bad origin. Record the pause against inc:b0033:staging.orders_enriched.",
+          "kind": "escalation",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Pause build_orders_enriched v1.1.0 and build_customer_segments v1.1.0 scheduling"
+         },
+         {
+          "artifact": "job: build_orders_enriched\nfrom_version: 1.1.0\nto_version: 1.0.0\nchange_ref: chg-0009 (revert)\nsteps:\n  - Deploy build_orders_enriched 1.0.0 (last batch b0032 was built with v1.0.0 and was clean).\n  - Review the chg-0009 diff for the payment_status enrichment mapping; any branch that maps raw.payments.status values outside the expected set to NULL must be restored to the v1.0.0 mapping.\n  - Confirm on a dry run that payment_status null_rate for b0033 input is in the 2-4.6% baseline range before re-enabling runs.",
+          "kind": "config",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.0 and restore the payment_status mapping"
+         },
+         {
+          "artifact": "WITH src AS (SELECT o.order_id, CASE WHEN p.status IN ('captured','failed') THEN p.status ELSE 'failed' END AS corrected_status FROM raw.orders o LEFT JOIN raw.payments p ON p.order_id = o.order_id WHERE o.batch_id = 'b0033') UPDATE staging.orders_enriched e SET payment_status = src.corrected_status FROM src WHERE e.order_id = src.order_id AND e.batch_id = 'b0033' AND e.payment_status IS NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Restores the null payment_status rows of b0033 from raw.payments; the mapping is a placeholder based on the observed values (captured/failed) and must be checked against the v1.0.0 mapping before running. Prefer rebuilding the batch with the rolled-back job over this direct update if the mapping cannot be confirmed.",
+          "reversible": false,
+          "risk": "high",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Recompute payment_status for batch b0033 in staging.orders_enriched"
+         },
+         {
+          "artifact": "team-data-platform: rebuild staging.orders_enriched b0033 with build_orders_enriched 1.0.0 and confirm null_rate is within the 8% limit. Then rebuild mart.customer_segments and mart.daily_revenue for b0033 (team-marketing-analytics and team-finance-analytics confirm before release). Release the consumer hold only after all three checks pass.",
+          "kind": "escalation",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild b0033 downstream marts after verification"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_not_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.05\n    severity: sev2\n    block_downstream: true\n  - name: payment_status_domain\n    type: accepted_values\n    column: payment_status\n    values: [captured, failed]\n    severity: sev2\n    block_downstream: true",
+          "kind": "check",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Tighten payment_status null check on staging.orders_enriched"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by flagging staging.orders_enriched and holding downstream marts (mart.daily_revenue is tier-1) from consuming it, then roll back build_orders_enriched to v1.0.0 and re-run b0033 with the enrichment mapping fixed, followed by a tightened payment_status mapping check and a null-rate alert. Root cause is the chg-0009 refactor of the payment_status mapping in v1.1.0, which the diagnosis places inside the job."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26104-adcb-7664-a0ab-f59594f5fd02-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtSrvLX1srcsLcDokgUR",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3258,
+       "output_tokens": 1827,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notification_route:\n  incident: inc:b0033:staging.orders_enriched\n  action: hold_consumers\n  datasets:\n    - mart.daily_revenue   # tier-1, finance-analytics\n    - mart.customer_segments  # tier-2, marketing-analytics\n  batch_id: b0033\n  message: >\n    staging.orders_enriched batch b0033 has payment_status null_rate 14.6% (allowed 8%).\n    Do not publish or refresh marts from b0033 until the correction is verified.\n    Previous batches b0026-b0032 remain valid.",
+          "kind": "alert",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold downstream consumption of batch b0033"
+         },
+         {
+          "artifact": "Team-data-platform on-call must pause scheduled runs of build_orders_enriched at v1.1.0 so no further batches are written with the defective payment_status mapping. Leave build_customer_segments v1.1.0 paused too until batch b0033 is rebuilt, since it consumed the bad origin. Record the pause against inc:b0033:staging.orders_enriched.",
+          "kind": "escalation",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Pause build_orders_enriched v1.1.0 and build_customer_segments v1.1.0 scheduling"
+         },
+         {
+          "artifact": "job: build_orders_enriched\nfrom_version: 1.1.0\nto_version: 1.0.0\nchange_ref: chg-0009 (revert)\nsteps:\n  - Deploy build_orders_enriched 1.0.0 (last batch b0032 was built with v1.0.0 and was clean).\n  - Review the chg-0009 diff for the payment_status enrichment mapping; any branch that maps raw.payments.status values outside the expected set to NULL must be restored to the v1.0.0 mapping.\n  - Confirm on a dry run that payment_status null_rate for b0033 input is in the 2-4.6% baseline range before re-enabling runs.",
+          "kind": "config",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.0 and restore the payment_status mapping"
+         },
+         {
+          "artifact": "WITH src AS (SELECT o.order_id, CASE WHEN p.status IN ('captured','failed') THEN p.status ELSE 'failed' END AS corrected_status FROM raw.orders o LEFT JOIN raw.payments p ON p.order_id = o.order_id WHERE o.batch_id = 'b0033') UPDATE staging.orders_enriched e SET payment_status = src.corrected_status FROM src WHERE e.order_id = src.order_id AND e.batch_id = 'b0033' AND e.payment_status IS NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Restores the null payment_status rows of b0033 from raw.payments; the mapping is a placeholder based on the observed values (captured/failed) and must be checked against the v1.0.0 mapping before running. Prefer rebuilding the batch with the rolled-back job over this direct update if the mapping cannot be confirmed.",
+          "reversible": false,
+          "risk": "high",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Recompute payment_status for batch b0033 in staging.orders_enriched"
+         },
+         {
+          "artifact": "team-data-platform: rebuild staging.orders_enriched b0033 with build_orders_enriched 1.0.0 and confirm null_rate is within the 8% limit. Then rebuild mart.customer_segments and mart.daily_revenue for b0033 (team-marketing-analytics and team-finance-analytics confirm before release). Release the consumer hold only after all three checks pass.",
+          "kind": "escalation",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild b0033 downstream marts after verification"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_not_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.05\n    severity: sev2\n    block_downstream: true\n  - name: payment_status_domain\n    type: accepted_values\n    column: payment_status\n    values: [captured, failed]\n    severity: sev2\n    block_downstream: true",
+          "kind": "check",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Tighten payment_status null check on staging.orders_enriched"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by flagging staging.orders_enriched and holding downstream marts (mart.daily_revenue is tier-1) from consuming it, then roll back build_orders_enriched to v1.0.0 and re-run b0033 with the enrichment mapping fixed, followed by a tightened payment_status mapping check and a null-rate alert. Root cause is the chg-0009 refactor of the payment_status mapping in v1.1.0, which the diagnosis places inside the job."
+       },
+       "id": "toolu_01GzDGNKSExXs49y4CAZazKg",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3258,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1827,
+      "total_tokens": 5085
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01NTpTnkWKfsvWvoWHX1xzUM",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notification_route:\n  incident: inc:b0033:staging.orders_enriched\n  action: hold_consumers\n  datasets:\n    - mart.daily_revenue   # tier-1, finance-analytics\n    - mart.customer_segments  # tier-2, marketing-analytics\n  batch_id: b0033\n  message: >\n    staging.orders_enriched batch b0033 has payment_status null_rate 14.6% (allowed 8%).\n    Do not publish or refresh marts from b0033 until the correction is verified.\n    Previous batches b0026-b0032 remain valid.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "The batch has a null rate about 3x the limit, and tier-1 finance data is built from it. Holding consumers stops the bad batch spreading before the fix is in place.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold downstream consumption of batch b0033"
+         },
+         {
+          "artifact": "Team-data-platform on-call must pause scheduled runs of build_orders_enriched at v1.1.0 so no further batches are written with the defective payment_status mapping. Keep build_customer_segments v1.1.0 paused until batch b0033 is rebuilt, since it consumed the bad origin. Record the pause against inc:b0033:staging.orders_enriched.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Stops new batches from inheriting the defect from chg-0009 while the rollback is prepared.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Pause build_orders_enriched v1.1.0 and build_customer_segments v1.1.0 scheduling"
+         },
+         {
+          "artifact": "job: build_orders_enriched\nfrom_version: 1.1.0\nto_version: 1.0.0\nchange_ref: chg-0009 (revert)\nsteps:\n  - Deploy build_orders_enriched 1.0.0 (batch b0032 was built with v1.0.0 and was clean).\n  - Review the chg-0009 diff for the payment_status enrichment mapping; any branch that maps raw.payments status values outside the expected set to NULL must be restored to the v1.0.0 mapping.\n  - Confirm on a dry run that payment_status null_rate for b0033 is in the 2-4.6% baseline range before re-enabling runs.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Addresses the diagnosed cause: the v1.1.0 refactor of the payment_status mapping introduced the nulls. Reverting restores the mapping that produced clean batches b0026-b0032.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.0 and restore the payment_status mapping"
+         },
+         {
+          "artifact": "WITH src AS (SELECT o.order_id, CASE WHEN p.status IN ('captured','failed') THEN p.status ELSE 'failed' END AS corrected_status FROM raw.orders o LEFT JOIN raw.payments p ON p.order_id = o.order_id WHERE o.batch_id = 'b0033') UPDATE staging.orders_enriched e SET payment_status = src.corrected_status FROM src WHERE e.order_id = src.order_id AND e.batch_id = 'b0033' AND e.payment_status IS NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Restores the null payment_status rows of b0033 from raw.payments. The CASE mapping is a placeholder based on observed values and must be confirmed against the v1.0.0 mapping before running. Prefer rebuilding the batch with the rolled-back job if the mapping cannot be confirmed.",
+          "reversible": false,
+          "risk": "high",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Recompute null payment_status for batch b0033 in staging.orders_enriched"
+         },
+         {
+          "artifact": "team-data-platform: rebuild staging.orders_enriched b0033 with build_orders_enriched 1.0.0 and confirm null_rate is within the 8% limit. Then rebuild mart.customer_segments and mart.daily_revenue for b0033 (team-marketing-analytics and team-finance-analytics confirm before release). Release the consumer hold only after all three checks pass.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Marts built from b0033 hold bad payment_status data and must be rebuilt from corrected staging before consumers see them again.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild b0033 downstream marts after verification"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_not_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.05\n    severity: sev2\n    block_downstream: true\n  - name: payment_status_domain\n    type: accepted_values\n    column: payment_status\n    values: [captured, failed]\n    severity: sev2\n    block_downstream: true",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The declared 8% limit let a 14.6% null rate through to downstream jobs. A tighter limit and a domain check catch this class of mapping defect before marts consume it, and block downstream.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Tighten payment_status checks on staging.orders_enriched"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by holding downstream consumption of staging.orders_enriched (mart.daily_revenue is tier-1), then roll back build_orders_enriched to v1.0.0 and recompute b0033 with the payment_status mapping restored, followed by a tightened payment_status check. The root cause is the chg-0009 refactor of the payment_status mapping in v1.1.0, which the diagnosis places inside the job."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26104-cc0b-7303-b7f7-0e1ce7f2b815-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtSsVM8fr6umkyPmJjnL",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5329,
+       "output_tokens": 2121,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notification_route:\n  incident: inc:b0033:staging.orders_enriched\n  action: hold_consumers\n  datasets:\n    - mart.daily_revenue   # tier-1, finance-analytics\n    - mart.customer_segments  # tier-2, marketing-analytics\n  batch_id: b0033\n  message: >\n    staging.orders_enriched batch b0033 has payment_status null_rate 14.6% (allowed 8%).\n    Do not publish or refresh marts from b0033 until the correction is verified.\n    Previous batches b0026-b0032 remain valid.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "The batch has a null rate about 3x the limit, and tier-1 finance data is built from it. Holding consumers stops the bad batch spreading before the fix is in place.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold downstream consumption of batch b0033"
+         },
+         {
+          "artifact": "Team-data-platform on-call must pause scheduled runs of build_orders_enriched at v1.1.0 so no further batches are written with the defective payment_status mapping. Keep build_customer_segments v1.1.0 paused until batch b0033 is rebuilt, since it consumed the bad origin. Record the pause against inc:b0033:staging.orders_enriched.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Stops new batches from inheriting the defect from chg-0009 while the rollback is prepared.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Pause build_orders_enriched v1.1.0 and build_customer_segments v1.1.0 scheduling"
+         },
+         {
+          "artifact": "job: build_orders_enriched\nfrom_version: 1.1.0\nto_version: 1.0.0\nchange_ref: chg-0009 (revert)\nsteps:\n  - Deploy build_orders_enriched 1.0.0 (batch b0032 was built with v1.0.0 and was clean).\n  - Review the chg-0009 diff for the payment_status enrichment mapping; any branch that maps raw.payments status values outside the expected set to NULL must be restored to the v1.0.0 mapping.\n  - Confirm on a dry run that payment_status null_rate for b0033 is in the 2-4.6% baseline range before re-enabling runs.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Addresses the diagnosed cause: the v1.1.0 refactor of the payment_status mapping introduced the nulls. Reverting restores the mapping that produced clean batches b0026-b0032.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.0 and restore the payment_status mapping"
+         },
+         {
+          "artifact": "WITH src AS (SELECT o.order_id, CASE WHEN p.status IN ('captured','failed') THEN p.status ELSE 'failed' END AS corrected_status FROM raw.orders o LEFT JOIN raw.payments p ON p.order_id = o.order_id WHERE o.batch_id = 'b0033') UPDATE staging.orders_enriched e SET payment_status = src.corrected_status FROM src WHERE e.order_id = src.order_id AND e.batch_id = 'b0033' AND e.payment_status IS NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Restores the null payment_status rows of b0033 from raw.payments. The CASE mapping is a placeholder based on observed values and must be confirmed against the v1.0.0 mapping before running. Prefer rebuilding the batch with the rolled-back job if the mapping cannot be confirmed.",
+          "reversible": false,
+          "risk": "high",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Recompute null payment_status for batch b0033 in staging.orders_enriched"
+         },
+         {
+          "artifact": "team-data-platform: rebuild staging.orders_enriched b0033 with build_orders_enriched 1.0.0 and confirm null_rate is within the 8% limit. Then rebuild mart.customer_segments and mart.daily_revenue for b0033 (team-marketing-analytics and team-finance-analytics confirm before release). Release the consumer hold only after all three checks pass.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Marts built from b0033 hold bad payment_status data and must be rebuilt from corrected staging before consumers see them again.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild b0033 downstream marts after verification"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_not_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.05\n    severity: sev2\n    block_downstream: true\n  - name: payment_status_domain\n    type: accepted_values\n    column: payment_status\n    values: [captured, failed]\n    severity: sev2\n    block_downstream: true",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The declared 8% limit let a 14.6% null rate through to downstream jobs. A tighter limit and a domain check catch this class of mapping defect before marts consume it, and block downstream.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Tighten payment_status checks on staging.orders_enriched"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by holding downstream consumption of staging.orders_enriched (mart.daily_revenue is tier-1), then roll back build_orders_enriched to v1.0.0 and recompute b0033 with the payment_status mapping restored, followed by a tightened payment_status check. The root cause is the chg-0009 refactor of the payment_status mapping in v1.1.0, which the diagnosis places inside the job."
+       },
+       "id": "toolu_01NTpTnkWKfsvWvoWHX1xzUM",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5329,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 2121,
+      "total_tokens": 7450
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}

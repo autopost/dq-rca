@@ -1,0 +1,553 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0030:raw.orders": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_015nEYZtCBYtnxgK9BcFxSQn",
+       "input": {
+        "run_a": "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2",
+        "run_b": "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01EEeKfzSBD9kFFB3C4KPmAg",
+       "input": {
+        "dataset": "raw.orders"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2605e-c565-74a8-babf-0a1e0a96a1a8-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtD3S7JyKpSgX9pL9Qwr",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4523,
+       "output_tokens": 176,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_a": "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2",
+        "run_b": "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2"
+       },
+       "id": "toolu_015nEYZtCBYtnxgK9BcFxSQn",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01EEeKfzSBD9kFFB3C4KPmAg",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4523,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 176,
+      "total_tokens": 4699
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Ws1cH8TJ5zeHpYxYab5eLk",
+       "input": {
+        "run_a": "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2",
+        "run_b": "run:4ec4e9e6-91b8-4dd4-9e52-ca9dc48fabbf"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2605e-cc9f-7188-84bd-3bb1a63e15b4-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtD3ZwMiPWrBckCKt9XC",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4890,
+       "output_tokens": 126,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_a": "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2",
+        "run_b": "run:4ec4e9e6-91b8-4dd4-9e52-ca9dc48fabbf"
+       },
+       "id": "toolu_01Ws1cH8TJ5zeHpYxYab5eLk",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4890,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 126,
+      "total_tokens": 5016
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_013BYdqF3n7BtaGXi7jo1Rst",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1 (chg-0008)",
+            "evidence": [
+             "finding:raw.orders/b0030/null_rate/customer_id/learned/null_rate",
+             "change:chg-0008 deployed 2026-03-02 22:23"
+            ],
+            "reason": "The null appears in raw.orders, which is upstream of build_orders_enriched; the job deploy happened the evening before and cannot explain nulls already present at the origin. The job only reports the added customer_ref column as an input change, which is consistent with the upstream change."
+           },
+           {
+            "alternative": "Unrelated changes (bi.revenue_dashboard chg-0010, src.payments_api chg-0012)",
+            "evidence": [
+             "change:chg-0010 not in the lineage of the origin",
+             "change:chg-0012 not in the lineage of the origin"
+            ],
+            "reason": "Not in the lineage of raw.orders; they do not feed the origin."
+           },
+           {
+            "alternative": "upstream_outage or duplicate_load",
+            "evidence": [
+             "profile_history:raw.orders:rows"
+            ],
+            "reason": "Row count of raw.orders in b0030 (618) is within the normal range (551-615), so there is no sign of missing or duplicated volume; the anomaly is a column-level null shift."
+           }
+          ],
+          "statement": "The producer src.orders_service changed its schema before batch b0030 (release 2.3.0 'customer API v2 rollout', deployed 2026-03-03 05:34, shortly before the batch). The new payload renames customer_id to customer_ref. load_orders v1.0.0 then loaded raw.orders with customer_id entirely null (100%), which propagated to staging.orders_enriched and mart.customer_segments (row count fell to 0).",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/schema_drift/_/learned: schema changed since b0029, added customer_ref",
+           "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2: input src.orders_service schema changed since b0029: added customer_ref, removed customer_id",
+           "profile_history:raw.orders:customer_id: null_rate 0.0 for b0024-b0029, jumps to 1.0 at b0030 and stays 1.0 at b0031",
+           "finding:raw.orders/b0030/null_rate/customer_id/declared: null rate 100.0% vs allowed 0.0%",
+           "finding:staging.orders_enriched/b0030/null_rate/customer_id/learned/null_rate: downstream null rate 1 at the same batch",
+           "change:chg-0011: src.orders_service deployed 2.3.0 at 2026-03-03 05:34, before the batch run at 07:05",
+           "finding:mart.customer_segments/b0030/volume/_/learned/row_count: row count 0 vs median 366.5"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "Alternative: the producer kept a customer identifier under a new field name (customer_ref) with different semantics or format, so customer_id is legitimately absent. Less likely than a plain schema change, since the field was removed rather than redefined.",
+          "supporting_evidence": [
+           "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2: added customer_ref, removed customer_id"
+          ]
+         }
+        ],
+        "open_questions": "[\"Confirm with team-orders that release 2.3.0 renamed customer_id to customer_ref and whether the change was intended.\",\"Sample src.orders_service or raw.orders for batch b0030 to verify customer_ref values match prior customer_id semantics (not profiled upstream).\",\"Confirm whether mart.customer_segments' zero row count is caused solely by the null customer_id, since it contains PII and row sampling is disabled.\",\"Check whether the src.orders_service 2.3.0 deploy was announced as a breaking change.\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2605e-d27e-7603-b79d-3a03d20d7d44-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtD3gFsECAbB2uXmHaEW",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5082,
+       "output_tokens": 1360,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1 (chg-0008)",
+            "evidence": [
+             "finding:raw.orders/b0030/null_rate/customer_id/learned/null_rate",
+             "change:chg-0008 deployed 2026-03-02 22:23"
+            ],
+            "reason": "The null appears in raw.orders, which is upstream of build_orders_enriched; the job deploy happened the evening before and cannot explain nulls already present at the origin. The job only reports the added customer_ref column as an input change, which is consistent with the upstream change."
+           },
+           {
+            "alternative": "Unrelated changes (bi.revenue_dashboard chg-0010, src.payments_api chg-0012)",
+            "evidence": [
+             "change:chg-0010 not in the lineage of the origin",
+             "change:chg-0012 not in the lineage of the origin"
+            ],
+            "reason": "Not in the lineage of raw.orders; they do not feed the origin."
+           },
+           {
+            "alternative": "upstream_outage or duplicate_load",
+            "evidence": [
+             "profile_history:raw.orders:rows"
+            ],
+            "reason": "Row count of raw.orders in b0030 (618) is within the normal range (551-615), so there is no sign of missing or duplicated volume; the anomaly is a column-level null shift."
+           }
+          ],
+          "statement": "The producer src.orders_service changed its schema before batch b0030 (release 2.3.0 'customer API v2 rollout', deployed 2026-03-03 05:34, shortly before the batch). The new payload renames customer_id to customer_ref. load_orders v1.0.0 then loaded raw.orders with customer_id entirely null (100%), which propagated to staging.orders_enriched and mart.customer_segments (row count fell to 0).",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/schema_drift/_/learned: schema changed since b0029, added customer_ref",
+           "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2: input src.orders_service schema changed since b0029: added customer_ref, removed customer_id",
+           "profile_history:raw.orders:customer_id: null_rate 0.0 for b0024-b0029, jumps to 1.0 at b0030 and stays 1.0 at b0031",
+           "finding:raw.orders/b0030/null_rate/customer_id/declared: null rate 100.0% vs allowed 0.0%",
+           "finding:staging.orders_enriched/b0030/null_rate/customer_id/learned/null_rate: downstream null rate 1 at the same batch",
+           "change:chg-0011: src.orders_service deployed 2.3.0 at 2026-03-03 05:34, before the batch run at 07:05",
+           "finding:mart.customer_segments/b0030/volume/_/learned/row_count: row count 0 vs median 366.5"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "Alternative: the producer kept a customer identifier under a new field name (customer_ref) with different semantics or format, so customer_id is legitimately absent. Less likely than a plain schema change, since the field was removed rather than redefined.",
+          "supporting_evidence": [
+           "run:8e098050-07a0-4c33-ba5d-d4ca26f389c2: added customer_ref, removed customer_id"
+          ]
+         }
+        ],
+        "open_questions": "[\"Confirm with team-orders that release 2.3.0 renamed customer_id to customer_ref and whether the change was intended.\",\"Sample src.orders_service or raw.orders for batch b0030 to verify customer_ref values match prior customer_id semantics (not profiled upstream).\",\"Confirm whether mart.customer_segments' zero row count is caused solely by the null customer_id, since it contains PII and row sampling is disabled.\",\"Check whether the src.orders_service 2.3.0 deploy was announced as a breaking change.\"]}]"
+       },
+       "id": "toolu_013BYdqF3n7BtaGXi7jo1Rst",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5082,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1360,
+      "total_tokens": 6442
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01T1SFzSgrAkZffLV37eCFTR",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notify: incident inc:b0030:raw.orders (sev1). Mark batch_id='b0030' as quarantined in raw.orders, staging.orders_enriched and mart.customer_segments; hold downstream refresh of mart.customer_segments and mart.daily_revenue until b0030 is corrected. Notify team-marketing-analytics (customer_segments owner) and team-finance-analytics (daily_revenue owner) that their b0030-derived figures are unreliable.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null customer_id batch from spreading into the tier-1 revenue mart and the segment mart while the fix is prepared.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.customer_segments",
+          "title": "Hold consumers of batch b0030 and flag sev1 incident"
+         },
+         {
+          "artifact": "Owner team-orders: release src.orders_service 2.3.0 ('customer API v2 rollout', deployed 2026-03-03 05:34) renamed customer_id to customer_ref in the payload. Required: (1) decide whether to restore customer_id in the payload or keep customer_ref as a versioned change; (2) if renamed, publish the change in the data contract and give data-platform a deprecation window and sample payloads; (3) confirm which batches (from b0030 onward) carry customer_ref only.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The root cause lies in the producer's release, outside the data platform, so the producer team must decide and fix the contract.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.orders_service",
+          "title": "Hand over producer contract break to team-orders"
+         },
+         {
+          "artifact": "load_orders (v1.0.0) loader mapping, diff:\n- target: raw.orders.customer_id\n-  source: payload.customer_id\n+  source: COALESCE(payload.customer_id, payload.customer_ref)\nMake the mapping explicit per schema version, fail the batch if the mapped column is null for 100% of rows, then re-run load for batch b0030 after the producer decision in the previous action. Keep customer_ref as a raw column.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "The loader silently mapped a missing field to nulls; mapping must follow the new producer field name and must fail loudly instead of loading nulls.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Repair load_orders mapping for customer_ref and re-run b0030"
+         },
+         {
+          "artifact": "UPDATE raw.orders SET customer_id = customer_ref WHERE batch_id = 'b0030' AND customer_id IS NULL AND customer_ref IS NOT NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Restores customer_id for the affected batch from the value the producer sent under the new name; only null rows in b0030 are touched. Run only after team-orders confirms customer_ref is the same identifier as the old customer_id.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Recompute customer_id for batch b0030 in raw.orders from customer_ref"
+         },
+         {
+          "artifact": "checks:\n  - dataset: raw.orders\n    name: customer_id_not_all_null\n    expr: null_rate(customer_id) <= 0.05\n    severity: sev1\n    on_fail: block_downstream_publish\n  - dataset: raw.orders\n    name: schema_contract_no_removed_columns\n    expr: no columns removed or renamed vs contract src.orders_service\n    severity: sev1\n    on_fail: fail_load",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "A 100% null key column and an unannounced rename should block the load instead of being detected only downstream after row counts drop.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add null-rate and schema-rename contract checks on raw.orders"
+         }
+        ],
+        "summary": "Upstream producer src.orders_service release 2.3.0 renamed customer_id to customer_ref, so load_orders v1.0.0 loaded batch b0030 with customer_id entirely null, which propagated to staging.orders_enriched and mart.customer_segments. Contain by holding mart and staging consumers for b0030, escalate the producer contract break to team-orders, repair the loader mapping, backfill the affected batch once the source is fixed, and add a null-rate/schema-contract check to catch recurrence before load."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2605f-6192-7799-954b-222614db27f5-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtD6P7ZdJBSX3os9shJF",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3487,
+       "output_tokens": 1549,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notify: incident inc:b0030:raw.orders (sev1). Mark batch_id='b0030' as quarantined in raw.orders, staging.orders_enriched and mart.customer_segments; hold downstream refresh of mart.customer_segments and mart.daily_revenue until b0030 is corrected. Notify team-marketing-analytics (customer_segments owner) and team-finance-analytics (daily_revenue owner) that their b0030-derived figures are unreliable.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null customer_id batch from spreading into the tier-1 revenue mart and the segment mart while the fix is prepared.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.customer_segments",
+          "title": "Hold consumers of batch b0030 and flag sev1 incident"
+         },
+         {
+          "artifact": "Owner team-orders: release src.orders_service 2.3.0 ('customer API v2 rollout', deployed 2026-03-03 05:34) renamed customer_id to customer_ref in the payload. Required: (1) decide whether to restore customer_id in the payload or keep customer_ref as a versioned change; (2) if renamed, publish the change in the data contract and give data-platform a deprecation window and sample payloads; (3) confirm which batches (from b0030 onward) carry customer_ref only.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The root cause lies in the producer's release, outside the data platform, so the producer team must decide and fix the contract.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.orders_service",
+          "title": "Hand over producer contract break to team-orders"
+         },
+         {
+          "artifact": "load_orders (v1.0.0) loader mapping, diff:\n- target: raw.orders.customer_id\n-  source: payload.customer_id\n+  source: COALESCE(payload.customer_id, payload.customer_ref)\nMake the mapping explicit per schema version, fail the batch if the mapped column is null for 100% of rows, then re-run load for batch b0030 after the producer decision in the previous action. Keep customer_ref as a raw column.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "The loader silently mapped a missing field to nulls; mapping must follow the new producer field name and must fail loudly instead of loading nulls.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Repair load_orders mapping for customer_ref and re-run b0030"
+         },
+         {
+          "artifact": "UPDATE raw.orders SET customer_id = customer_ref WHERE batch_id = 'b0030' AND customer_id IS NULL AND customer_ref IS NOT NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Restores customer_id for the affected batch from the value the producer sent under the new name; only null rows in b0030 are touched. Run only after team-orders confirms customer_ref is the same identifier as the old customer_id.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Recompute customer_id for batch b0030 in raw.orders from customer_ref"
+         },
+         {
+          "artifact": "checks:\n  - dataset: raw.orders\n    name: customer_id_not_all_null\n    expr: null_rate(customer_id) <= 0.05\n    severity: sev1\n    on_fail: block_downstream_publish\n  - dataset: raw.orders\n    name: schema_contract_no_removed_columns\n    expr: no columns removed or renamed vs contract src.orders_service\n    severity: sev1\n    on_fail: fail_load",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "A 100% null key column and an unannounced rename should block the load instead of being detected only downstream after row counts drop.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add null-rate and schema-rename contract checks on raw.orders"
+         }
+        ],
+        "summary": "Upstream producer src.orders_service release 2.3.0 renamed customer_id to customer_ref, so load_orders v1.0.0 loaded batch b0030 with customer_id entirely null, which propagated to staging.orders_enriched and mart.customer_segments. Contain by holding mart and staging consumers for b0030, escalate the producer contract break to team-orders, repair the loader mapping, backfill the affected batch once the source is fixed, and add a null-rate/schema-contract check to catch recurrence before load."
+       },
+       "id": "toolu_01T1SFzSgrAkZffLV37eCFTR",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3487,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1549,
+      "total_tokens": 5036
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}

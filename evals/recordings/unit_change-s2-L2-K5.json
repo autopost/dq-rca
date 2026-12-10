@@ -1,0 +1,853 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0032:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_013cppqW3oe4VWJMTZh6saw2",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "semantic_change",
+          "confidence": 0.7,
+          "open_questions": [
+           "Does src.payments_api 4.2.0 emit amounts in a different unit (e.g., minor units/cents) or scale for the amount field? Compare a sample of raw amounts against provider API v3 docs or source records.",
+           "Is the anomaly confined to records from the new API version, or does it affect the whole batch?",
+           "Was src.payments_api 4.2.0 change coordinated with team-payments and is it rolled back or fixed?"
+          ],
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments or build_orders_enriched",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b",
+             "change:chg-0009"
+            ],
+            "reason": "Shift is already present in raw.payments right after load (load_payments v1.0.0 has no recent change). Build_orders_enriched 1.0.3 is a logging-only release and downstream of the origin."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "change:chg-0014",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "The job change came after the amount shift was already visible in raw.payments and its scope is downstream; mart.daily_revenue only inherits the inflated values."
+           },
+           {
+            "alternative": "infra or warehouse changes (scheduler scaling, work_mem, storage resize)",
+            "evidence": [
+             "change:chg-0008",
+             "change:chg-0010",
+             "change:chg-0011",
+             "change:chg-0012"
+            ],
+            "reason": "Not in the lineage of the origin; they do not alter payment values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count of raw.payments in b0032 (566) is in line with prior batches (537-597); the shift is in value magnitude, not volume."
+           }
+          ],
+          "statement": "Upstream source src.payments_api changed in release 4.2.0 (migration to provider API v3, deployed 2026-03-03 07:49) so that amount values in batch b0032 arrive in a different unit or scale (values ~100x the baseline, p50 5799 vs 59.78, max 85607 vs declared max 10000). The change propagated unchanged through raw.payments into staging.orders_enriched and mart.customer_segments / mart.daily_revenue. The data still conforms to shape, so this is a meaning change rather than a schema break. The payments_api release is the most probable origin; the exact unit change (e.g., cents vs. currency units) still needs confirmation.",
+          "supporting_evidence": [
+           "change:chg-0013",
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "lineage:raw.payments",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.15,
+          "open_questions": [
+           "Does load_payments apply any unit conversion, and did its configuration change?"
+          ],
+          "ruled_out": [
+           {
+            "alternative": "load_payments transformation regression",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "No job version change for load_payments; the run completed normally."
+           }
+          ],
+          "statement": "Less likely alternative: a defect in the load or enrichment chain multiplied amounts in b0032 (e.g., a currency or unit conversion applied twice). This would fit the 100x magnitude but there is no job change at the origin.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50"
+          ]
+         }
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2612d-6764-730e-bea7-0d5a0a346963-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtWFfW35kwtUJa5Zb8oB",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5067,
+       "output_tokens": 1320,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "semantic_change",
+          "confidence": 0.7,
+          "open_questions": [
+           "Does src.payments_api 4.2.0 emit amounts in a different unit (e.g., minor units/cents) or scale for the amount field? Compare a sample of raw amounts against provider API v3 docs or source records.",
+           "Is the anomaly confined to records from the new API version, or does it affect the whole batch?",
+           "Was src.payments_api 4.2.0 change coordinated with team-payments and is it rolled back or fixed?"
+          ],
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments or build_orders_enriched",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b",
+             "change:chg-0009"
+            ],
+            "reason": "Shift is already present in raw.payments right after load (load_payments v1.0.0 has no recent change). Build_orders_enriched 1.0.3 is a logging-only release and downstream of the origin."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "change:chg-0014",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "The job change came after the amount shift was already visible in raw.payments and its scope is downstream; mart.daily_revenue only inherits the inflated values."
+           },
+           {
+            "alternative": "infra or warehouse changes (scheduler scaling, work_mem, storage resize)",
+            "evidence": [
+             "change:chg-0008",
+             "change:chg-0010",
+             "change:chg-0011",
+             "change:chg-0012"
+            ],
+            "reason": "Not in the lineage of the origin; they do not alter payment values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count of raw.payments in b0032 (566) is in line with prior batches (537-597); the shift is in value magnitude, not volume."
+           }
+          ],
+          "statement": "Upstream source src.payments_api changed in release 4.2.0 (migration to provider API v3, deployed 2026-03-03 07:49) so that amount values in batch b0032 arrive in a different unit or scale (values ~100x the baseline, p50 5799 vs 59.78, max 85607 vs declared max 10000). The change propagated unchanged through raw.payments into staging.orders_enriched and mart.customer_segments / mart.daily_revenue. The data still conforms to shape, so this is a meaning change rather than a schema break. The payments_api release is the most probable origin; the exact unit change (e.g., cents vs. currency units) still needs confirmation.",
+          "supporting_evidence": [
+           "change:chg-0013",
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "lineage:raw.payments",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.15,
+          "open_questions": [
+           "Does load_payments apply any unit conversion, and did its configuration change?"
+          ],
+          "ruled_out": [
+           {
+            "alternative": "load_payments transformation regression",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "No job version change for load_payments; the run completed normally."
+           }
+          ],
+          "statement": "Less likely alternative: a defect in the load or enrichment chain multiplied amounts in b0032 (e.g., a currency or unit conversion applied twice). This would fit the 100x magnitude but there is no job change at the origin.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50"
+          ]
+         }
+        ]
+       },
+       "id": "toolu_013cppqW3oe4VWJMTZh6saw2",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5067,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1320,
+      "total_tokens": 6387
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_011N3LPsmXikA91BDpb5MSdu",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "semantic_change",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments or build_orders_enriched",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b",
+             "change:chg-0009"
+            ],
+            "reason": "Shift is already present in raw.payments right after load (load_payments v1.0.0 has no recent change). Build_orders_enriched 1.0.3 is a logging-only release and downstream of the origin."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "change:chg-0014",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "The job change came after the amount shift was already visible in raw.payments and its scope is downstream; mart.daily_revenue only inherits the inflated values."
+           },
+           {
+            "alternative": "infra or warehouse changes (scheduler scaling, work_mem, storage resize)",
+            "evidence": [
+             "change:chg-0008",
+             "change:chg-0010",
+             "change:chg-0011",
+             "change:chg-0012"
+            ],
+            "reason": "Not in the lineage of the origin; they do not alter payment values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count of raw.payments in b0032 (566) is in line with prior batches (537-597); the shift is in value magnitude, not volume."
+           }
+          ],
+          "statement": "Upstream source src.payments_api changed in release 4.2.0 (migration to provider API v3, deployed 2026-03-03 07:49) so that amount values in batch b0032 arrive in a different unit or scale (values ~100x the baseline, p50 5799 vs 59.78, max 85607 vs declared max 10000). The change propagated unchanged through raw.payments into staging.orders_enriched and mart.customer_segments / mart.daily_revenue. The data still conforms to shape, so this is a meaning change rather than a schema break. The payments_api release is the most probable origin; the exact unit change (e.g., cents vs. currency units) still needs confirmation.",
+          "supporting_evidence": [
+           "change:chg-0013",
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "lineage:raw.payments",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.15,
+          "ruled_out": [
+           {
+            "alternative": "load_payments transformation regression",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "No job version change for load_payments; the run completed normally."
+           }
+          ],
+          "statement": "Less likely alternative: a defect in the load or enrichment chain multiplied amounts in b0032 (e.g., a currency or unit conversion applied twice). This would fit the 100x magnitude but there is no job change at the origin.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50"
+          ]
+         }
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2612d-80e6-70f9-baa6-98144389894a-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtWGARqGj1X7TFm3LDRU",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 6641,
+       "output_tokens": 1179,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "semantic_change",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments or build_orders_enriched",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b",
+             "change:chg-0009"
+            ],
+            "reason": "Shift is already present in raw.payments right after load (load_payments v1.0.0 has no recent change). Build_orders_enriched 1.0.3 is a logging-only release and downstream of the origin."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "change:chg-0014",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "The job change came after the amount shift was already visible in raw.payments and its scope is downstream; mart.daily_revenue only inherits the inflated values."
+           },
+           {
+            "alternative": "infra or warehouse changes (scheduler scaling, work_mem, storage resize)",
+            "evidence": [
+             "change:chg-0008",
+             "change:chg-0010",
+             "change:chg-0011",
+             "change:chg-0012"
+            ],
+            "reason": "Not in the lineage of the origin; they do not alter payment values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count of raw.payments in b0032 (566) is in line with prior batches (537-597); the shift is in value magnitude, not volume."
+           }
+          ],
+          "statement": "Upstream source src.payments_api changed in release 4.2.0 (migration to provider API v3, deployed 2026-03-03 07:49) so that amount values in batch b0032 arrive in a different unit or scale (values ~100x the baseline, p50 5799 vs 59.78, max 85607 vs declared max 10000). The change propagated unchanged through raw.payments into staging.orders_enriched and mart.customer_segments / mart.daily_revenue. The data still conforms to shape, so this is a meaning change rather than a schema break. The payments_api release is the most probable origin; the exact unit change (e.g., cents vs. currency units) still needs confirmation.",
+          "supporting_evidence": [
+           "change:chg-0013",
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "lineage:raw.payments",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.15,
+          "ruled_out": [
+           {
+            "alternative": "load_payments transformation regression",
+            "evidence": [
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "No job version change for load_payments; the run completed normally."
+           }
+          ],
+          "statement": "Less likely alternative: a defect in the load or enrichment chain multiplied amounts in b0032 (e.g., a currency or unit conversion applied twice). This would fit the 100x magnitude but there is no job change at the origin.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50"
+          ]
+         }
+        ]
+       },
+       "id": "toolu_011N3LPsmXikA91BDpb5MSdu",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 6641,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1179,
+      "total_tokens": 7820
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01QDgyp3bcSrabXkUEkCfrYV",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Notify team-finance-analytics (mart.daily_revenue, tier-1) and team-marketing-analytics (mart.customer_segments) and team-data-platform (staging.orders_enriched) that batch_id b0032 carries amounts ~100x baseline; do not publish or report revenue for b0032 until corrected. Pause any downstream refresh that would re-aggregate b0032.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Sev1 incident; tier-1 revenue mart currently shows gross_revenue inflated by roughly 1000x for the affected batch, so consumers must be stopped before any correction is applied.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of batch b0032 and flag marts as unreliable"
+         },
+         {
+          "artifact": "To team-payments: release 4.2.0 (provider API v3 migration, deployed 2026-03-03 07:49) changed amount units/scale for batch b0032 (p50 5799 vs baseline ~60, max 85607 vs declared max 10000). Confirm whether amounts are now in cents vs currency units, correct the mapping for the v3 response, re-send or re-extract b0032 with correct amounts, and confirm the exact conversion factor in writing so the data-platform correction can be applied.",
+          "kind": "escalation",
+          "phase": "escalation",
+          "rationale": "The origin is the producer release; only the owning team can fix the mapping and confirm the exact unit factor.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "team-payments: confirm and roll back the unit change in src.payments_api 4.2.0"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100 WHERE batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "If team-payments confirms a pure cents-to-currency shift of 100x, dividing the b0032 rows restores the baseline scale; apply only after confirmation and after the factor is verified against the p50 (~60). Downstream staging and marts must be rebuilt for b0032 afterwards.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Rescale b0032 amounts in raw.payments after confirmation"
+         },
+         {
+          "artifact": "Re-run load/build for batch b0032 in order: staging.orders_enriched (build_orders_enriched 1.0.3, paid_amount from corrected raw.payments.amount), then mart.daily_revenue (build_daily_revenue 1.1.0) and mart.customer_segments; verify p50 of paid_amount and gross_revenue returns to baseline (~60 and ~5.6k per day scale) before releasing holds.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Downstream tables hold the inflated values inherited from raw.payments and must be recomputed rather than patched independently to keep them consistent.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild downstream datasets for b0032 after raw correction"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: amount_batch_median_within_baseline\n    type: learned\n    column: amount\n    aggregate: p50\n    baseline_window: 30_batches\n    max_relative_deviation: 0.5\n    severity: sev1\n  - name: amount_declared_range\n    type: declared\n    column: amount\n    min: 0.0\n    max: 10000.0\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing declared max check fired but the learned p50 shift was not blocking; a batch-level median check on the scale of amount would stop a unit change before it reaches marts.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Add a batch-level magnitude check on raw.payments.amount"
+         },
+         {
+          "artifact": "Route: when raw.payments batch fails amount_batch_median_within_baseline or amount_declared_range, mark the batch quarantined and block publication of staging.orders_enriched and mart.daily_revenue / mart.customer_segments for that batch_id; page team-data-platform and team-payments.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Prevents a semantic change from silently propagating to tier-1 revenue reporting, as happened here where the shift reached marts unchanged.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Gate marts on raw.payments quality status"
+         }
+        ],
+        "summary": "Batch b0032 amounts arrived ~100x inflated after src.payments_api 4.2.0 (provider API v3 migration), propagating into raw.payments, staging.orders_enriched, and marts. Plan: quarantine the batch in consumers, correct the affected b0032 rows once the unit change is confirmed, escalate to team-payments, and add a unit-aware check and alert to catch recurrence."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2612d-9201-7389-8166-5c77cd4baf27-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtWGU5Ub9V3gmwMFPYNJ",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3583,
+       "output_tokens": 1719,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Notify team-finance-analytics (mart.daily_revenue, tier-1) and team-marketing-analytics (mart.customer_segments) and team-data-platform (staging.orders_enriched) that batch_id b0032 carries amounts ~100x baseline; do not publish or report revenue for b0032 until corrected. Pause any downstream refresh that would re-aggregate b0032.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Sev1 incident; tier-1 revenue mart currently shows gross_revenue inflated by roughly 1000x for the affected batch, so consumers must be stopped before any correction is applied.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of batch b0032 and flag marts as unreliable"
+         },
+         {
+          "artifact": "To team-payments: release 4.2.0 (provider API v3 migration, deployed 2026-03-03 07:49) changed amount units/scale for batch b0032 (p50 5799 vs baseline ~60, max 85607 vs declared max 10000). Confirm whether amounts are now in cents vs currency units, correct the mapping for the v3 response, re-send or re-extract b0032 with correct amounts, and confirm the exact conversion factor in writing so the data-platform correction can be applied.",
+          "kind": "escalation",
+          "phase": "escalation",
+          "rationale": "The origin is the producer release; only the owning team can fix the mapping and confirm the exact unit factor.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "team-payments: confirm and roll back the unit change in src.payments_api 4.2.0"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100 WHERE batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "If team-payments confirms a pure cents-to-currency shift of 100x, dividing the b0032 rows restores the baseline scale; apply only after confirmation and after the factor is verified against the p50 (~60). Downstream staging and marts must be rebuilt for b0032 afterwards.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Rescale b0032 amounts in raw.payments after confirmation"
+         },
+         {
+          "artifact": "Re-run load/build for batch b0032 in order: staging.orders_enriched (build_orders_enriched 1.0.3, paid_amount from corrected raw.payments.amount), then mart.daily_revenue (build_daily_revenue 1.1.0) and mart.customer_segments; verify p50 of paid_amount and gross_revenue returns to baseline (~60 and ~5.6k per day scale) before releasing holds.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Downstream tables hold the inflated values inherited from raw.payments and must be recomputed rather than patched independently to keep them consistent.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild downstream datasets for b0032 after raw correction"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: amount_batch_median_within_baseline\n    type: learned\n    column: amount\n    aggregate: p50\n    baseline_window: 30_batches\n    max_relative_deviation: 0.5\n    severity: sev1\n  - name: amount_declared_range\n    type: declared\n    column: amount\n    min: 0.0\n    max: 10000.0\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing declared max check fired but the learned p50 shift was not blocking; a batch-level median check on the scale of amount would stop a unit change before it reaches marts.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Add a batch-level magnitude check on raw.payments.amount"
+         },
+         {
+          "artifact": "Route: when raw.payments batch fails amount_batch_median_within_baseline or amount_declared_range, mark the batch quarantined and block publication of staging.orders_enriched and mart.daily_revenue / mart.customer_segments for that batch_id; page team-data-platform and team-payments.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Prevents a semantic change from silently propagating to tier-1 revenue reporting, as happened here where the shift reached marts unchanged.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Gate marts on raw.payments quality status"
+         }
+        ],
+        "summary": "Batch b0032 amounts arrived ~100x inflated after src.payments_api 4.2.0 (provider API v3 migration), propagating into raw.payments, staging.orders_enriched, and marts. Plan: quarantine the batch in consumers, correct the affected b0032 rows once the unit change is confirmed, escalate to team-payments, and add a unit-aware check and alert to catch recurrence."
+       },
+       "id": "toolu_01QDgyp3bcSrabXkUEkCfrYV",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3583,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1719,
+      "total_tokens": 5302
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01NFY7XRgyqPnhQWLmkMKKxq",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Notify team-finance-analytics (mart.daily_revenue, tier-1), team-marketing-analytics (mart.customer_segments) and team-data-platform (staging.orders_enriched) that batch_id b0032 carries amounts ~100x baseline; do not publish or report revenue for b0032 until corrected. Pause any downstream refresh that would re-aggregate b0032.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Sev1 incident; tier-1 revenue mart currently shows gross_revenue inflated roughly 100x for the affected batch, so consumers must be stopped before any correction is applied.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of batch b0032 and flag marts as unreliable"
+         },
+         {
+          "artifact": "To team-payments: release 4.2.0 (provider API v3 migration, deployed 2026-03-03 07:49) changed amount units/scale for batch b0032 (p50 5799 vs baseline ~60, max 85607 vs declared max 10000). Confirm whether amounts are now in cents vs currency units, correct the mapping for the v3 response, re-send or re-extract b0032 with correct amounts, and confirm the exact conversion factor in writing before the data-platform correction is applied.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The origin is the producer release; only the owning team can fix the mapping and confirm the exact unit factor.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "team-payments: confirm and roll back the unit change in src.payments_api 4.2.0"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100 WHERE batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "If team-payments confirms a pure cents-to-currency shift of 100x, dividing the b0032 rows restores baseline scale; apply only after confirmation and after the factor is verified against the p50 (~60). Downstream tables must be rebuilt for b0032 afterwards.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Rescale b0032 amounts in raw.payments after confirmation"
+         },
+         {
+          "artifact": "Re-run build for batch b0032 in order: staging.orders_enriched (build_orders_enriched 1.0.3, paid_amount from corrected raw.payments.amount), then mart.daily_revenue (build_daily_revenue 1.1.0) and mart.customer_segments; verify p50 of paid_amount returns to ~60 and gross_revenue returns to baseline scale before releasing holds.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Downstream tables hold the inflated values inherited from raw.payments and must be recomputed rather than patched independently to keep them consistent.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild downstream datasets for b0032 after raw correction"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: amount_batch_median_within_baseline\n    type: learned\n    column: amount\n    aggregate: p50\n    baseline_window: 30_batches\n    max_relative_deviation: 0.5\n    severity: sev1\n  - name: amount_declared_range\n    type: declared\n    column: amount\n    min: 0.0\n    max: 10000.0\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned p50 shift was flagged but not blocking; a batch-level median check would stop a unit change before it reaches marts.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Add a batch-level magnitude check on raw.payments.amount"
+         },
+         {
+          "artifact": "Route: when raw.payments batch fails amount_batch_median_within_baseline or amount_declared_range, mark the batch quarantined and block publication of staging.orders_enriched and mart.daily_revenue / mart.customer_segments for that batch_id; page team-data-platform and team-payments.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Prevents a semantic change from silently propagating to tier-1 revenue reporting, as happened here where the shift reached marts unchanged.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Gate marts on raw.payments quality status"
+         }
+        ],
+        "summary": "Batch b0032 amounts arrived ~100x inflated after src.payments_api 4.2.0 (provider API v3 migration), propagating into raw.payments, staging.orders_enriched, and marts. Plan: contain consumers of b0032, escalate to team-payments to confirm the unit change and re-send the batch, correct and rebuild b0032 downstream, and add a magnitude check and gating alert to catch recurrence."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2612d-b002-707e-a59b-973340cd4c40-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtWH2wfGkWDuUGZ2LZGD",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5517,
+       "output_tokens": 1741,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Notify team-finance-analytics (mart.daily_revenue, tier-1), team-marketing-analytics (mart.customer_segments) and team-data-platform (staging.orders_enriched) that batch_id b0032 carries amounts ~100x baseline; do not publish or report revenue for b0032 until corrected. Pause any downstream refresh that would re-aggregate b0032.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Sev1 incident; tier-1 revenue mart currently shows gross_revenue inflated roughly 100x for the affected batch, so consumers must be stopped before any correction is applied.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of batch b0032 and flag marts as unreliable"
+         },
+         {
+          "artifact": "To team-payments: release 4.2.0 (provider API v3 migration, deployed 2026-03-03 07:49) changed amount units/scale for batch b0032 (p50 5799 vs baseline ~60, max 85607 vs declared max 10000). Confirm whether amounts are now in cents vs currency units, correct the mapping for the v3 response, re-send or re-extract b0032 with correct amounts, and confirm the exact conversion factor in writing before the data-platform correction is applied.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The origin is the producer release; only the owning team can fix the mapping and confirm the exact unit factor.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "team-payments: confirm and roll back the unit change in src.payments_api 4.2.0"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100 WHERE batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "If team-payments confirms a pure cents-to-currency shift of 100x, dividing the b0032 rows restores baseline scale; apply only after confirmation and after the factor is verified against the p50 (~60). Downstream tables must be rebuilt for b0032 afterwards.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Rescale b0032 amounts in raw.payments after confirmation"
+         },
+         {
+          "artifact": "Re-run build for batch b0032 in order: staging.orders_enriched (build_orders_enriched 1.0.3, paid_amount from corrected raw.payments.amount), then mart.daily_revenue (build_daily_revenue 1.1.0) and mart.customer_segments; verify p50 of paid_amount returns to ~60 and gross_revenue returns to baseline scale before releasing holds.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Downstream tables hold the inflated values inherited from raw.payments and must be recomputed rather than patched independently to keep them consistent.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild downstream datasets for b0032 after raw correction"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: amount_batch_median_within_baseline\n    type: learned\n    column: amount\n    aggregate: p50\n    baseline_window: 30_batches\n    max_relative_deviation: 0.5\n    severity: sev1\n  - name: amount_declared_range\n    type: declared\n    column: amount\n    min: 0.0\n    max: 10000.0\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned p50 shift was flagged but not blocking; a batch-level median check would stop a unit change before it reaches marts.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Add a batch-level magnitude check on raw.payments.amount"
+         },
+         {
+          "artifact": "Route: when raw.payments batch fails amount_batch_median_within_baseline or amount_declared_range, mark the batch quarantined and block publication of staging.orders_enriched and mart.daily_revenue / mart.customer_segments for that batch_id; page team-data-platform and team-payments.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Prevents a semantic change from silently propagating to tier-1 revenue reporting, as happened here where the shift reached marts unchanged.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Gate marts on raw.payments quality status"
+         }
+        ],
+        "summary": "Batch b0032 amounts arrived ~100x inflated after src.payments_api 4.2.0 (provider API v3 migration), propagating into raw.payments, staging.orders_enriched, and marts. Plan: contain consumers of b0032, escalate to team-payments to confirm the unit change and re-send the batch, correct and rebuild b0032 downstream, and add a magnitude check and gating alert to catch recurrence."
+       },
+       "id": "toolu_01NFY7XRgyqPnhQWLmkMKKxq",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5517,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1741,
+      "total_tokens": 7258
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}

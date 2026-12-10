@@ -75,6 +75,37 @@ K=5 escalation; fixed by E7), and `late_arrival` diagnosed when the data had not
 arrived, where an outage and a delay cannot be told apart (0/3 at L1 and L2; fixed by
 re-diagnosis on arrival, ADR-0022).
 
+## Second full run (after E7 and ADR-0022)
+
+Commit `0456295`, same scenarios and seeds, $0.79, 0 false alarms. Full tables in
+`evals/results/2026-12-10_claude-haiku-5-5/summary.md`:
+
+| Config | RCA top-1 | RCA top-3 | Attribution | Grounded w/o retry | Plan valid 1st try | Cost |
+|---|---|---|---|---|---|---|
+| L0/K0 | 17/18 | 18/18 | n/a | 67/67 | 57/66 | $0.194 |
+| L0/K5 | 16/18 | 17/18 | n/a | 48/67 | 49/65 | $0.292 |
+| L1/K5 | 17/18 | 17/18 | n/a | 18/21 | 5/20 | $0.125 |
+| L2/K0 | 15/18 | 17/18 | 8/9 | 20/21 | 15/20 | $0.070 |
+| L2/K5 | 16/18 | 17/18 | 9/9 | 21/21 | 11/21 | $0.111 |
+
+At L1 and L2 the denominators of per-investigation metrics are 21: `late_arrival`
+incidents are investigated twice, once more when the data arrives (ADR-0022).
+
+Reading it:
+
+- Every configuration now finds the cause in 15 to 17 of 18 faults; `late_arrival` went
+  from 0/3 to 3/3 at L1 and L2/K0. With three seeds per scenario, a difference of one or
+  two faults between configurations is noise, not a ranking.
+- Tools no longer cost accuracy, and they pay off where the prefetch is thin: L1/K5
+  (no run metadata) reaches 17/18, up from 9/18.
+- The remaining misses are spread out; the weakest scenario is `partial_null_bug` at
+  L0 (no lineage, so no way to tell a job bug from bad input).
+- First-try plan validity is low with tools (5/20 at L1/K5), yet every plan is complete
+  after retries. In the recorded L2/K5 plans, the checks rejected SQL that used the
+  producer's new column name (`customer_ref`), which does not exist in the warehouse; two
+  statements in one action; job commands written as SQL; and four malformed submissions.
+  These are the errors ADR-0020 exists to catch before a human sees the plan.
+
 ## Alternatives considered
 
 - **Separate lockstep runs per configuration.** Simpler code, twice the simulation

@@ -1,0 +1,746 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0031:raw.orders": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Gvs69VGBVzrj6KHtD4cRFC",
+       "input": {
+        "run_id": "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_018xJqkZYw5E9JajJTqxn2hB",
+       "input": {
+        "dataset": "raw.orders"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26088-a3a7-7103-81b1-181176eb15e9-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtGXhLV4hR4mpRjrYTFB",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4554,
+       "output_tokens": 124,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c"
+       },
+       "id": "toolu_01Gvs69VGBVzrj6KHtD4cRFC",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_018xJqkZYw5E9JajJTqxn2hB",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4554,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 124,
+      "total_tokens": 4678
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_016R4tFJjPay2DZ3aJeepnxq",
+       "input": {
+        "run_id": "run:06576779-9c2a-4b08-a798-927d279a61dd"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Q4JgL335q2YA65S3nfgyX5",
+       "input": {
+        "run_a": "run:06576779-9c2a-4b08-a798-927d279a61dd",
+        "run_b": "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26088-a8dd-7534-8879-3bec70b06862-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtGXo5krNq5Bx7dn9tEL",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4881,
+       "output_tokens": 189,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "run:06576779-9c2a-4b08-a798-927d279a61dd"
+       },
+       "id": "toolu_016R4tFJjPay2DZ3aJeepnxq",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "run:06576779-9c2a-4b08-a798-927d279a61dd",
+        "run_b": "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c"
+       },
+       "id": "toolu_01Q4JgL335q2YA65S3nfgyX5",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4881,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 189,
+      "total_tokens": 5070
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01LtYCK6kyFnnnvgBYhAGhWs",
+       "input": {
+        "batches": 10,
+        "column": "order_id",
+        "dataset": "raw.orders"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26088-aedd-7026-9976-68a5612fbcce-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtGXuaBt1RDbwHVGBvtc",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5262,
+       "output_tokens": 91,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 10,
+        "column": "order_id",
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01LtYCK6kyFnnnvgBYhAGhWs",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5262,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 91,
+      "total_tokens": 5353
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_018CtJW7ydZnK9CbYFYcVv6L",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "duplicate_load",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change at src.orders_service (release 2.2.2)",
+            "evidence": [
+             "schema_diff:06576779..4365ad43: no change"
+            ],
+            "reason": "Schemas of the two load_orders runs are identical, and no schema change was detected in the input or output; the release also precedes the anomaly only by a short window and would not by itself produce exact duplicate keys."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows",
+             "profile_history:raw.orders:order_id"
+            ],
+            "reason": "Lag is 0 across history and the batch arrived with the normal cadence; the excess is volume, not missing or late data."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.1.0 (deploy at 06:02)",
+            "evidence": [
+             "change:chg-0007",
+             "finding:raw.orders/b0031/volume/_/learned/row_count"
+            ],
+            "reason": "raw.orders already shows 1144 rows with 572 duplicates before staging is built; the duplication originates at the load, so the enrichment job is at most a propagator. The deploy only changed column comments."
+           },
+           {
+            "alternative": "semantic_change in src.orders_service",
+            "evidence": [
+             "finding:raw.orders/b0031/uniqueness/order_id/declared"
+            ],
+            "reason": "Duplicated order_id values are a volume/key phenomenon, not a change in meaning; the row count doubling is not explained by a unit or code change."
+           },
+           {
+            "alternative": "Changes outside the lineage (payments retry policy, PostgreSQL patch, scheduler restart)",
+            "evidence": [
+             "change:chg-0005",
+             "change:chg-0006",
+             "change:chg-0009"
+            ],
+            "reason": "Marked as not in the lineage of the origin."
+           }
+          ],
+          "statement": "Batch b0031 of raw.orders was loaded twice from src.orders_service: the load_orders job ran twice for b0031 (runs at 08:05 and 08:08), appending a second copy of the same orders. This doubled row count (1144 vs ~600 baseline), produced exactly 572 duplicate order_id values (every order appears twice), and inflated downstream mart.daily_revenue order_count and gross_revenue. The customer segment mix shift is consistent with the duplicated rows reweighting customers in mart.customer_segments.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0031/volume/_/learned/row_count",
+           "finding:raw.orders/b0031/uniqueness/order_id/declared",
+           "finding:staging.orders_enriched/b0031/uniqueness/order_id/declared",
+           "run:06576779-9c2a-4b08-a798-927d279a61dd",
+           "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c",
+           "schema_diff:06576779..4365ad43: load_orders b0031 vs load_orders b0031: input src.orders_service: no change; output raw.orders: no change",
+           "profile_history:raw.orders:rows",
+           "finding:mart.daily_revenue/b0031/outlier/order_count/learned/mean"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "Source-side duplication from src.orders_service",
+            "evidence": [
+             "profile:raw.orders@b0031:upstream"
+            ],
+            "reason": "Cannot be distinguished without profiling the source for b0031; src is not profiled for this batch."
+           }
+          ],
+          "statement": "Alternative: the load_orders job (or its scheduler re-trigger) introduced a defect that appended the batch twice; the same run of load_orders was re-executed, which is effectively a pipeline defect rather than a source duplication.",
+          "supporting_evidence": [
+           "run:06576779-9c2a-4b08-a798-927d279a61dd",
+           "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.orders_service emit b0031 twice, or did load_orders append its output twice? Compare source extract row counts and checksums for b0031 against raw.orders.\",\"Why did load_orders run twice (08:05 and 08:08 for the same batch), and was the second run triggered by a retry or scheduler re-execution?\",\"Are the duplicate order_id rows byte-identical copies, or do they differ (e.g., status updates) in ways that would indicate a source-side re-emission?\",\"Does the segment mix shift in mart.customer_segments fully disappear once duplicates are removed?\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26088-b2fa-77a7-9e6b-c0794ae6c341-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtGXz4ZDXXfsuVhERQF6",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4788,
+       "output_tokens": 1548,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "duplicate_load",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change at src.orders_service (release 2.2.2)",
+            "evidence": [
+             "schema_diff:06576779..4365ad43: no change"
+            ],
+            "reason": "Schemas of the two load_orders runs are identical, and no schema change was detected in the input or output; the release also precedes the anomaly only by a short window and would not by itself produce exact duplicate keys."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows",
+             "profile_history:raw.orders:order_id"
+            ],
+            "reason": "Lag is 0 across history and the batch arrived with the normal cadence; the excess is volume, not missing or late data."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.1.0 (deploy at 06:02)",
+            "evidence": [
+             "change:chg-0007",
+             "finding:raw.orders/b0031/volume/_/learned/row_count"
+            ],
+            "reason": "raw.orders already shows 1144 rows with 572 duplicates before staging is built; the duplication originates at the load, so the enrichment job is at most a propagator. The deploy only changed column comments."
+           },
+           {
+            "alternative": "semantic_change in src.orders_service",
+            "evidence": [
+             "finding:raw.orders/b0031/uniqueness/order_id/declared"
+            ],
+            "reason": "Duplicated order_id values are a volume/key phenomenon, not a change in meaning; the row count doubling is not explained by a unit or code change."
+           },
+           {
+            "alternative": "Changes outside the lineage (payments retry policy, PostgreSQL patch, scheduler restart)",
+            "evidence": [
+             "change:chg-0005",
+             "change:chg-0006",
+             "change:chg-0009"
+            ],
+            "reason": "Marked as not in the lineage of the origin."
+           }
+          ],
+          "statement": "Batch b0031 of raw.orders was loaded twice from src.orders_service: the load_orders job ran twice for b0031 (runs at 08:05 and 08:08), appending a second copy of the same orders. This doubled row count (1144 vs ~600 baseline), produced exactly 572 duplicate order_id values (every order appears twice), and inflated downstream mart.daily_revenue order_count and gross_revenue. The customer segment mix shift is consistent with the duplicated rows reweighting customers in mart.customer_segments.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0031/volume/_/learned/row_count",
+           "finding:raw.orders/b0031/uniqueness/order_id/declared",
+           "finding:staging.orders_enriched/b0031/uniqueness/order_id/declared",
+           "run:06576779-9c2a-4b08-a798-927d279a61dd",
+           "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c",
+           "schema_diff:06576779..4365ad43: load_orders b0031 vs load_orders b0031: input src.orders_service: no change; output raw.orders: no change",
+           "profile_history:raw.orders:rows",
+           "finding:mart.daily_revenue/b0031/outlier/order_count/learned/mean"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "Source-side duplication from src.orders_service",
+            "evidence": [
+             "profile:raw.orders@b0031:upstream"
+            ],
+            "reason": "Cannot be distinguished without profiling the source for b0031; src is not profiled for this batch."
+           }
+          ],
+          "statement": "Alternative: the load_orders job (or its scheduler re-trigger) introduced a defect that appended the batch twice; the same run of load_orders was re-executed, which is effectively a pipeline defect rather than a source duplication.",
+          "supporting_evidence": [
+           "run:06576779-9c2a-4b08-a798-927d279a61dd",
+           "run:4365ad43-af7e-4539-9a39-19ffaf5beb2c"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.orders_service emit b0031 twice, or did load_orders append its output twice? Compare source extract row counts and checksums for b0031 against raw.orders.\",\"Why did load_orders run twice (08:05 and 08:08 for the same batch), and was the second run triggered by a retry or scheduler re-execution?\",\"Are the duplicate order_id rows byte-identical copies, or do they differ (e.g., status updates) in ways that would indicate a source-side re-emission?\",\"Does the segment mix shift in mart.customer_segments fully disappear once duplicates are removed?\"]}]"
+       },
+       "id": "toolu_018CtJW7ydZnK9CbYFYcVv6L",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4788,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1548,
+      "total_tokens": 6336
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01G4jezveDvFXnHJSHGW62SX",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Mark batch b0031 as quarantined for mart.daily_revenue, mart.customer_segments and staging.orders_enriched; suspend finance and marketing dashboard refreshes that read these tables until the correction is applied.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue (tier-1) is inflated about 2x in order_count and gross_revenue; stop it being consumed while it is wrong.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of the duplicated batch"
+         },
+         {
+          "artifact": "load_orders schedule: disable automatic retry/re-trigger for batch b0031 and require a manual, idempotency-checked trigger until the fix ships.",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Prevents a third append of b0031 while correction is pending.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Pause load_orders scheduling for re-runs"
+         },
+         {
+          "artifact": "DELETE FROM raw.orders o USING (SELECT ctid AS rid, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY loaded_at, ctid) AS rn FROM raw.orders WHERE batch_id = 'b0031') d WHERE o.ctid = d.rid AND d.rn > 1 AND o.batch_id = 'b0031'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Keeps the first copy of each b0031 order_id (572 rows) and removes the 572 second copies, restoring the ~600 baseline.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Remove the duplicate copy of b0031 from raw.orders"
+         },
+         {
+          "artifact": "DELETE FROM staging.orders_enriched WHERE batch_id = 'b0031' AND ctid NOT IN (SELECT ctid FROM staging.orders_enriched WHERE batch_id = 'b0031' AND ctid IN (SELECT ctid FROM staging.orders_enriched WHERE batch_id = 'b0031') )  -- placeholder: replace with full rebuild of b0031 rows from raw.orders via build_orders_enriched",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Staging duplicates originate in raw; rebuild the batch so it matches deduplicated raw.orders.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild staging.orders_enriched for b0031 from deduplicated raw"
+         },
+         {
+          "artifact": "team-finance-analytics: recompute mart.daily_revenue for batch b0031 after raw.orders and staging are corrected, and confirm order_count and gross_revenue against baseline. team-marketing-analytics: recompute mart.customer_segments for b0031 and confirm the segment mix returns to baseline.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Marts are owned by other teams and must be rebuilt from corrected data and validated by them.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.customer_segments",
+          "title": "Hand over mart rebuilds to owners"
+         },
+         {
+          "artifact": "checks:\n  - dataset: raw.orders\n    name: no_duplicate_order_id_per_batch\n    type: unique\n    columns: [batch_id, order_id]\n    severity: block_load\n  - dataset: raw.orders\n    name: batch_not_appended_twice\n    type: row_count_ratio\n    baseline: trailing_median_7_batches\n    max_ratio: 1.5\n    severity: block_load",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "Would have blocked the second load of b0031 and caught the duplicate key at load time instead of downstream.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add batch-level duplicate-key and row-count guard on raw.orders"
+         },
+         {
+          "artifact": "load_orders v1.0.1 diff: before appending, DELETE FROM raw.orders WHERE batch_id = :batch_id inside the same transaction as the INSERT, or skip with an error if the batch is already marked complete; record run id per batch; cause the second run to fail rather than append.",
+          "kind": "config",
+          "phase": "prevention",
+          "rationale": "Addresses the root cause: the job has no guard against reprocessing a completed batch, so two triggers (08:05 and 08:08) appended twice.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Make load_orders idempotent per batch"
+         }
+        ],
+        "summary": "Batch b0031 of raw.orders was appended twice because load_orders ran twice (08:05 and 08:08), doubling rows and every order_id. Contain by holding the downstream marts and staging, remove the duplicate b0031 copy from raw.orders and the derived rows in staging and marts, then fix the job to be idempotent per batch and add a duplicate-key check."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26088-d0a5-728e-b1ea-a6bceaf9eeae-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtGYYaQpP19YRdxVnEMD",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3660,
+       "output_tokens": 1764,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Mark batch b0031 as quarantined for mart.daily_revenue, mart.customer_segments and staging.orders_enriched; suspend finance and marketing dashboard refreshes that read these tables until the correction is applied.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue (tier-1) is inflated about 2x in order_count and gross_revenue; stop it being consumed while it is wrong.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of the duplicated batch"
+         },
+         {
+          "artifact": "load_orders schedule: disable automatic retry/re-trigger for batch b0031 and require a manual, idempotency-checked trigger until the fix ships.",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Prevents a third append of b0031 while correction is pending.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Pause load_orders scheduling for re-runs"
+         },
+         {
+          "artifact": "DELETE FROM raw.orders o USING (SELECT ctid AS rid, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY loaded_at, ctid) AS rn FROM raw.orders WHERE batch_id = 'b0031') d WHERE o.ctid = d.rid AND d.rn > 1 AND o.batch_id = 'b0031'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Keeps the first copy of each b0031 order_id (572 rows) and removes the 572 second copies, restoring the ~600 baseline.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Remove the duplicate copy of b0031 from raw.orders"
+         },
+         {
+          "artifact": "DELETE FROM staging.orders_enriched WHERE batch_id = 'b0031' AND ctid NOT IN (SELECT ctid FROM staging.orders_enriched WHERE batch_id = 'b0031' AND ctid IN (SELECT ctid FROM staging.orders_enriched WHERE batch_id = 'b0031') )  -- placeholder: replace with full rebuild of b0031 rows from raw.orders via build_orders_enriched",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Staging duplicates originate in raw; rebuild the batch so it matches deduplicated raw.orders.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild staging.orders_enriched for b0031 from deduplicated raw"
+         },
+         {
+          "artifact": "team-finance-analytics: recompute mart.daily_revenue for batch b0031 after raw.orders and staging are corrected, and confirm order_count and gross_revenue against baseline. team-marketing-analytics: recompute mart.customer_segments for b0031 and confirm the segment mix returns to baseline.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Marts are owned by other teams and must be rebuilt from corrected data and validated by them.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.customer_segments",
+          "title": "Hand over mart rebuilds to owners"
+         },
+         {
+          "artifact": "checks:\n  - dataset: raw.orders\n    name: no_duplicate_order_id_per_batch\n    type: unique\n    columns: [batch_id, order_id]\n    severity: block_load\n  - dataset: raw.orders\n    name: batch_not_appended_twice\n    type: row_count_ratio\n    baseline: trailing_median_7_batches\n    max_ratio: 1.5\n    severity: block_load",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "Would have blocked the second load of b0031 and caught the duplicate key at load time instead of downstream.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add batch-level duplicate-key and row-count guard on raw.orders"
+         },
+         {
+          "artifact": "load_orders v1.0.1 diff: before appending, DELETE FROM raw.orders WHERE batch_id = :batch_id inside the same transaction as the INSERT, or skip with an error if the batch is already marked complete; record run id per batch; cause the second run to fail rather than append.",
+          "kind": "config",
+          "phase": "prevention",
+          "rationale": "Addresses the root cause: the job has no guard against reprocessing a completed batch, so two triggers (08:05 and 08:08) appended twice.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Make load_orders idempotent per batch"
+         }
+        ],
+        "summary": "Batch b0031 of raw.orders was appended twice because load_orders ran twice (08:05 and 08:08), doubling rows and every order_id. Contain by holding the downstream marts and staging, remove the duplicate b0031 copy from raw.orders and the derived rows in staging and marts, then fix the job to be idempotent per batch and add a duplicate-key check."
+       },
+       "id": "toolu_01G4jezveDvFXnHJSHGW62SX",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3660,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1764,
+      "total_tokens": 5424
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}

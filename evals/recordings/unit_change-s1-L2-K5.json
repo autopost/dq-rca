@@ -1,0 +1,498 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0032:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_012mKD4zTVp7foq1MpWk5JX7",
+       "input": {
+        "columns": [
+         "amount"
+        ],
+        "dataset": "raw.payments",
+        "limit": 5
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01JbduvuC4UyZQ38kKFfsjEY",
+       "input": {
+        "batches": 3,
+        "column": "amount",
+        "dataset": "raw.payments"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26129-7d24-76ab-bc32-1f8b7e7973fc-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtVvkSv3b9QfKjPhSg1k",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5023,
+       "output_tokens": 190,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "columns": [
+         "amount"
+        ],
+        "dataset": "raw.payments",
+        "limit": 5
+       },
+       "id": "toolu_012mKD4zTVp7foq1MpWk5JX7",
+       "name": "sample_rows",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "batches": 3,
+        "column": "amount",
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01JbduvuC4UyZQ38kKFfsjEY",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5023,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 190,
+      "total_tokens": 5213
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01DeS6JLVYDTKrFP2gosQFJC",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments or build_orders_enriched/build_daily_revenue",
+            "evidence": [
+             "finding:raw.payments/b0032/outlier/amount/learned/p50",
+             "run:ddf4b744-b7f0-428c-a3fa-932a94775582"
+            ],
+            "reason": "The anomaly already exists in raw.payments right after load_payments ingested it, so the pipeline jobs downstream did not create it; chg-0006 and chg-0010 are downstream of the origin."
+           },
+           {
+            "alternative": "infra change on the warehouse",
+            "evidence": [
+             "change:chg-0007",
+             "change:chg-0008"
+            ],
+            "reason": "chg-0007 and chg-0008 are not in the lineage of the origin."
+           },
+           {
+            "alternative": "dashboard/config change",
+            "evidence": [
+             "change:chg-0011"
+            ],
+            "reason": "chg-0011 is downstream and not in lineage; it cannot change stored amounts."
+           }
+          ],
+          "statement": "The payments provider migration in src.payments_api 4.2.0 (chg-0009, deployed 07:31, before batch b0032) changed the amount representation for a subset of records, so raw.payments.amount in b0032 carries values on a different scale (p50 jumped from ~60 to 6352, max 51267 above declared max 10000). The shift is in the origin's own input, so the fault is upstream of raw.payments and propagates to staging.orders_enriched, mart.daily_revenue and mart.customer_segments.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "change:chg-0009",
+           "lineage:raw.payments",
+           "sample:raw.payments@b0032"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.3,
+          "ruled_out": [
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count of b0032 (577) is in line with prior batches (544-646); the shift is in values, not volume."
+           }
+          ],
+          "statement": "Alternatively, the provider's v3 API may have switched the amount unit (e.g., minor units/cents) while keeping the same field name, which would produce the same ~100x shift with no schema change.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "sample:raw.payments@b0032"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.payments_api 4.2.0 change the representation of amount (units, currency, cents vs. units) or types for a subset of records?\",\"Is the affected subset a specific provider, currency, or record type? The sample shows values in the normal range (599-1001), so the bad rows may be a minority while the p50 shift is large.\",\"Can team-payments confirm the v3 API field mapping for amount versus the v2 mapping?\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26129-82da-7568-8f35-167256e87648-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtVvrgTf7DuztqpEHHR7",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5507,
+       "output_tokens": 1046,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments or build_orders_enriched/build_daily_revenue",
+            "evidence": [
+             "finding:raw.payments/b0032/outlier/amount/learned/p50",
+             "run:ddf4b744-b7f0-428c-a3fa-932a94775582"
+            ],
+            "reason": "The anomaly already exists in raw.payments right after load_payments ingested it, so the pipeline jobs downstream did not create it; chg-0006 and chg-0010 are downstream of the origin."
+           },
+           {
+            "alternative": "infra change on the warehouse",
+            "evidence": [
+             "change:chg-0007",
+             "change:chg-0008"
+            ],
+            "reason": "chg-0007 and chg-0008 are not in the lineage of the origin."
+           },
+           {
+            "alternative": "dashboard/config change",
+            "evidence": [
+             "change:chg-0011"
+            ],
+            "reason": "chg-0011 is downstream and not in lineage; it cannot change stored amounts."
+           }
+          ],
+          "statement": "The payments provider migration in src.payments_api 4.2.0 (chg-0009, deployed 07:31, before batch b0032) changed the amount representation for a subset of records, so raw.payments.amount in b0032 carries values on a different scale (p50 jumped from ~60 to 6352, max 51267 above declared max 10000). The shift is in the origin's own input, so the fault is upstream of raw.payments and propagates to staging.orders_enriched, mart.daily_revenue and mart.customer_segments.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "change:chg-0009",
+           "lineage:raw.payments",
+           "sample:raw.payments@b0032"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.3,
+          "ruled_out": [
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count of b0032 (577) is in line with prior batches (544-646); the shift is in values, not volume."
+           }
+          ],
+          "statement": "Alternatively, the provider's v3 API may have switched the amount unit (e.g., minor units/cents) while keeping the same field name, which would produce the same ~100x shift with no schema change.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "sample:raw.payments@b0032"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.payments_api 4.2.0 change the representation of amount (units, currency, cents vs. units) or types for a subset of records?\",\"Is the affected subset a specific provider, currency, or record type? The sample shows values in the normal range (599-1001), so the bad rows may be a minority while the p50 shift is large.\",\"Can team-payments confirm the v3 API field mapping for amount versus the v2 mapping?\"]}]"
+       },
+       "id": "toolu_01DeS6JLVYDTKrFP2gosQFJC",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5507,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1046,
+      "total_tokens": 6553
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01AvaataiqZKbs3K2BP31ukT",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Flag batch_id='b0032' in raw.payments as quarantined (do not serve). Mark staging.orders_enriched, mart.daily_revenue and mart.customer_segments as stale for batch b0032 and hold their refresh/publication until the batch is corrected. Notify team-finance-analytics and team-marketing-analytics that revenue and segment figures for b0032 are unreliable.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the inflated amounts (p50 6352 vs ~60, max 51267 above declared max 10000) from reaching tier-1 revenue and segment marts while the cause is being fixed. No rows are modified, so this is fully reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Quarantine batch b0032 and hold downstream consumers"
+         },
+         {
+          "artifact": "Owner team-payments must: (1) confirm which payment records in the provider v3 migration (release 4.2.0, deployed 2026-03-03 07:31, chg-0009) switched amount units or scale (e.g., minor units/cents vs. major units); (2) correct the amount representation at source or in the export mapping so that amounts for batch b0032 match the baseline scale (~60 median); (3) provide the list of affected payment_ids and a corrected re-export for b0032 to data-platform; (4) add a contract test on amount scale in the provider integration.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The diagnosed cause lies in the producer's release, outside the data platform, so the owning team has to correct the representation at source before the data can be trusted.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.payments_api",
+          "title": "Escalate to team-payments: fix amount representation in src.payments_api 4.2.0"
+         },
+         {
+          "artifact": "After team-payments delivers the corrected export: re-run load_payments for batch b0032 in replace mode (delete existing b0032 rows, reload corrected payload), then rerun build_orders_enriched, build_daily_revenue and the customer_segments build for b0032 so that derived tables are recomputed from corrected raw.payments. Do not apply manual multiplications or divisions to amounts in the warehouse, because the affected subset is not identifiable from scale alone without the producer's mapping.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Correcting the raw data at the load boundary and recomputing derived tables keeps lineage intact and avoids guessing per-row conversions in the warehouse.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Re-ingest b0032 from corrected source and rebuild downstream"
+         },
+         {
+          "artifact": "raw.payments:\n  checks:\n    - name: amount_declared_range\n      type: range\n      column: amount\n      min: 0.0\n      max: 10000.0\n      severity: error\n      action: block_publish\n    - name: amount_p50_drift\n      type: learned\n      column: amount\n      statistic: p50\n      z_threshold: 6\n      severity: error\n      action: block_publish\n",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing range and learned checks detected the problem only after load. Making them blocking at publish time prevents out-of-scale batches from reaching staging and marts, and a tighter drift threshold catches scale shifts earlier.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Block loads with out-of-scale amounts"
+         },
+         {
+          "artifact": "Route alerts for schema or representation changes in src.payments_api releases to team-data-platform and team-payments. Trigger a pre-load notification when a payments_api deployment is recorded (chg-type deploy) so the next batch is checked for scale drift before publishing.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Connects producer releases to the data platform so that representation changes are visible before the batch is loaded, not only after the anomaly appears.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.payments_api",
+          "title": "Alert on upstream release touching payment amounts"
+         }
+        ],
+        "summary": "Batch b0032 of raw.payments carries amounts on a shifted scale because the payments provider migration in src.payments_api 4.2.0 changed the amount representation for a subset of records. Contain by quarantining b0032 in raw.payments and holding its downstream consumers, escalate to team-payments to correct the upstream representation, then recompute b0032 once the source is fixed, and add a scale-drift check that fails before load."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a26129-9740-708b-8461-d18b94489021-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtVwF47Rt8uRtjy8E8P7",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3050,
+       "output_tokens": 1578,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Flag batch_id='b0032' in raw.payments as quarantined (do not serve). Mark staging.orders_enriched, mart.daily_revenue and mart.customer_segments as stale for batch b0032 and hold their refresh/publication until the batch is corrected. Notify team-finance-analytics and team-marketing-analytics that revenue and segment figures for b0032 are unreliable.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the inflated amounts (p50 6352 vs ~60, max 51267 above declared max 10000) from reaching tier-1 revenue and segment marts while the cause is being fixed. No rows are modified, so this is fully reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Quarantine batch b0032 and hold downstream consumers"
+         },
+         {
+          "artifact": "Owner team-payments must: (1) confirm which payment records in the provider v3 migration (release 4.2.0, deployed 2026-03-03 07:31, chg-0009) switched amount units or scale (e.g., minor units/cents vs. major units); (2) correct the amount representation at source or in the export mapping so that amounts for batch b0032 match the baseline scale (~60 median); (3) provide the list of affected payment_ids and a corrected re-export for b0032 to data-platform; (4) add a contract test on amount scale in the provider integration.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The diagnosed cause lies in the producer's release, outside the data platform, so the owning team has to correct the representation at source before the data can be trusted.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.payments_api",
+          "title": "Escalate to team-payments: fix amount representation in src.payments_api 4.2.0"
+         },
+         {
+          "artifact": "After team-payments delivers the corrected export: re-run load_payments for batch b0032 in replace mode (delete existing b0032 rows, reload corrected payload), then rerun build_orders_enriched, build_daily_revenue and the customer_segments build for b0032 so that derived tables are recomputed from corrected raw.payments. Do not apply manual multiplications or divisions to amounts in the warehouse, because the affected subset is not identifiable from scale alone without the producer's mapping.",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Correcting the raw data at the load boundary and recomputing derived tables keeps lineage intact and avoids guessing per-row conversions in the warehouse.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Re-ingest b0032 from corrected source and rebuild downstream"
+         },
+         {
+          "artifact": "raw.payments:\n  checks:\n    - name: amount_declared_range\n      type: range\n      column: amount\n      min: 0.0\n      max: 10000.0\n      severity: error\n      action: block_publish\n    - name: amount_p50_drift\n      type: learned\n      column: amount\n      statistic: p50\n      z_threshold: 6\n      severity: error\n      action: block_publish\n",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing range and learned checks detected the problem only after load. Making them blocking at publish time prevents out-of-scale batches from reaching staging and marts, and a tighter drift threshold catches scale shifts earlier.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Block loads with out-of-scale amounts"
+         },
+         {
+          "artifact": "Route alerts for schema or representation changes in src.payments_api releases to team-data-platform and team-payments. Trigger a pre-load notification when a payments_api deployment is recorded (chg-type deploy) so the next batch is checked for scale drift before publishing.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Connects producer releases to the data platform so that representation changes are visible before the batch is loaded, not only after the anomaly appears.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.payments_api",
+          "title": "Alert on upstream release touching payment amounts"
+         }
+        ],
+        "summary": "Batch b0032 of raw.payments carries amounts on a shifted scale because the payments provider migration in src.payments_api 4.2.0 changed the amount representation for a subset of records. Contain by quarantining b0032 in raw.payments and holding its downstream consumers, escalate to team-payments to correct the upstream representation, then recompute b0032 once the source is fixed, and add a scale-drift check that fails before load."
+       },
+       "id": "toolu_01AvaataiqZKbs3K2BP31ukT",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3050,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1578,
+      "total_tokens": 4628
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}

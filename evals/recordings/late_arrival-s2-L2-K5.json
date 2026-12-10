@@ -1,0 +1,1235 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0032:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01AgQTvnoeCHR25noDm5XEGa",
+       "input": {
+        "run_id": "b269d63f-f839-4f2b-81c3-9ba3201a3942"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Ry668pro2KTaVAoq6KeHbq",
+       "input": {
+        "dataset": "raw.payments"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-560e-76f9-9073-3801d5a71ec4-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKqUDnrkqQDp921A5Am",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4281,
+       "output_tokens": 121,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "b269d63f-f839-4f2b-81c3-9ba3201a3942"
+       },
+       "id": "toolu_01AgQTvnoeCHR25noDm5XEGa",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01Ry668pro2KTaVAoq6KeHbq",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4281,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 121,
+      "total_tokens": 4402
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_017g4a4qfdLw5EqQjLXEhkbF",
+       "input": {
+        "batches": 5,
+        "dataset": "src.payments_api"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01UUgmDpikhGvsPAhpS61Zeh",
+       "input": {
+        "run_id": "0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-5a31-76e6-8c5d-c20137021b35-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKqYm9M9ZMDMXZGxdsE",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4604,
+       "output_tokens": 144,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 5,
+        "dataset": "src.payments_api"
+       },
+       "id": "toolu_017g4a4qfdLw5EqQjLXEhkbF",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+       },
+       "id": "toolu_01UUgmDpikhGvsPAhpS61Zeh",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4604,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 144,
+      "total_tokens": 4748
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01D4ysdjyiHCPHYJ1gsSpTbW",
+       "input": {
+        "run_a": "b269d63f-f839-4f2b-81c3-9ba3201a3942",
+        "run_b": "0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-5e88-75a5-bf37-666bf0c3efdc-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKqdUQnmiS9HvTVwhdV",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4910,
+       "output_tokens": 117,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_a": "b269d63f-f839-4f2b-81c3-9ba3201a3942",
+        "run_b": "0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+       },
+       "id": "toolu_01D4ysdjyiHCPHYJ1gsSpTbW",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4910,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 117,
+      "total_tokens": 5027
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01KqxT1YBDR4tj7oEbC9VR5r",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change (src.payments_api 4.1.2 SDK update, chg-0007)",
+            "evidence": [
+             "profile_history:raw.payments:rows",
+             "change:chg-0007",
+             "run:b269d63f-f839-4f2b-81c3-9ba3201a3942"
+            ],
+            "reason": "Only the origin's own freshness is anomalous. Batch rows (566) and lag history look normal apart from the lag. A schema change would normally show up as type or column drift in the profiles, and no such schema diff exists. The deploy at 04:00 also predates the 12:17 arrival, so timing alone does not point to it. Still, chg-0007 is the only upstream change and is not fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue (chg-0008, chg-0009) or build_orders_enriched",
+            "evidence": [
+             "run:6b6a6225-c614-4197-a2ae-93f17a689e46",
+             "change:chg-0009",
+             "run:0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+            ],
+            "reason": "The jobs processed batch b0032 and completed. They run downstream of the origin, and their nulls and zeros are consistent with missing input. Nothing in the evidence shows a defect in their logic beyond the timing."
+           },
+           {
+            "alternative": "Infra or dashboard change (chg-0010, chg-0011)",
+            "evidence": [
+             "change:chg-0010",
+             "change:chg-0011"
+            ],
+            "reason": "Both are marked as not in the lineage of the origin. The dashboard change is downstream of the data, and the pooler restart does not explain the raw.payments lag."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:rows"
+            ],
+            "reason": "Row count (566) is within the normal range of 537-597, and no duplicate signal appears."
+           }
+          ],
+          "statement": "Batch b0032 of raw.payments arrived about 3.2 hours late (lag 192 min vs. the usual 1 min) because the upstream source src.payments_api was delayed in delivering it. The late arrival is the origin of the incident. Downstream nulls in staging.orders_enriched and the zeroed gross_revenue in mart.daily_revenue follow from the missing or late batch, not from a separate defect. The downstream jobs ran on 09:15-09:22, before load_payments completed at 12:17, which fits jobs running without the batch present."
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.25,
+          "ruled_out": [],
+          "statement": "Alternatively, src.payments_api partially stopped delivering and the batch was only completed hours later through a backfill or retry. The 3.2 hour gap would then be a short outage that resolved before load_payments ran.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.payments_api deliver batch b0032 late, or did it fail and get retried? Source delivery logs are needed.\",\"Does the 4.1.2 SDK change (chg-0007) alter payload timing or batching? Check the provider's release notes and the source's own delivery timestamps.\",\"Why did build_orders_enriched and build_daily_revenue run at 09:15 and 09:20, before the batch arrived at 12:17? Were they triggered on a schedule without a freshness gate?\",\"Is there any profile for src.payments_api? Without it, the source cannot be checked directly.\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-6383-71e2-8aa4-74de0877c12a-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKqinPwEV7AWXtB639M",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4189,
+       "output_tokens": 1216,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change (src.payments_api 4.1.2 SDK update, chg-0007)",
+            "evidence": [
+             "profile_history:raw.payments:rows",
+             "change:chg-0007",
+             "run:b269d63f-f839-4f2b-81c3-9ba3201a3942"
+            ],
+            "reason": "Only the origin's own freshness is anomalous. Batch rows (566) and lag history look normal apart from the lag. A schema change would normally show up as type or column drift in the profiles, and no such schema diff exists. The deploy at 04:00 also predates the 12:17 arrival, so timing alone does not point to it. Still, chg-0007 is the only upstream change and is not fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue (chg-0008, chg-0009) or build_orders_enriched",
+            "evidence": [
+             "run:6b6a6225-c614-4197-a2ae-93f17a689e46",
+             "change:chg-0009",
+             "run:0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+            ],
+            "reason": "The jobs processed batch b0032 and completed. They run downstream of the origin, and their nulls and zeros are consistent with missing input. Nothing in the evidence shows a defect in their logic beyond the timing."
+           },
+           {
+            "alternative": "Infra or dashboard change (chg-0010, chg-0011)",
+            "evidence": [
+             "change:chg-0010",
+             "change:chg-0011"
+            ],
+            "reason": "Both are marked as not in the lineage of the origin. The dashboard change is downstream of the data, and the pooler restart does not explain the raw.payments lag."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:rows"
+            ],
+            "reason": "Row count (566) is within the normal range of 537-597, and no duplicate signal appears."
+           }
+          ],
+          "statement": "Batch b0032 of raw.payments arrived about 3.2 hours late (lag 192 min vs. the usual 1 min) because the upstream source src.payments_api was delayed in delivering it. The late arrival is the origin of the incident. Downstream nulls in staging.orders_enriched and the zeroed gross_revenue in mart.daily_revenue follow from the missing or late batch, not from a separate defect. The downstream jobs ran on 09:15-09:22, before load_payments completed at 12:17, which fits jobs running without the batch present."
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.25,
+          "ruled_out": [],
+          "statement": "Alternatively, src.payments_api partially stopped delivering and the batch was only completed hours later through a backfill or retry. The 3.2 hour gap would then be a short outage that resolved before load_payments ran.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.payments_api deliver batch b0032 late, or did it fail and get retried? Source delivery logs are needed.\",\"Does the 4.1.2 SDK change (chg-0007) alter payload timing or batching? Check the provider's release notes and the source's own delivery timestamps.\",\"Why did build_orders_enriched and build_daily_revenue run at 09:15 and 09:20, before the batch arrived at 12:17? Were they triggered on a schedule without a freshness gate?\",\"Is there any profile for src.payments_api? Without it, the source cannot be checked directly.\"]}]"
+       },
+       "id": "toolu_01KqxT1YBDR4tj7oEbC9VR5r",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4189,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1216,
+      "total_tokens": 5405
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01LdtVxWSDe6Tzpr7BD6qCjH",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change (src.payments_api 4.1.2 SDK update, chg-0007)",
+            "evidence": [
+             "profile_history:raw.payments:rows",
+             "change:chg-0007"
+            ],
+            "reason": "Only freshness is anomalous at the origin. Batch row counts (566) and the other history look normal, and no schema diff is available. The deploy predates arrival, so timing alone does not implicate it, but it is not fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue (chg-0008, chg-0009) or build_orders_enriched",
+            "evidence": [
+             "run:6b6a6225-c614-4197-a2ae-93f17a689e46",
+             "change:chg-0009",
+             "run:0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+            ],
+            "reason": "The jobs processed batch b0032 and completed. Their nulls and zeros are consistent with missing input, and nothing shows a logic defect beyond timing."
+           },
+           {
+            "alternative": "Infra or dashboard change (chg-0010, chg-0011)",
+            "evidence": [
+             "change:chg-0010",
+             "change:chg-0011"
+            ],
+            "reason": "Both are marked as not in the lineage of the origin. The dashboard change is downstream of the data, and the pooler restart does not explain the raw.payments lag."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:rows"
+            ],
+            "reason": "Row count (566) is within the normal range of 537-597, and no duplicate signal appears."
+           }
+          ],
+          "statement": "Batch b0032 of raw.payments arrived about 3.2 hours late (lag 192 min vs. the usual 1 min) because the upstream source src.payments_api delivered it late. The late arrival is the origin of the incident. The downstream nulls in staging.orders_enriched and the zeroed gross_revenue in mart.daily_revenue follow from the missing or late batch. The downstream jobs ran at 09:15-09:22, before load_payments completed at 12:17, so they likely processed without the batch present.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0032/freshness/_/declared",
+           "profile_history:raw.payments:rows",
+           "run:b269d63f-f839-4f2b-81c3-9ba3201a3942",
+           "finding:staging.orders_enriched/b0032/null_rate/paid_amount/learned/null_rate",
+           "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+          ]
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.25,
+          "ruled_out": [],
+          "statement": "Alternatively, src.payments_api partially stopped delivering, and the batch was completed hours later through a retry or backfill. The 3.2 hour gap would then be a short outage that resolved before load_payments ran.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.payments_api deliver batch b0032 late, or did it fail and get retried? Source delivery logs are needed.",
+         "Does the 4.1.2 SDK change (chg-0007) alter payload timing or batching? Check the provider's release notes and the source's own delivery timestamps.",
+         "Why did build_orders_enriched and build_daily_revenue run at 09:15 and 09:20, before the batch arrived at 12:17? Were they triggered on a schedule without a freshness gate?",
+         "Is there any profile for src.payments_api? Without it, the source cannot be checked directly."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-7ccc-72f8-bdbe-06a7bfec5e28-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKrCdDGnuYz6wLvGpNs",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5638,
+       "output_tokens": 1309,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change (src.payments_api 4.1.2 SDK update, chg-0007)",
+            "evidence": [
+             "profile_history:raw.payments:rows",
+             "change:chg-0007"
+            ],
+            "reason": "Only freshness is anomalous at the origin. Batch row counts (566) and the other history look normal, and no schema diff is available. The deploy predates arrival, so timing alone does not implicate it, but it is not fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue (chg-0008, chg-0009) or build_orders_enriched",
+            "evidence": [
+             "run:6b6a6225-c614-4197-a2ae-93f17a689e46",
+             "change:chg-0009",
+             "run:0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+            ],
+            "reason": "The jobs processed batch b0032 and completed. Their nulls and zeros are consistent with missing input, and nothing shows a logic defect beyond timing."
+           },
+           {
+            "alternative": "Infra or dashboard change (chg-0010, chg-0011)",
+            "evidence": [
+             "change:chg-0010",
+             "change:chg-0011"
+            ],
+            "reason": "Both are marked as not in the lineage of the origin. The dashboard change is downstream of the data, and the pooler restart does not explain the raw.payments lag."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:rows"
+            ],
+            "reason": "Row count (566) is within the normal range of 537-597, and no duplicate signal appears."
+           }
+          ],
+          "statement": "Batch b0032 of raw.payments arrived about 3.2 hours late (lag 192 min vs. the usual 1 min) because the upstream source src.payments_api delivered it late. The late arrival is the origin of the incident. The downstream nulls in staging.orders_enriched and the zeroed gross_revenue in mart.daily_revenue follow from the missing or late batch. The downstream jobs ran at 09:15-09:22, before load_payments completed at 12:17, so they likely processed without the batch present.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0032/freshness/_/declared",
+           "profile_history:raw.payments:rows",
+           "run:b269d63f-f839-4f2b-81c3-9ba3201a3942",
+           "finding:staging.orders_enriched/b0032/null_rate/paid_amount/learned/null_rate",
+           "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+          ]
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.25,
+          "ruled_out": [],
+          "statement": "Alternatively, src.payments_api partially stopped delivering, and the batch was completed hours later through a retry or backfill. The 3.2 hour gap would then be a short outage that resolved before load_payments ran.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.payments_api deliver batch b0032 late, or did it fail and get retried? Source delivery logs are needed.",
+         "Does the 4.1.2 SDK change (chg-0007) alter payload timing or batching? Check the provider's release notes and the source's own delivery timestamps.",
+         "Why did build_orders_enriched and build_daily_revenue run at 09:15 and 09:20, before the batch arrived at 12:17? Were they triggered on a schedule without a freshness gate?",
+         "Is there any profile for src.payments_api? Without it, the source cannot be checked directly."
+        ]
+       },
+       "id": "toolu_01LdtVxWSDe6Tzpr7BD6qCjH",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5638,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1309,
+      "total_tokens": 6947
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Q9DjpBCBDkbazNn1X6sjxL",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change (src.payments_api 4.1.2 SDK update, chg-0007)",
+            "evidence": [
+             "profile_history:raw.payments:rows",
+             "change:chg-0007"
+            ],
+            "reason": "Only freshness is anomalous at the origin. Batch row counts (566) and the other history look normal, and no schema diff is available. The deploy predates arrival, so timing alone does not implicate it, but it is not fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue (chg-0008, chg-0009) or build_orders_enriched",
+            "evidence": [
+             "run:6b6a6225-c614-4197-a2ae-93f17a689e46",
+             "change:chg-0009",
+             "run:0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+            ],
+            "reason": "The jobs processed batch b0032 and completed. Their nulls and zeros are consistent with missing input, and nothing shows a logic defect beyond timing."
+           },
+           {
+            "alternative": "Infra or dashboard change (chg-0010, chg-0011)",
+            "evidence": [
+             "change:chg-0010",
+             "change:chg-0011"
+            ],
+            "reason": "Both are marked as not in the lineage of the origin. The dashboard change is downstream of the data, and the pooler restart does not explain the raw.payments lag."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:rows"
+            ],
+            "reason": "Row count (566) is within the normal range of 537-597, and no duplicate signal appears."
+           }
+          ],
+          "statement": "Batch b0032 of raw.payments arrived about 3.2 hours late (lag 192 min vs. the usual 1 min) because the upstream source src.payments_api delivered it late. This late arrival is the origin of the incident. The downstream nulls in staging.orders_enriched and the zeroed gross_revenue in mart.daily_revenue follow from the missing or late batch. The downstream jobs ran at 09:15-09:22, before load_payments completed at 12:17, so they likely processed without the batch present. No further information is available to confirm the source-side reason for the delay.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0032/freshness/_/declared",
+           "profile_history:raw.payments:rows",
+           "run:b269d63f-f839-4f2b-81c3-9ba3201a3942",
+           "finding:staging.orders_enriched/b0032/null_rate/paid_amount/learned/null_rate",
+           "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+          ]
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.3,
+          "ruled_out": [],
+          "statement": "Alternatively, src.payments_api partially stopped delivering, and the batch was completed hours later through a retry or backfill. The 3.2 hour gap would then be a short outage that resolved before load_payments ran.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.payments_api deliver batch b0032 late, or did it fail and get retried? Source delivery logs would settle this, but the human reviewer reported none are available.",
+         "Does the 4.1.2 SDK change (chg-0007) alter payload timing or batching? No source profile exists to check this.",
+         "Why did build_orders_enriched and build_daily_revenue run at 09:15 and 09:20, before the batch arrived at 12:17? Their scheduling has no freshness gate in the evidence."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-8ecc-7556-8d08-88e6714937a5-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKrYJPjGQtZB3xACcL6",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 7033,
+       "output_tokens": 1300,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change (src.payments_api 4.1.2 SDK update, chg-0007)",
+            "evidence": [
+             "profile_history:raw.payments:rows",
+             "change:chg-0007"
+            ],
+            "reason": "Only freshness is anomalous at the origin. Batch row counts (566) and the other history look normal, and no schema diff is available. The deploy predates arrival, so timing alone does not implicate it, but it is not fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue (chg-0008, chg-0009) or build_orders_enriched",
+            "evidence": [
+             "run:6b6a6225-c614-4197-a2ae-93f17a689e46",
+             "change:chg-0009",
+             "run:0fdf0761-f36e-4ca2-80bc-de8109c2bb71"
+            ],
+            "reason": "The jobs processed batch b0032 and completed. Their nulls and zeros are consistent with missing input, and nothing shows a logic defect beyond timing."
+           },
+           {
+            "alternative": "Infra or dashboard change (chg-0010, chg-0011)",
+            "evidence": [
+             "change:chg-0010",
+             "change:chg-0011"
+            ],
+            "reason": "Both are marked as not in the lineage of the origin. The dashboard change is downstream of the data, and the pooler restart does not explain the raw.payments lag."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:rows"
+            ],
+            "reason": "Row count (566) is within the normal range of 537-597, and no duplicate signal appears."
+           }
+          ],
+          "statement": "Batch b0032 of raw.payments arrived about 3.2 hours late (lag 192 min vs. the usual 1 min) because the upstream source src.payments_api delivered it late. This late arrival is the origin of the incident. The downstream nulls in staging.orders_enriched and the zeroed gross_revenue in mart.daily_revenue follow from the missing or late batch. The downstream jobs ran at 09:15-09:22, before load_payments completed at 12:17, so they likely processed without the batch present. No further information is available to confirm the source-side reason for the delay.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0032/freshness/_/declared",
+           "profile_history:raw.payments:rows",
+           "run:b269d63f-f839-4f2b-81c3-9ba3201a3942",
+           "finding:staging.orders_enriched/b0032/null_rate/paid_amount/learned/null_rate",
+           "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+          ]
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.3,
+          "ruled_out": [],
+          "statement": "Alternatively, src.payments_api partially stopped delivering, and the batch was completed hours later through a retry or backfill. The 3.2 hour gap would then be a short outage that resolved before load_payments ran.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.payments_api deliver batch b0032 late, or did it fail and get retried? Source delivery logs would settle this, but the human reviewer reported none are available.",
+         "Does the 4.1.2 SDK change (chg-0007) alter payload timing or batching? No source profile exists to check this.",
+         "Why did build_orders_enriched and build_daily_revenue run at 09:15 and 09:20, before the batch arrived at 12:17? Their scheduling has no freshness gate in the evidence."
+        ]
+       },
+       "id": "toolu_01Q9DjpBCBDkbazNn1X6sjxL",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 7033,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1300,
+      "total_tokens": 8333
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_016LFMxWbLFF84VpsNitkvbZ",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notification:\n  incident: inc:b0032:raw.payments\n  severity: sev1\n  message: \"raw.payments batch b0032 arrived 192 min late. mart.daily_revenue (gross_revenue zeroed) and staging.orders_enriched (paid_amount null) for batch b0032 are incomplete. Do not use for finance reporting or segmentation until corrected.\"\n  recipients: [team-finance-analytics, team-marketing-analytics, team-data-platform]\n  affected_datasets: [mart.daily_revenue, staging.orders_enriched, mart.customer_segments]\n  affected_batches: [b0032]",
+          "kind": "alert",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag b0032-derived outputs as incomplete for consumers"
+         },
+         {
+          "artifact": "Team-payments must: (1) confirm why batch b0032 was delivered ~3.2h late (expected arrival about 1 min after batch start, observed lag 192 min); (2) check whether the 4.1.2 SDK update (deploy 2026-03-03 04:00) changed delivery timing, retries or batching; (3) confirm a complete, schema-identical re-delivery of b0032 if the original was partial; (4) report back to team-data-platform with the root cause before the correction backfill is run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Escalate upstream delay of src.payments_api batch b0032 to team-payments"
+         },
+         {
+          "artifact": "# Orchestration change for this incident (manual rerun, no code change)\nsteps:\n  - wait_for: load_payments batch_id=b0032 status=completed\n  - run: build_orders_enriched v1.0.0 --batch_id b0032 --mode overwrite\n  - run: build_daily_revenue v1.1.0 --batch_id b0032 --mode overwrite\n  - verify: staging.orders_enriched null_rate(paid_amount) for b0032 within baseline (~0.03)\n  - verify: mart.daily_revenue gross_revenue mean for b0032 within baseline (median ~5646)",
+          "kind": "config",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rerun build_orders_enriched and build_daily_revenue for b0032 after load_payments completes"
+         },
+         {
+          "artifact": "WITH recomputed AS (SELECT o.customer_id, MAX(o.batch_id) AS batch_id, SUM(o.paid_amount) AS lifetime_value, COUNT(*) AS order_count FROM staging.orders_enriched o WHERE o.batch_id = 'b0032' GROUP BY o.customer_id) UPDATE mart.customer_segments c SET lifetime_value = r.lifetime_value, order_count = r.order_count, loaded_at = now() FROM recomputed r WHERE c.customer_id = r.customer_id AND c.batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.customer_segments",
+          "title": "Recompute customer_segments for batch b0032 from corrected staging"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: arrival_before_downstream_run\n    type: freshness\n    max_lag_minutes: 120\n    on_breach: block_downstream_jobs\n    downstream: [build_orders_enriched, build_daily_revenue, build_customer_segments]\n  - name: lag_vs_baseline\n    type: learned\n    metric: lag_seconds\n    max_z: 5\n    severity: sev2\n  - name: no_output_timeout\n    type: arrival\n    timeout_minutes: 15\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Gate downstream jobs on raw.payments arrival and tighten lag check"
+         }
+        ],
+        "summary": "Batch b0032 of raw.payments arrived 3.2h late because src.payments_api delivered it late, and downstream jobs ran at 09:15-09:22 before the batch was present, producing null paid_amount in staging.orders_enriched and zeroed gross_revenue in mart.daily_revenue. The plan holds tier-1 consumers, escalates the source delay to team-payments for root cause (including the 4.1.2 SDK deploy), and adds a freshness-gated run order so downstream jobs wait for batch arrival; the affected rows are recomputed only after the rerun is verified."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-a12c-7408-9e00-64beb553e74b-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKrtNP6kzxNiSbUzxTb",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3374,
+       "output_tokens": 1655,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notification:\n  incident: inc:b0032:raw.payments\n  severity: sev1\n  message: \"raw.payments batch b0032 arrived 192 min late. mart.daily_revenue (gross_revenue zeroed) and staging.orders_enriched (paid_amount null) for batch b0032 are incomplete. Do not use for finance reporting or segmentation until corrected.\"\n  recipients: [team-finance-analytics, team-marketing-analytics, team-data-platform]\n  affected_datasets: [mart.daily_revenue, staging.orders_enriched, mart.customer_segments]\n  affected_batches: [b0032]",
+          "kind": "alert",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag b0032-derived outputs as incomplete for consumers"
+         },
+         {
+          "artifact": "Team-payments must: (1) confirm why batch b0032 was delivered ~3.2h late (expected arrival about 1 min after batch start, observed lag 192 min); (2) check whether the 4.1.2 SDK update (deploy 2026-03-03 04:00) changed delivery timing, retries or batching; (3) confirm a complete, schema-identical re-delivery of b0032 if the original was partial; (4) report back to team-data-platform with the root cause before the correction backfill is run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Escalate upstream delay of src.payments_api batch b0032 to team-payments"
+         },
+         {
+          "artifact": "# Orchestration change for this incident (manual rerun, no code change)\nsteps:\n  - wait_for: load_payments batch_id=b0032 status=completed\n  - run: build_orders_enriched v1.0.0 --batch_id b0032 --mode overwrite\n  - run: build_daily_revenue v1.1.0 --batch_id b0032 --mode overwrite\n  - verify: staging.orders_enriched null_rate(paid_amount) for b0032 within baseline (~0.03)\n  - verify: mart.daily_revenue gross_revenue mean for b0032 within baseline (median ~5646)",
+          "kind": "config",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rerun build_orders_enriched and build_daily_revenue for b0032 after load_payments completes"
+         },
+         {
+          "artifact": "WITH recomputed AS (SELECT o.customer_id, MAX(o.batch_id) AS batch_id, SUM(o.paid_amount) AS lifetime_value, COUNT(*) AS order_count FROM staging.orders_enriched o WHERE o.batch_id = 'b0032' GROUP BY o.customer_id) UPDATE mart.customer_segments c SET lifetime_value = r.lifetime_value, order_count = r.order_count, loaded_at = now() FROM recomputed r WHERE c.customer_id = r.customer_id AND c.batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.customer_segments",
+          "title": "Recompute customer_segments for batch b0032 from corrected staging"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: arrival_before_downstream_run\n    type: freshness\n    max_lag_minutes: 120\n    on_breach: block_downstream_jobs\n    downstream: [build_orders_enriched, build_daily_revenue, build_customer_segments]\n  - name: lag_vs_baseline\n    type: learned\n    metric: lag_seconds\n    max_z: 5\n    severity: sev2\n  - name: no_output_timeout\n    type: arrival\n    timeout_minutes: 15\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Gate downstream jobs on raw.payments arrival and tighten lag check"
+         }
+        ],
+        "summary": "Batch b0032 of raw.payments arrived 3.2h late because src.payments_api delivered it late, and downstream jobs ran at 09:15-09:22 before the batch was present, producing null paid_amount in staging.orders_enriched and zeroed gross_revenue in mart.daily_revenue. The plan holds tier-1 consumers, escalates the source delay to team-payments for root cause (including the 4.1.2 SDK deploy), and adds a freshness-gated run order so downstream jobs wait for batch arrival; the affected rows are recomputed only after the rerun is verified."
+       },
+       "id": "toolu_016LFMxWbLFF84VpsNitkvbZ",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3374,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1655,
+      "total_tokens": 5029
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01FkRqhWE4JupzAVdcRiikp2",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notification:\n  incident: inc:b0032:raw.payments\n  severity: sev1\n  message: \"raw.payments batch b0032 arrived 192 min late. mart.daily_revenue (gross_revenue zeroed) and staging.orders_enriched (paid_amount null) for batch b0032 are incomplete. Do not use for finance reporting or segmentation until corrected.\"\n  recipients: [team-finance-analytics, team-marketing-analytics, team-data-platform]\n  affected_datasets: [mart.daily_revenue, staging.orders_enriched, mart.customer_segments]\n  affected_batches: [b0032]",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Tier-1 revenue and segment consumers are reading incomplete b0032 figures, so they must be warned before correction.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag b0032-derived outputs as incomplete for consumers"
+         },
+         {
+          "artifact": "Team-payments must: (1) confirm why batch b0032 was delivered about 3.2h late (expected arrival about 1 min after batch start, observed lag 192 min); (2) check whether the 4.1.2 SDK update (deploy 2026-03-03 04:00) changed delivery timing, retries or batching; (3) confirm a complete, schema-identical re-delivery of b0032 if the original was partial; (4) report the root cause to team-data-platform before the correction is run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The origin of the incident is outside the data platform and the source-side reason is not yet known, so the owning team must confirm it.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Escalate upstream delay of src.payments_api batch b0032 to team-payments"
+         },
+         {
+          "artifact": "# Orchestration change for this incident (manual rerun, no code change)\nsteps:\n  - wait_for: load_payments batch_id=b0032 status=completed\n  - run: build_orders_enriched v1.0.0 --batch_id b0032 --mode overwrite\n  - run: build_daily_revenue v1.1.0 --batch_id b0032 --mode overwrite\n  - verify: staging.orders_enriched null_rate(paid_amount) for b0032 within baseline (~0.03)\n  - verify: mart.daily_revenue gross_revenue mean for b0032 within baseline (median ~5646)",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Reruns after the batch is present replace the nulls and zeros with correct values, addressing the timing cause.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rerun build_orders_enriched and build_daily_revenue for b0032 after load_payments completes"
+         },
+         {
+          "artifact": "WITH recomputed AS (SELECT o.customer_id, SUM(o.paid_amount) AS lifetime_value, COUNT(*) AS order_count FROM staging.orders_enriched o WHERE o.batch_id = 'b0032' GROUP BY o.customer_id) UPDATE mart.customer_segments c SET lifetime_value = r.lifetime_value, order_count = r.order_count, loaded_at = now() FROM recomputed r WHERE c.customer_id = r.customer_id AND c.batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Segments built from null paid_amount for b0032 must be recomputed from the corrected staging rows, and only b0032 rows are touched.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.customer_segments",
+          "title": "Recompute customer_segments for batch b0032 from corrected staging"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: arrival_before_downstream_run\n    type: freshness\n    max_lag_minutes: 120\n    on_breach: block_downstream_jobs\n    downstream: [build_orders_enriched, build_daily_revenue, build_customer_segments]\n  - name: lag_vs_baseline\n    type: learned\n    metric: lag_seconds\n    max_z: 5\n    severity: sev2\n  - name: no_output_timeout\n    type: arrival\n    timeout_minutes: 15\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "Downstream jobs ran before the batch arrived and nothing blocked them; a gate plus a faster no-output alert would have prevented the silent processing of missing data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Gate downstream jobs on raw.payments arrival and tighten lag check"
+         }
+        ],
+        "summary": "Batch b0032 of raw.payments arrived 3.2h late because src.payments_api delivered it late, and downstream jobs ran at 09:15-09:22 before the batch was present, producing null paid_amount in staging.orders_enriched and zeroed gross_revenue in mart.daily_revenue. The plan flags consumers, escalates the source delay to team-payments, gates downstream runs on batch arrival, and recomputes b0032 outputs only after load_payments completes and the source is confirmed."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260b0-bd40-7745-bad0-a2c9ae25e850-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtKsRBYGTbF9NweiRPno",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5262,
+       "output_tokens": 1869,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notification:\n  incident: inc:b0032:raw.payments\n  severity: sev1\n  message: \"raw.payments batch b0032 arrived 192 min late. mart.daily_revenue (gross_revenue zeroed) and staging.orders_enriched (paid_amount null) for batch b0032 are incomplete. Do not use for finance reporting or segmentation until corrected.\"\n  recipients: [team-finance-analytics, team-marketing-analytics, team-data-platform]\n  affected_datasets: [mart.daily_revenue, staging.orders_enriched, mart.customer_segments]\n  affected_batches: [b0032]",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Tier-1 revenue and segment consumers are reading incomplete b0032 figures, so they must be warned before correction.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag b0032-derived outputs as incomplete for consumers"
+         },
+         {
+          "artifact": "Team-payments must: (1) confirm why batch b0032 was delivered about 3.2h late (expected arrival about 1 min after batch start, observed lag 192 min); (2) check whether the 4.1.2 SDK update (deploy 2026-03-03 04:00) changed delivery timing, retries or batching; (3) confirm a complete, schema-identical re-delivery of b0032 if the original was partial; (4) report the root cause to team-data-platform before the correction is run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The origin of the incident is outside the data platform and the source-side reason is not yet known, so the owning team must confirm it.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Escalate upstream delay of src.payments_api batch b0032 to team-payments"
+         },
+         {
+          "artifact": "# Orchestration change for this incident (manual rerun, no code change)\nsteps:\n  - wait_for: load_payments batch_id=b0032 status=completed\n  - run: build_orders_enriched v1.0.0 --batch_id b0032 --mode overwrite\n  - run: build_daily_revenue v1.1.0 --batch_id b0032 --mode overwrite\n  - verify: staging.orders_enriched null_rate(paid_amount) for b0032 within baseline (~0.03)\n  - verify: mart.daily_revenue gross_revenue mean for b0032 within baseline (median ~5646)",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Reruns after the batch is present replace the nulls and zeros with correct values, addressing the timing cause.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rerun build_orders_enriched and build_daily_revenue for b0032 after load_payments completes"
+         },
+         {
+          "artifact": "WITH recomputed AS (SELECT o.customer_id, SUM(o.paid_amount) AS lifetime_value, COUNT(*) AS order_count FROM staging.orders_enriched o WHERE o.batch_id = 'b0032' GROUP BY o.customer_id) UPDATE mart.customer_segments c SET lifetime_value = r.lifetime_value, order_count = r.order_count, loaded_at = now() FROM recomputed r WHERE c.customer_id = r.customer_id AND c.batch_id = 'b0032'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Segments built from null paid_amount for b0032 must be recomputed from the corrected staging rows, and only b0032 rows are touched.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.customer_segments",
+          "title": "Recompute customer_segments for batch b0032 from corrected staging"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: arrival_before_downstream_run\n    type: freshness\n    max_lag_minutes: 120\n    on_breach: block_downstream_jobs\n    downstream: [build_orders_enriched, build_daily_revenue, build_customer_segments]\n  - name: lag_vs_baseline\n    type: learned\n    metric: lag_seconds\n    max_z: 5\n    severity: sev2\n  - name: no_output_timeout\n    type: arrival\n    timeout_minutes: 15\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "Downstream jobs ran before the batch arrived and nothing blocked them; a gate plus a faster no-output alert would have prevented the silent processing of missing data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Gate downstream jobs on raw.payments arrival and tighten lag check"
+         }
+        ],
+        "summary": "Batch b0032 of raw.payments arrived 3.2h late because src.payments_api delivered it late, and downstream jobs ran at 09:15-09:22 before the batch was present, producing null paid_amount in staging.orders_enriched and zeroed gross_revenue in mart.daily_revenue. The plan flags consumers, escalates the source delay to team-payments, gates downstream runs on batch arrival, and recomputes b0032 outputs only after load_payments completes and the source is confirmed."
+       },
+       "id": "toolu_01FkRqhWE4JupzAVdcRiikp2",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5262,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1869,
+      "total_tokens": 7131
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}

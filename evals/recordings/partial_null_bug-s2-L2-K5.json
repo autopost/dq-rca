@@ -1,0 +1,762 @@
+{
+ "commit": "0456295",
+ "incidents": {
+  "inc:b0031:staging.orders_enriched": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_015nLqJEThH9TVKiEfwkW484",
+       "input": {
+        "run_id": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_017yUSkdJzehpAAC8EE7rLN8",
+       "input": {
+        "run_a": "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+        "run_b": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Bj5Tc5Uepn6SzAwjtxnJ98",
+       "input": {
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260c3-1453-739a-8945-a4e73ee380ff-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtMQ1oqdq8W1Uf3vuP7K",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4004,
+       "output_tokens": 247,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "id": "toolu_015nLqJEThH9TVKiEfwkW484",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+        "run_b": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "id": "toolu_017yUSkdJzehpAAC8EE7rLN8",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_01Bj5Tc5Uepn6SzAwjtxnJ98",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4004,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 247,
+      "total_tokens": 4251
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01TVDDqMzVdAUzLTjzR7GeHe",
+       "input": {
+        "columns": [
+         "order_id",
+         "country",
+         "customer_id"
+        ],
+        "dataset": "staging.orders_enriched",
+        "limit": 5
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Mc9R1KcExAgeK9H7ukmK4g",
+       "input": {
+        "dataset": "raw.orders"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260c3-1a7d-7796-a6a1-16d1fe18109f-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtMQ8rW6V31ekRwqhAcU",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4599,
+       "output_tokens": 162,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "columns": [
+         "order_id",
+         "country",
+         "customer_id"
+        ],
+        "dataset": "staging.orders_enriched",
+        "limit": 5
+       },
+       "id": "toolu_01TVDDqMzVdAUzLTjzR7GeHe",
+       "name": "sample_rows",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01Mc9R1KcExAgeK9H7ukmK4g",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4599,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 162,
+      "total_tokens": 4761
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01XLjFkPMZsyXjbf8CapT8h4",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change in src.orders_service (chg-0009, 2.3.0 at 07:35)",
+            "reason": "Upstream profile of raw.orders in b0031 shows no nulls and 566 rows, and the country null rate only appears in the staging output. Schema-change would also typically show a schema diff, which shows no change on the inputs. Caveat: src.orders_service is not profiled for b0031, so this is not fully excluded."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "reason": "Row count (566) is in the normal range (551-618) and lag_min is steady at 10, so no data is missing or late."
+           },
+           {
+            "alternative": "infra change to warehouse (chg-0007, chg-0011)",
+            "reason": "Not in the lineage of the origin, and the null onset coincides with the v1.1.0 deploy, not the infra patch timing."
+           },
+           {
+            "alternative": "transformation_bug in build_customer_segments v1.1.0 (chg-0008)",
+            "reason": "Downstream of the origin; it cannot introduce nulls into staging.orders_enriched."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed 2026-03-03 07:39, chg-0010, 'refactor enrichment mapping') introduced null country values in staging.orders_enriched for batch b0031. Inputs raw.orders and raw.payments are null-free and unchanged in schema, so the nulls are created inside the job, most likely in the refactored country mapping/enrichment join.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "change:chg-0010",
+           "profile:staging.orders_enriched@b0031:upstream",
+           "sample:staging.orders_enriched@b0031"
+          ]
+         },
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "Upstream schema change visible in raw inputs",
+            "reason": "raw.orders schema shows no change and no nulls in the upstream profile. src.orders_service was not profiled for b0031, so this remains an open possibility."
+           }
+          ],
+          "statement": "A change in src.orders_service (release 2.3.0, promo code support, deployed 07:35) altered the country field in a way that the enrichment job now fails to map, producing nulls in b0031.",
+          "supporting_evidence": [
+           "change:chg-0009",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared"
+          ]
+         }
+        ],
+        "open_questions": "[\"Does the v1.1.0 diff of build_orders_enriched touch the country mapping or the join that populates country? Compare v1.0.2 vs v1.1.0 code.\",\"Are the null rows in b0031 tied to a specific subset (e.g. orders with a promo code or a particular source), and does rerunning b0031 with v1.0.2 restore country values?\",\"Profile src.orders_service for batch b0031 to confirm its country field is populated and unchanged after release 2.3.0.\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260c3-2006-7514-b1d7-b58af2a3ee66-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtPDqZ9ueh1tYALyJzbc",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4224,
+       "output_tokens": 1114,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change in src.orders_service (chg-0009, 2.3.0 at 07:35)",
+            "reason": "Upstream profile of raw.orders in b0031 shows no nulls and 566 rows, and the country null rate only appears in the staging output. Schema-change would also typically show a schema diff, which shows no change on the inputs. Caveat: src.orders_service is not profiled for b0031, so this is not fully excluded."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "reason": "Row count (566) is in the normal range (551-618) and lag_min is steady at 10, so no data is missing or late."
+           },
+           {
+            "alternative": "infra change to warehouse (chg-0007, chg-0011)",
+            "reason": "Not in the lineage of the origin, and the null onset coincides with the v1.1.0 deploy, not the infra patch timing."
+           },
+           {
+            "alternative": "transformation_bug in build_customer_segments v1.1.0 (chg-0008)",
+            "reason": "Downstream of the origin; it cannot introduce nulls into staging.orders_enriched."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed 2026-03-03 07:39, chg-0010, 'refactor enrichment mapping') introduced null country values in staging.orders_enriched for batch b0031. Inputs raw.orders and raw.payments are null-free and unchanged in schema, so the nulls are created inside the job, most likely in the refactored country mapping/enrichment join.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "change:chg-0010",
+           "profile:staging.orders_enriched@b0031:upstream",
+           "sample:staging.orders_enriched@b0031"
+          ]
+         },
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "Upstream schema change visible in raw inputs",
+            "reason": "raw.orders schema shows no change and no nulls in the upstream profile. src.orders_service was not profiled for b0031, so this remains an open possibility."
+           }
+          ],
+          "statement": "A change in src.orders_service (release 2.3.0, promo code support, deployed 07:35) altered the country field in a way that the enrichment job now fails to map, producing nulls in b0031.",
+          "supporting_evidence": [
+           "change:chg-0009",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared"
+          ]
+         }
+        ],
+        "open_questions": "[\"Does the v1.1.0 diff of build_orders_enriched touch the country mapping or the join that populates country? Compare v1.0.2 vs v1.1.0 code.\",\"Are the null rows in b0031 tied to a specific subset (e.g. orders with a promo code or a particular source), and does rerunning b0031 with v1.0.2 restore country values?\",\"Profile src.orders_service for batch b0031 to confirm its country field is populated and unchanged after release 2.3.0.\"]}]"
+       },
+       "id": "toolu_01XLjFkPMZsyXjbf8CapT8h4",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4224,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1114,
+      "total_tokens": 5338
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_014MSLbGiQxZCgipJW7i5juk",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Mark batch b0031 as held/quarantined for mart.customer_segments and mart.daily_revenue. Notify team-marketing-analytics and team-finance-analytics that b0031 figures may be wrong and must not be published until the fix is confirmed. Do not delete rows yet.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Null country values in b0031 would propagate into daily_revenue by country and customer_segments. Holding stops the damage without touching data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold b0031 in downstream marts"
+         },
+         {
+          "artifact": "Deployment config for build_orders_enriched: pin version to 1.0.2 (the version that produced the null-free batches b0024-b0030). Do not run v1.1.0 on further batches until the country mapping is fixed.",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Stops new batches from being written with null country while the refactored mapping is being fixed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.2"
+         },
+         {
+          "artifact": "team-data-platform: inspect the refactored country enrichment mapping in build_orders_enriched v1.1.0 (chg-0010) for the join or lookup that yields NULL for about 15% of rows in b0031. Also confirm whether src.orders_service 2.3.0 (promo code support, chg-0009) is involved, since it is not profiled for b0031. Ship a fixed version and report the root cause.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The diagnosis points to the job, but the exact defect is not yet located and the upstream service is not profiled for b0031.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Team-data-platform to fix country mapping in v1.1.0"
+         },
+         {
+          "artifact": "Rebuild batch b0031 by rerunning build_orders_enriched (fixed version) for batch_id b0031 so that staging.orders_enriched is replaced for that batch. Only after this, refresh mart.customer_segments and mart.daily_revenue for b0031 and confirm country null_rate is 0.",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Replaces the defective rows for the affected batch. Done as a job rerun rather than a direct SQL update so that country is derived correctly rather than guessed.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Reprocess b0031 country values from the fixed job"
+         },
+         {
+          "artifact": "checks:\n  - dataset: staging.orders_enriched\n    column: country\n    name: country_null_rate_zero\n    type: null_rate\n    max: 0.0\n    severity: sev2\n    block_publish_to: [mart.daily_revenue, mart.customer_segments]",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing check fired but did not block downstream publication. A declared zero-tolerance check that gates the marts would have stopped the bad batch from propagating.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hard null check on staging.orders_enriched.country"
+         }
+        ],
+        "summary": "Batch b0031 of staging.orders_enriched has 14.8% null country values introduced by build_orders_enriched v1.1.0 (chg-0010), which is the most likely cause. Contain by holding the downstream marts for b0031, correct the job's country mapping and reprocess b0031, then add a null-rate check and escalate to team-data-platform to confirm the root cause."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260d9-1285-70ab-bfea-52c6e51c46d3-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtPEGKfrdXUvDFCLotgs",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3439,
+       "output_tokens": 1289,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Mark batch b0031 as held/quarantined for mart.customer_segments and mart.daily_revenue. Notify team-marketing-analytics and team-finance-analytics that b0031 figures may be wrong and must not be published until the fix is confirmed. Do not delete rows yet.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Null country values in b0031 would propagate into daily_revenue by country and customer_segments. Holding stops the damage without touching data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold b0031 in downstream marts"
+         },
+         {
+          "artifact": "Deployment config for build_orders_enriched: pin version to 1.0.2 (the version that produced the null-free batches b0024-b0030). Do not run v1.1.0 on further batches until the country mapping is fixed.",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Stops new batches from being written with null country while the refactored mapping is being fixed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.2"
+         },
+         {
+          "artifact": "team-data-platform: inspect the refactored country enrichment mapping in build_orders_enriched v1.1.0 (chg-0010) for the join or lookup that yields NULL for about 15% of rows in b0031. Also confirm whether src.orders_service 2.3.0 (promo code support, chg-0009) is involved, since it is not profiled for b0031. Ship a fixed version and report the root cause.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The diagnosis points to the job, but the exact defect is not yet located and the upstream service is not profiled for b0031.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Team-data-platform to fix country mapping in v1.1.0"
+         },
+         {
+          "artifact": "Rebuild batch b0031 by rerunning build_orders_enriched (fixed version) for batch_id b0031 so that staging.orders_enriched is replaced for that batch. Only after this, refresh mart.customer_segments and mart.daily_revenue for b0031 and confirm country null_rate is 0.",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Replaces the defective rows for the affected batch. Done as a job rerun rather than a direct SQL update so that country is derived correctly rather than guessed.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Reprocess b0031 country values from the fixed job"
+         },
+         {
+          "artifact": "checks:\n  - dataset: staging.orders_enriched\n    column: country\n    name: country_null_rate_zero\n    type: null_rate\n    max: 0.0\n    severity: sev2\n    block_publish_to: [mart.daily_revenue, mart.customer_segments]",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing check fired but did not block downstream publication. A declared zero-tolerance check that gates the marts would have stopped the bad batch from propagating.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hard null check on staging.orders_enriched.country"
+         }
+        ],
+        "summary": "Batch b0031 of staging.orders_enriched has 14.8% null country values introduced by build_orders_enriched v1.1.0 (chg-0010), which is the most likely cause. Contain by holding the downstream marts for b0031, correct the job's country mapping and reprocess b0031, then add a null-rate check and escalate to team-data-platform to confirm the root cause."
+       },
+       "id": "toolu_014MSLbGiQxZCgipJW7i5juk",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3439,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1289,
+      "total_tokens": 4728
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01LBJ4hGmFotstvHrTH6SC6E",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Mark batch b0031 as held/quarantined for mart.customer_segments and mart.daily_revenue. Notify team-marketing-analytics and team-finance-analytics that b0031 figures may be wrong and must not be published until the fix is confirmed. Do not delete rows yet.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Null country values in b0031 would propagate into daily_revenue by country and customer_segments. Holding stops the damage without touching data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold b0031 in downstream marts"
+         },
+         {
+          "artifact": "Deployment config for build_orders_enriched: pin version to 1.0.2 (the version that produced the null-free batches b0024-b0030). Do not run v1.1.0 on further batches until the country mapping is fixed.",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Stops new batches from being written with null country while the refactored mapping is being fixed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.2"
+         },
+         {
+          "artifact": "team-data-platform: inspect the refactored country enrichment mapping in build_orders_enriched v1.1.0 (chg-0010) for the join or lookup that yields NULL for about 15% of rows in b0031. Also confirm whether src.orders_service 2.3.0 (chg-0009, promo code support) is involved, since it is not profiled for b0031. Ship a fixed version, then rerun build_orders_enriched for batch_id b0031 so staging.orders_enriched is rebuilt for that batch. Confirm country null_rate is 0 before the marts are refreshed for b0031.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The diagnosis points to the job, but the exact defect is not yet located and the upstream service is not profiled for b0031. Rebuilding through the job derives country correctly rather than guessing values in SQL.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Team-data-platform to fix country mapping and reprocess b0031"
+         },
+         {
+          "artifact": "checks:\n  - dataset: staging.orders_enriched\n    column: country\n    name: country_null_rate_zero\n    type: null_rate\n    max: 0.0\n    severity: sev2\n    block_publish_to: [mart.daily_revenue, mart.customer_segments]",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing check fired but did not block downstream publication. A declared zero-tolerance check that gates the marts would have stopped the bad batch from propagating.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hard null check on staging.orders_enriched.country"
+         }
+        ],
+        "summary": "Batch b0031 of staging.orders_enriched has 14.8% null country values introduced by build_orders_enriched v1.1.0 (chg-0010), which is the most likely cause. Contain by holding the downstream marts for b0031 and pinning the job back to v1.0.2, then have team-data-platform fix the country mapping and reprocess b0031, and add a blocking null-rate check."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a260d9-2953-77cc-8dae-c5db1b4c6f94-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011ChtPEh2xmsywZ6ouB44dX",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4858,
+       "output_tokens": 1177,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Mark batch b0031 as held/quarantined for mart.customer_segments and mart.daily_revenue. Notify team-marketing-analytics and team-finance-analytics that b0031 figures may be wrong and must not be published until the fix is confirmed. Do not delete rows yet.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Null country values in b0031 would propagate into daily_revenue by country and customer_segments. Holding stops the damage without touching data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold b0031 in downstream marts"
+         },
+         {
+          "artifact": "Deployment config for build_orders_enriched: pin version to 1.0.2 (the version that produced the null-free batches b0024-b0030). Do not run v1.1.0 on further batches until the country mapping is fixed.",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Stops new batches from being written with null country while the refactored mapping is being fixed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.2"
+         },
+         {
+          "artifact": "team-data-platform: inspect the refactored country enrichment mapping in build_orders_enriched v1.1.0 (chg-0010) for the join or lookup that yields NULL for about 15% of rows in b0031. Also confirm whether src.orders_service 2.3.0 (chg-0009, promo code support) is involved, since it is not profiled for b0031. Ship a fixed version, then rerun build_orders_enriched for batch_id b0031 so staging.orders_enriched is rebuilt for that batch. Confirm country null_rate is 0 before the marts are refreshed for b0031.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The diagnosis points to the job, but the exact defect is not yet located and the upstream service is not profiled for b0031. Rebuilding through the job derives country correctly rather than guessing values in SQL.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Team-data-platform to fix country mapping and reprocess b0031"
+         },
+         {
+          "artifact": "checks:\n  - dataset: staging.orders_enriched\n    column: country\n    name: country_null_rate_zero\n    type: null_rate\n    max: 0.0\n    severity: sev2\n    block_publish_to: [mart.daily_revenue, mart.customer_segments]",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing check fired but did not block downstream publication. A declared zero-tolerance check that gates the marts would have stopped the bad batch from propagating.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hard null check on staging.orders_enriched.country"
+         }
+        ],
+        "summary": "Batch b0031 of staging.orders_enriched has 14.8% null country values introduced by build_orders_enriched v1.1.0 (chg-0010), which is the most likely cause. Contain by holding the downstream marts for b0031 and pinning the job back to v1.0.2, then have team-data-platform fix the country mapping and reprocess b0031, and add a blocking null-rate check."
+       },
+       "id": "toolu_01LBJ4hGmFotstvHrTH6SC6E",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4858,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1177,
+      "total_tokens": 6035
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-10"
+}
