@@ -1,49 +1,211 @@
 # DQ-RCA — Root-Cause Analysis for Data-Quality Incidents
 
-An agentic system that watches a data pipeline, detects data-quality incidents
-(anomalies, schema drift, volume and freshness problems), diagnoses the probable root
-cause, and proposes remediations with explanations a human can review.
+DQ-RCA watches a data pipeline, detects data-quality incidents (schema drift, null and
+distribution shifts, volume and freshness problems), finds the probable root cause, and
+proposes a remediation plan that a human reviews and applies.
 
-Detection is deterministic statistics over table profiles. LLM agents (orchestrated with
-LangGraph) do what statistics cannot: reason over lineage, runs and recent changes to find
-*why* something broke, and propose *how* to fix it, grounded in cited evidence.
+The split of responsibilities is the core idea:
 
-> **Status: under construction.** The architecture-first README with diagrams lands once
-> the agent graph is in place. Until then, the design is documented in:
->
-> - [docs/adr/](docs/adr/README.md): architecture decision records
-> - [docs/integration.md](docs/integration.md): what DQ-RCA needs from a host platform
-> - [docs/evaluation.md](docs/evaluation.md): testing and evaluation strategy
+- **Deterministic code** does everything statistics and graphs can do: profiling,
+  detection, correlation of findings over lineage, severity, deduplication, and every
+  check on the agents' output.
+- **LLM agents** (LangGraph, Claude Haiku) do the part that needs reasoning: *why* it
+  broke, from runs, lineage and recent changes, and *how* to fix it. Every claim must
+  cite evidence that exists, and every SQL statement must pass a policy check and
+  `EXPLAIN` before a human sees it.
+- **Humans** answer when the agent is unsure and approve plans for severe incidents.
+  DQ-RCA never applies a fix.
 
-## Development
+Measured on 7 injected-fault scenarios × 3 seeds, with no human help: the root cause is
+found in **15–17 of 18 faults** in every configuration, with **0 false alarms**, at
+**$0.003–0.006 per incident** ([results](#evaluation)).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph HOST["Observed platform (simulated here)"]
+    PIPE["Pipeline runner<br/>+ fault injection"]
+    WH[("Warehouse<br/>raw · staging · marts")]
+    RUNS["Run events<br/>OpenLineage-shaped"]
+    CHG["Change events<br/>deploys · migrations"]
+    CAT["catalog.yaml<br/>owners · tiers · contracts"]
+    PIPE --> WH
+    PIPE --> RUNS
+  end
+
+  subgraph DQ["DQ-RCA"]
+    RT["Runtime<br/>batch watermarks"]
+    PROF["Profiler<br/>aggregates only"]
+    MON["Monitor<br/>declared + learned checks"]
+    CLS["Classifier<br/>lineage correlation · severity · dedup"]
+    GRAPH["Incident graph<br/>one LangGraph thread per incident"]
+    STORE[("Own store<br/>profiles · incidents · reports · checkpoints")]
+    RT --> PROF --> MON --> CLS --> GRAPH
+    PROF --> STORE
+    CLS --> STORE
+    GRAPH <--> STORE
+  end
+
+  RUNS --> RT
+  WH -- "read-only" --> PROF
+  RUNS & CHG & CAT --> GRAPH
+  CAT --> MON & CLS
+  WH -- "EXPLAIN, read-only tx" --> GRAPH
+  GRAPH --> SINK["Report sink<br/>Markdown"]
+  GRAPH <--> HUMAN["Human gate<br/>context · approval"]
+```
+
+Everything outside the core sits behind a port (`src/dq_rca/ports/`): warehouse
+profiler, run events, change events, catalog, row sampler, SQL validator, store, sinks
+and the human gate. The simulated pipeline is just one set of adapters; how to connect a
+real platform (OpenLineage, dbt artifacts, DataHub, Slack) is in
+[docs/integration.md](docs/integration.md).
+
+### Detection is deterministic
+
+Profiles hold aggregates only: row counts, null rates, quantiles, schemas, lateness
+([ADR-0012](docs/adr/0012-metrics-first-detection.md)). The Monitor runs checks declared
+in data contracts and checks learned from profile history with tuned thresholds
+([ADR-0018](docs/adr/0018-learned-checks-and-incident-lifecycle.md)). The Classifier
+groups findings of one batch over lineage, picks the origin dataset (the most upstream
+one with a finding), computes the blast radius and severity from catalog tiers, and
+deduplicates persistent faults into one incident
+([ADR-0002](docs/adr/0002-deterministic-classifier.md)). No LLM is involved, so
+detection is reproducible and costs nothing.
+
+### The incident graph
+
+Each incident gets its own durable LangGraph thread with a Postgres checkpointer
+([ADR-0019](docs/adr/0019-incident-graph-per-thread.md)). A pause for a human survives
+process restarts; the simulation keeps running meanwhile.
+
+```mermaid
+flowchart TD
+  S0(("start")) --> PRE["prefetch<br/>deterministic evidence"]
+  PRE --> DIAG["diagnose<br/>Haiku"]
+  DIAG -- "tool calls<br/>budget K" --> TOOLS["tools<br/>read-only"]
+  TOOLS --> DIAG
+  DIAG -- "submit_diagnosis" --> GROUND{"ground<br/>citations exist?"}
+  GROUND -- "no: critique, retry" --> DIAG
+  GROUND -- "retries exhausted" --> ESC["escalate"]
+  GROUND -- "confidence below 0.6" --> ASK1["HITL 1<br/>ask for context"]
+  ASK1 --> DIAG
+  GROUND -- "grounded" --> PROP["propose<br/>Haiku"]
+  PROP --> VAL{"validate<br/>SQL policy + EXPLAIN"}
+  VAL -- "invalid: critique, retry" --> PROP
+  VAL -- "SEV2+" --> ASK2["HITL 2<br/>approval"]
+  ASK2 -- "rejected once: revise" --> PROP
+  VAL -- "below SEV2" --> REP["report"]
+  ASK2 -- "approved / rejected twice" --> REP
+  ESC --> REP
+  REP --> DONE(("done"))
+```
+
+- **Hybrid diagnosis** ([ADR-0003](docs/adr/0003-hybrid-diagnoser.md)). A deterministic
+  prefetch gathers the evidence that is always relevant (findings, lineage, runs, recent
+  changes, catalog entries). Read-only tools (`get_profile_history`, `get_run_details`,
+  `compare_schemas`, `get_upstream_profile`, `sample_rows`) let the model dig further,
+  under a hard budget K enforced by the graph, not by the prompt.
+- **Grounding.** Every evidence item has an id. The diagnosis must cite ids that exist;
+  a citation that does not is sent back as a critique, and after two retries the
+  incident escalates to a human instead of reporting a guess. Format errors are counted
+  apart from hallucinations
+  ([ADR-0021](docs/adr/0021-eval-harness-and-structured-output.md)).
+- **Remediation is proposed, never applied**
+  ([ADR-0013](docs/adr/0013-propose-never-apply.md),
+  [ADR-0020](docs/adr/0020-remediation-validation-and-approval.md)). Plans have
+  containment, correction and prevention phases. SQL must be one DML statement with no
+  DDL, any `UPDATE` or `DELETE` needs a containment step, and every statement is
+  `EXPLAIN`ed in a read-only transaction that is rolled back. Actions still failing
+  after retries are downgraded to escalations, not dropped.
+- **Late data revises the incident**
+  ([ADR-0022](docs/adr/0022-incident-revision-on-late-data.md)). An outage and a delay
+  look identical until the data arrives; when it does, the incident gets a new revision
+  and is diagnosed again on its own thread.
+
+### Integration levels
+
+DQ-RCA is useful with only read access to the warehouse, and gets better as the host
+connects more metadata ([ADR-0011](docs/adr/0011-ports-and-integration-levels.md)):
+
+| Level | Connects | Adds |
+|---|---|---|
+| L0 | Warehouse (read-only) + catalog YAML | Detection, severity, diagnosis from signatures |
+| L1 | + run events (OpenLineage, dbt) | Origin localization, blast radius, backfill scope |
+| L2 | + change events (deploys, migrations) | Attribution to the specific change |
+| L3 | + Slack, Jira | Fits into the on-call workflow |
+
+The evaluation runs every scenario at L0, L1 and L2, so what each level adds is measured,
+not claimed.
+
+## Evaluation
+
+Each scenario injects one fault where it would really happen: a producer renames a
+field, a job bug nulls a column, a partner feed stops, a loader runs twice, a unit
+changes, data arrives late. A `clean` scenario has no fault and measures false alarms.
+Ground truth is written by the simulator and read only by the harness, after the run
+([ADR-0005](docs/adr/0005-ground-truth-evaluation.md),
+[docs/evaluation.md](docs/evaluation.md)).
+
+Second full run, `claude-haiku-5-5`, 7 scenarios × 3 seeds, humans simulated (no context
+answers, plans approved). K is the tool budget:
+
+| Config | RCA top-1 | RCA top-3 | Change attribution | Grounded w/o retry | Plan valid 1st try | Cost |
+|---|---|---|---|---|---|---|
+| L0/K0 | 17/18 | 18/18 | n/a | 67/67 | 57/66 | $0.194 |
+| L0/K5 | 16/18 | 17/18 | n/a | 48/67 | 49/65 | $0.292 |
+| L1/K5 | 17/18 | 17/18 | n/a | 18/21 | 5/20 | $0.125 |
+| L2/K0 | 15/18 | 17/18 | 8/9 | 20/21 | 15/20 | $0.070 |
+| L2/K5 | 16/18 | 17/18 | 9/9 | 21/21 | 11/21 | $0.111 |
+
+What it shows, and what it does not:
+
+- With three seeds per scenario, a difference of one or two faults between
+  configurations is noise. The result is that every configuration finds the cause; the
+  ablation does not rank them.
+- Integration pays off in cost and noise rather than accuracy: at L0 one fault opens
+  3.7 incidents on average (a storm along lineage); at L1+ exactly one.
+- First-try plan validity is low with tools, but every plan is complete after retries.
+  The checks catch real errors: SQL using a producer's new column name that does not
+  exist in the warehouse, several statements in one action, job commands written as SQL.
+- The first full run scored 9–16 of 18; its analysis, and the two fixes it led to, are in
+  [ADR-0021](docs/adr/0021-eval-harness-and-structured-output.md).
+- The scenarios are synthetic and few. They test the reasoning chain end to end; they
+  are not a benchmark of a production platform.
+
+Full tables, per-scenario breakdown and raw outcomes:
+[evals/results/](evals/results/2026-12-10_claude-haiku-5-5/summary.md).
+
+## Running it
 
 Requires Python 3.12+, [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
 make install   # dependencies
 make up        # PostgreSQL with schema from sql/
-make check     # lint, type check, unit tests
+make check     # lint, type check, unit and graph tests (no database, no API key)
 make test-integration                     # simulated pipeline end to end (needs `make up`)
 ```
 
-Run the simulated pipeline with one injected fault:
+See it work without an API key, replaying recorded model responses through the real
+graph (all checks still run):
 
 ```bash
-uv run dq-rca sim list                    # scenarios and their true causes
-uv run dq-rca sim run unit_change --seed 2
+make demo                                 # column_rename, seed 1, L2
+make demo SCENARIO=late_arrival SEED=2    # reports land in reports/
 ```
 
-Run a scenario through detection and classification (deterministic, no LLM), with
-DQ-RCA advancing in lockstep with the simulated pipeline:
+The simulated pipeline and deterministic detection, no LLM:
 
 ```bash
+uv run dq-rca sim list                                     # scenarios and their true causes
 uv run dq-rca detect column_rename --seeds 1               # incidents and their findings
 uv run dq-rca detect all --seeds 1-3 --level L0 --level L1 # detection summary per level
 ```
 
-Investigate with the agents on the live model (`claude-haiku-5-5`; needs
-`ANTHROPIC_API_KEY` in `.env`, about $0.005 per incident). Incidents that need a human
-pause durably while the simulation goes on; answer them afterwards:
+Investigate on the live model (`ANTHROPIC_API_KEY` in `.env`, about $0.005 per
+incident). Incidents that need a human pause durably; answer them afterwards:
 
 ```bash
 uv run dq-rca investigate column_rename --seed 1 --level L2
@@ -53,12 +215,19 @@ uv run dq-rca resume 'inc:b0031:raw.orders' --reject "repair b0031 with a SQL ba
 uv run dq-rca resume 'inc:b0031:raw.orders' --approve
 ```
 
-Evaluate against ground truth, and replay recorded responses without a key:
+Run the evaluation (resumable; stops at a budget in USD):
 
 ```bash
-make eval            # 7 scenarios x 3 seeds x 5 configs on Haiku; resumable, BUDGET=3.0 USD
-make demo            # column_rename with recorded responses; SCENARIO=unit_change SEED=2
+make eval BUDGET=3.0
 ```
+
+## Testing without a model
+
+Graph tests drive the agents with a scripted chat model that returns predefined tool
+calls, so every branch (tool budget, grounding retries, escalation, both human
+interrupts, plan revision) is tested deterministically in CI without a key
+([ADR-0004](docs/adr/0004-llm-substitutes.md)). Integration tests run the simulated
+pipeline end to end against PostgreSQL.
 
 ## Repository layout
 
@@ -68,15 +237,21 @@ sql/               schema, split by owner: pipeline, meta, state, simulation
 src/dq_rca/
   domain/          Pydantic contracts shared by all components; no I/O
   ports/           interfaces to the outside world
-  adapters/        port implementations (Postgres profiler and store, YAML catalog, ...)
+  adapters/        port implementations (Postgres, YAML catalog, Claude, replay, ...)
   generator/       synthetic pipeline and fault injection (the observed system)
   detection/       Monitor: declared and learned checks over profiles
-  classification/  Anomaly-Classifier: correlation over lineage, severity, deduplication
-  runtime/         when to profile and classify: run events, watermarks, timer windows
-  agents/          Diagnoser (prefetch, tools, grounding), Remediation-Proposer
+  classification/  Classifier: correlation over lineage, severity, deduplication
+  runtime/         when to profile and classify: run events, watermarks, revisions
+  agents/          Diagnoser (prefetch, tools, grounding), Remediation-Proposer, SQL policy
   graph/           incident graph: one LangGraph thread per incident
   reporting/       incident reports
-  evaluation/      eval harness
+  evaluation/      eval harness and metrics
+evals/             eval results and recorded responses for the demo
 tests/             unit, graph and integration tests
 docs/              ADRs, integration and evaluation guides
 ```
+
+## Design records
+
+22 architecture decision records, each with the alternatives rejected and the
+consequences accepted: [docs/adr/](docs/adr/README.md).
