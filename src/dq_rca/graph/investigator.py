@@ -33,6 +33,10 @@ class Investigator:
         )
         return _report(result)
 
+    def state(self, incident_id: str) -> dict[str, Any]:
+        """The thread's current state values (for evaluation and inspection)."""
+        return dict(self._graph.get_state(thread_config(incident_id)).values)
+
     def waiting(self, incident_id: str) -> list[dict[str, Any]]:
         """Interrupt payloads of a paused thread (the pending ``HumanRequest``)."""
         snapshot = self._graph.get_state(thread_config(incident_id))

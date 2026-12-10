@@ -262,3 +262,15 @@ def test_tools_accept_run_ids_as_the_model_sees_them() -> None:
     )
     [diff] = [e for e in result["evidence"] if e.startswith("schema_diff:")]
     assert "removed customer_id" in result["evidence"][diff].summary
+
+
+def test_format_and_grounding_failures_are_counted_apart() -> None:
+    result, *_ = run_graph(
+        [
+            submit(hypotheses=[hypothesis("aliens")]),
+            submit(hypotheses=[hypothesis("upstream_schema_change", 0.9, "run:nope")]),
+            submit(hypotheses=[hypothesis()]),
+        ]
+    )
+    assert result["format_failures"] == 1
+    assert result["grounding_failures"] == 1

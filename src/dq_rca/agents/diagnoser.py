@@ -6,7 +6,9 @@ not the model, then checks that every cited evidence id exists. A failed check g
 back to the model as a critique; the graph bounds the retries.
 """
 
+import json
 from collections.abc import Collection, Sequence
+from contextlib import suppress
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -60,12 +62,41 @@ class DiagnosisSubmission(BaseModel):
     )
 
 
+DIAGNOSIS_SHAPE = (
+    '{"hypotheses": [{"cause": ..., "statement": ..., "confidence": ..., '
+    '"supporting_evidence": [...], "ruled_out": [{"alternative": ..., "reason": ..., '
+    '"evidence": [...]}]}], "open_questions": [...]}'
+)
+
+
 def submit_tool() -> dict[str, Any]:
     return {
         "name": SUBMIT_DIAGNOSIS,
         "description": "Submit the final diagnosis. Call exactly once, when done.",
-        "input_schema": DiagnosisSubmission.model_json_schema(),
+        "input_schema": inline_schema(DiagnosisSubmission),
     }
+
+
+def inline_schema(model: type[BaseModel]) -> dict[str, Any]:
+    """The model's JSON schema with ``$defs`` references replaced by their definitions.
+
+    One self-contained tree is easier for a model to follow than references; nested
+    arguments were otherwise placed at the wrong level.
+    """
+    schema = model.model_json_schema()
+    definitions = schema.pop("$defs", {})
+
+    def resolve(node: Any) -> Any:
+        if isinstance(node, dict):
+            if "$ref" in node:
+                return resolve(definitions[node["$ref"].rsplit("/", 1)[-1]])
+            return {key: resolve(value) for key, value in node.items()}
+        if isinstance(node, list):
+            return [resolve(item) for item in node]
+        return node
+
+    resolved: dict[str, Any] = resolve(schema)
+    return resolved
 
 
 def system_prompt(tool_budget: int) -> str:
@@ -93,9 +124,29 @@ def incident_brief(incident: Incident, evidence: Sequence[Evidence]) -> str:
     return "\n".join(lines)
 
 
+def decode_json_fields(arguments: dict[str, Any]) -> dict[str, Any]:
+    """Decode arrays and objects that a model sent JSON-encoded as strings.
+
+    Models occasionally send a nested argument as ``"[{...}]"`` instead of ``[{...}]``,
+    sometimes followed by stray closing brackets (``'["a", "b"]}]'``). The leading JSON
+    value is taken only if nothing but closing brackets follows it. The content is then
+    validated as strictly as any other; only the encoding is forgiven, so a formatting
+    slip is not counted as a failed diagnosis.
+    """
+    decoded = dict(arguments)
+    for key, value in arguments.items():
+        text = value.strip() if isinstance(value, str) else ""
+        if text[:1] in ("[", "{"):
+            with suppress(json.JSONDecodeError):
+                parsed, end = json.JSONDecoder().raw_decode(text)
+                if not text[end:].strip(" \n]}"):
+                    decoded[key] = parsed
+    return decoded
+
+
 def parse_submission(incident_id: str, arguments: dict[str, Any]) -> Diagnosis:
     """Raise ``ValidationError`` when the model's arguments break the contract."""
-    submission = DiagnosisSubmission.model_validate(arguments)
+    submission = DiagnosisSubmission.model_validate(decode_json_fields(arguments))
     return Diagnosis(
         incident_id=incident_id,
         hypotheses=submission.hypotheses,
@@ -109,13 +160,15 @@ def grounding_problems(diagnosis: Diagnosis, evidence_ids: Collection[str]) -> l
     return [f"cited evidence that does not exist: {', '.join(unknown)}"] if unknown else []
 
 
-def critique(problems: Sequence[str]) -> str:
-    return (
-        "Your diagnosis was rejected: "
-        + "; ".join(problems)
-        + ". Cite only evidence ids from the incident brief or from tool results, "
+def critique(problems: Sequence[str], malformed: bool = False) -> str:
+    advice = (
+        f"Call {SUBMIT_DIAGNOSIS} again with arguments of exactly this shape: "
+        f"{DIAGNOSIS_SHAPE}. `open_questions` is a top-level field, not a hypothesis."
+        if malformed
+        else "Cite only evidence ids from the incident brief or from tool results, "
         f"then call {SUBMIT_DIAGNOSIS} again."
     )
+    return "Your diagnosis was rejected: " + "; ".join(problems) + ". " + advice
 
 
 def validation_problems(error: ValidationError) -> list[str]:

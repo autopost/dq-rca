@@ -12,6 +12,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from dq_rca.agents.diagnoser import decode_json_fields, inline_schema
 from dq_rca.domain import (
     ActionKind,
     Catalog,
@@ -86,7 +87,7 @@ def submit_plan_tool() -> dict[str, Any]:
     return {
         "name": SUBMIT_PLAN,
         "description": "Submit the remediation plan. Call exactly once, when done.",
-        "input_schema": PlanSubmission.model_json_schema(),
+        "input_schema": inline_schema(PlanSubmission),
     }
 
 
@@ -132,15 +133,24 @@ def plan_brief(
 
 def parse_plan(incident_id: str, arguments: dict[str, Any]) -> RemediationPlan:
     """Raise ``ValidationError`` when the model's arguments break the contract."""
-    submission = PlanSubmission.model_validate(arguments)
+    submission = PlanSubmission.model_validate(decode_json_fields(arguments))
     return RemediationPlan(
         incident_id=incident_id, summary=submission.summary, actions=submission.actions
     )
 
 
-def plan_critique(problems: Sequence[str]) -> str:
+PLAN_SHAPE = (
+    '{"summary": ..., "actions": [{"phase": ..., "kind": ..., "title": ..., '
+    '"target_dataset": ..., "artifact": ..., "rationale": ..., "risk": ..., '
+    '"reversible": ...}]}'
+)
+
+
+def plan_critique(problems: Sequence[str], malformed: bool = False) -> str:
+    shape = f" Use exactly this shape: {PLAN_SHAPE}." if malformed else ""
     return (
         "Your plan was rejected: "
         + "; ".join(problems)
         + f". Fix these problems and call {SUBMIT_PLAN} again with the whole plan."
+        + shape
     )

@@ -16,6 +16,7 @@ must not repeat (notifying a human) sit in a node *before* the one that calls
 ``interrupt()``, because a node that is resumed runs again from its start.
 """
 
+import operator
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Annotated, Any, Literal, TypedDict
@@ -88,6 +89,10 @@ class IncidentState(TypedDict, total=False):
     attempts: int
     """Diagnosis attempts in the current round; reset when a human adds context."""
     grounded: bool
+    grounding_failures: Annotated[int, operator.add]
+    """Diagnoses citing evidence that does not exist, over the whole thread (eval metric)."""
+    format_failures: Annotated[int, operator.add]
+    """Diagnoses missing or breaking the submission contract, over the whole thread."""
     diagnosis: Diagnosis | None
     problems: list[str]
     human_asked: bool
@@ -98,6 +103,8 @@ class IncidentState(TypedDict, total=False):
     plan_attempts: int
     """Plan attempts in the current round; reset when a human rejects the plan."""
     plan_problems: list[str]
+    plan_failures: Annotated[int, operator.add]
+    """Plans rejected by the policy or EXPLAIN, over the whole thread (eval metric)."""
     revisions: int
     """Plans rejected by a human so far."""
     plan_approved: bool | None
@@ -209,10 +216,16 @@ def build_incident_graph(
                 problems = validation_problems(error)
         update: IncidentState = {
             "messages": _with_verdict(
-                replies, submitted, critique(problems) if problems else "Diagnosis accepted."
+                replies,
+                submitted,
+                critique(problems, malformed=diagnosis is None)
+                if problems
+                else "Diagnosis accepted.",
             ),
             "attempts": state.get("attempts", 0) + 1,
             "grounded": not problems,
+            "grounding_failures": 1 if problems and diagnosis is not None else 0,
+            "format_failures": 1 if diagnosis is None else 0,
             "problems": problems,
         }
         if not problems:
@@ -308,10 +321,13 @@ def build_incident_graph(
         attempts = state.get("plan_attempts", 0) + 1
         update: IncidentState = {
             "plan_messages": _with_verdict(
-                replies, submitted, plan_critique(problems) if problems else "Plan accepted."
+                replies,
+                submitted,
+                plan_critique(problems, malformed=plan is None) if problems else "Plan accepted.",
             ),
             "plan_attempts": attempts,
             "plan_problems": problems,
+            "plan_failures": 1 if problems else 0,
         }
         if plan is not None and (not problems or attempts > config.max_retries):
             if problems:

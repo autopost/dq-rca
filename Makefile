@@ -1,4 +1,4 @@
-.PHONY: install up down db-reset sim lint fmt typecheck test test-integration check
+.PHONY: install up down db-reset sim demo eval lint fmt typecheck test test-integration check
 
 install:            ## Install runtime and dev dependencies
 	uv sync
@@ -17,6 +17,13 @@ SCENARIO ?= column_rename
 SEED ?= 1
 sim:                ## Run one scenario: make sim SCENARIO=unit_change SEED=2
 	uv run dq-rca sim run $(SCENARIO) --seed $(SEED)
+
+demo:               ## Keyless demo from recorded responses: make demo SCENARIO=unit_change
+	uv run dq-rca demo $(SCENARIO) --seed $(SEED)
+
+BUDGET ?= 3.0
+eval:               ## Ground-truth eval on the live model (needs ANTHROPIC_API_KEY); resumable
+	uv run dq-rca eval --budget $(BUDGET)
 
 lint:
 	uv run ruff check .

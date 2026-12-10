@@ -33,8 +33,8 @@ class UsageTracker(BaseCallbackHandler):
     def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
         for generations in response.generations:
             for generation in generations:
+                self.usage.calls += 1
                 metadata = getattr(getattr(generation, "message", None), "usage_metadata", None)
                 if metadata:
-                    self.usage.calls += 1
                     self.usage.input_tokens += metadata.get("input_tokens", 0)
                     self.usage.output_tokens += metadata.get("output_tokens", 0)
