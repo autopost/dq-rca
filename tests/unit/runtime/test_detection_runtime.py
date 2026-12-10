@@ -76,7 +76,10 @@ def pipeline(batches: int, late_load: int | None = None) -> list[PipelineRun]:
 
 
 def simulate(
-    runs: list[PipelineRun], overrides: dict[tuple[str, int], int], until_batch: int
+    runs: list[PipelineRun],
+    overrides: dict[tuple[str, int], int],
+    until_batch: int,
+    investigated: list[Incident] | None = None,
 ) -> tuple[list[tuple[datetime, Incident]], InMemoryStateStore]:
     clock = ManualClock(START)
     store = InMemoryStateStore()
@@ -87,6 +90,7 @@ def simulate(
         store=store,
         clock=clock,
         runs=FakeRuns(clock, runs),
+        on_incident=investigated.append if investigated is not None else None,
     )
     opened = []
     now = START
@@ -123,3 +127,15 @@ def test_missing_output_then_late_arrival_continue_one_incident() -> None:
 def test_no_incident_without_anomalies() -> None:
     opened, _ = simulate(pipeline(ONSET + 3), {}, ONSET + 3)
     assert opened == []
+
+
+def test_late_data_revises_the_incident_and_asks_for_a_new_diagnosis() -> None:
+    investigated: list[Incident] = []
+    simulate(pipeline(ONSET + 3, late_load=ONSET), {}, ONSET + 3, investigated)
+
+    first, revised = investigated
+    assert (first.revision, revised.revision) == (0, 1)
+    assert revised.incident_id == first.incident_id
+    ids = [f.finding_id for f in revised.findings if f.dataset == "raw.orders"]
+    assert f"raw.orders/b{ONSET:04d}/freshness/_/learned/missing" in ids  # before arrival
+    assert f"raw.orders/b{ONSET:04d}/freshness/_/learned/lag_seconds" in ids  # after arrival

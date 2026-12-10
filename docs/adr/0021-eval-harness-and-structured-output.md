@@ -1,0 +1,95 @@
+# ADR-0021: Eval harness, recorded replay, and tolerant decoding of structured output
+
+**Status:** Accepted · **Date:** 2026-12-10
+
+## Context
+
+ADR-0005 fixes what the eval measures. This record fixes how it runs, and what the
+first live pilots on `claude-haiku-5-5` changed in the agents.
+
+## Decision
+
+**E1. One lockstep run per scenario, seed and integration level.** Every configuration
+at that level (K=0 and K=5) investigates each incident when it opens, one after the
+other with the clock stopped, each with its own model, usage tracker and in-memory
+checkpointer. Detection does not depend on K, so both configurations see the same
+incidents at the same moment, and the simulation runs once instead of twice.
+
+**E2. Every incident is investigated; diagnosis is scored on the primary one**, the
+first incident after the onset whose origin is the injected one. A fault with no such
+incident counts as a wrong diagnosis. Extra incidents (the L0 alert storm) are
+investigated too: their cost is part of the result.
+
+**E3. Results are appended per (scenario, seed, configuration) to `runs.jsonl`.** A
+rerun skips finished runs; a budget stop (`--budget`, USD) is checked before every
+investigation and keeps everything finished so far. `summary.md` is rebuilt from the
+file. Ground truth is read from `sim` by the harness only, after the run.
+
+**E4. Replay records each incident's model responses in order** and plays them back
+through `ScriptedChatModel`. Keyed by scenario, seed, configuration and incident id,
+not by request hash, so prompt changes do not invalidate recordings. All graph checks
+still run on replay; a recording that no longer fits the evidence fails them, and the
+demo reports it as stale. Run ids are seeded, so recorded citations stay valid.
+
+**E5. Format failures are counted apart from grounding failures.** A grounding failure
+cites evidence that does not exist (a hallucination proxy); a format failure breaks the
+submission contract. Conflating them made the first pilot report a hallucination rate
+that was really a formatting problem.
+
+**E6. Structured output is made easier to produce, and its encoding is forgiven.** The
+pilots showed Haiku placing nested arguments at the wrong level and sending arrays as
+JSON strings, sometimes with stray closing brackets (`'["a", "b"]}]'`). Three changes:
+
+- Tool schemas are inlined (no `$defs` references): one self-contained tree.
+- A malformed submission is answered with the expected shape, not only error paths.
+- JSON-encoded arrays and objects are decoded before validation, taking the leading
+  JSON value only when nothing but closing brackets follows it.
+
+The content is validated exactly as strictly as before; only the encoding is
+forgiven. Remaining format failures are retried and reported (`Well-formed 1st try`).
+
+**E7. Citations are reduced to the evidence ids they contain.** With tools, Haiku
+annotated its citations (`"run:8e09...: job completed"`, `"lineage:raw.orders: fed by
+src.orders_service only"`). The ids existed, but the grounding check compared whole
+strings, rejected them, and the model repeated the style on every retry until the
+incident escalated. Ids are now extracted by their known prefixes (they contain no
+spaces) and each must still exist exactly; a citation with no id is kept as written and
+fails. `schema_diff` ids use 8-character run prefixes, which the model otherwise
+produced on its own.
+
+## First full run (before E7 and ADR-0022)
+
+Commit `a2d1fbe`, 21 scenario runs, $0.77, 0 false alarms. Kept as the "before" point:
+
+| Config | RCA top-1 | RCA top-3 | Attribution | Grounded w/o retry | Escalated |
+|---|---|---|---|---|---|
+| L0/K0 | 16/18 | 18/18 | n/a | 59/67 | 1/67 |
+| L0/K5 | 12/18 | 12/18 | n/a | 34/67 | 12/67 |
+| L1/K5 | 9/18 | 13/18 | n/a | 12/18 | 4/18 |
+| L2/K0 | 14/18 | 16/18 | 9/9 | 14/18 | 1/18 |
+| L2/K5 | 12/18 | 13/18 | 8/9 | 8/18 | 3/18 |
+
+More integration and more tools looked worse. Two causes, neither in the model's
+reading of the data: annotated citations rejected by the grounding check (almost every
+K=5 escalation; fixed by E7), and `late_arrival` diagnosed when the data had not yet
+arrived, where an outage and a delay cannot be told apart (0/3 at L1 and L2; fixed by
+re-diagnosis on arrival, ADR-0022).
+
+## Alternatives considered
+
+- **Separate lockstep runs per configuration.** Simpler code, twice the simulation
+  time, and K=0 and K=5 would no longer be guaranteed to see identical incidents.
+- **Score every incident against the fault's cause.** At L0 a downstream incident's
+  correct answer is arguably "symptom of an upstream fault", which the cause enum
+  cannot express; scoring the primary incident keeps correctness categorical.
+- **Ask the model for JSON in text and parse it.** Loses the forced tool call that
+  lets the graph enforce the budget and the single submission (ADR-0019).
+- **Lenient validation (accept and repair any shape).** Would hide real contract
+  violations; only the transport encoding is forgiven.
+
+## Consequences
+
+- The eval runs unattended on a laptop and can be resumed; cost is bounded up front.
+- `make demo` works without a key, from responses recorded by `make eval`.
+- Prompt and schema changes made from pilots on `column_rename` are generic (shape,
+  encoding), not scenario-specific, to avoid tuning to the evaluation set.

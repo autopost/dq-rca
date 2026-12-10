@@ -67,6 +67,10 @@ class StateStore(Protocol):
         """Incidents last seen at or after ``since``: candidates for deduplication."""
         ...
 
+    def update_incident(self, incident: Incident, seen_at: datetime) -> None:
+        """Replace an incident's document with a revision of it (same id)."""
+        ...
+
     def mark_ongoing(self, incident_id: str, batch_id: str, seen_at: datetime) -> None:
         """Record that the incident's anomaly persisted in ``batch_id``."""
         ...

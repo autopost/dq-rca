@@ -145,7 +145,8 @@ def test_l2_incident_is_diagnosed_from_lockstep_evidence(
 
     resumed = Investigator(deps_for(SystemClock()), postgres_checkpointer(DATABASE_URL))
     resumed.resume(
-        HumanResponse(incident_id=incident_id, kind=HumanRequestKind.APPROVAL, approved=True)
+        HumanResponse(incident_id=incident_id, kind=HumanRequestKind.APPROVAL, approved=True),
+        incident_id,
     )
 
     [report] = sink.reports

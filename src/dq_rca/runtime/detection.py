@@ -5,7 +5,10 @@ opens with its first run; its watermark is ``opened_at + settle``. When the wate
 passes, datasets that produced output in earlier batches but not in this one are
 reported missing, and the batch's findings are classified. A run that arrives after
 the watermark re-profiles its outputs and re-classifies the batch; deduplication turns
-that into a continuation of the existing incident rather than a new one.
+that into a continuation of the existing incident rather than a new one. When that
+changes the findings at the incident's origin, the incident is revised (findings from
+before and after the late data, ``revision`` + 1) and handed to ``on_incident`` again,
+so it is diagnosed with what is now known (ADR-0022).
 
 **L0 (timer).** Each declared table is cut into time windows of its catalog grain on
 its time column. A window is profiled once ``window_end + settle`` has passed, and all
@@ -174,7 +177,16 @@ class DetectionRuntime:
         recent = self._store.recent_incidents(since=now - self.config.dedup_window)
         fresh, continued = split_ongoing(incidents, recent)
         for continuation in continued:
-            self._store.mark_ongoing(continuation.existing.incident_id, batch_id, now)
+            existing = continuation.existing
+            if existing.batch_id != batch_id:
+                self._store.mark_ongoing(existing.incident_id, batch_id, now)
+                continue
+            revised = _revise(existing, continuation.new)
+            if revised is None:
+                continue
+            self._store.update_incident(revised, now)
+            if revised.revision > existing.revision and self._on_incident is not None:
+                self._on_incident(revised)
         taken = {incident.incident_id for incident in recent}
         opened = []
         for incident in fresh:
@@ -185,6 +197,25 @@ class DetectionRuntime:
             if self._on_incident is not None:
                 self._on_incident(incident)
         return opened
+
+
+def _revise(existing: Incident, new: Incident) -> Incident | None:
+    """Merge a re-classification of the same batch into the incident; ``None`` if nothing
+    new was found. The revision number moves only when the origin's findings change:
+    late data downstream of the origin does not warrant a new diagnosis."""
+    known = {f.finding_id for f in existing.findings}
+    added = [f for f in new.findings if f.finding_id not in known]
+    if not added:
+        return None
+    merged = {f.finding_id: f for f in existing.findings} | {f.finding_id: f for f in new.findings}
+    origin_changed = any(f.dataset == existing.origin_dataset for f in added)
+    return existing.model_copy(
+        update={
+            "findings": list(merged.values()),
+            "blast_radius": sorted({*existing.blast_radius, *new.blast_radius}),
+            "revision": existing.revision + 1 if origin_changed else existing.revision,
+        }
+    )
 
 
 def _first_producer(runs: Sequence[PipelineRun], dataset: str) -> PipelineRun | None:

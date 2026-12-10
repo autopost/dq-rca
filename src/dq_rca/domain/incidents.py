@@ -67,6 +67,9 @@ class Incident(DomainModel):
     ongoing_batches: list[str] = Field(default_factory=list)
     """Later batches in which the same anomaly persisted; attached instead of opening new
     incidents (ADR-0018)."""
+    revision: int = 0
+    """Incremented when late data re-classifies the incident's own batch and changes the
+    origin's findings; the incident is then investigated again (ADR-0022)."""
 
     @model_validator(mode="after")
     def _origin_has_a_finding(self) -> Self:

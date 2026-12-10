@@ -83,6 +83,9 @@ class InMemoryStateStore:
     def save_incident(self, incident: Incident, seen_at: datetime) -> None:
         self._incidents[incident.incident_id] = (incident, seen_at)
 
+    def update_incident(self, incident: Incident, seen_at: datetime) -> None:
+        self._incidents[incident.incident_id] = (incident, seen_at)
+
     def recent_incidents(self, since: datetime) -> Sequence[Incident]:
         return [incident for incident, seen in self._incidents.values() if seen >= since]
 

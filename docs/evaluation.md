@@ -227,9 +227,10 @@ Detection metrics do not depend on L or K and are computed once.
 
 | Metric | Definition |
 |---|---|
-| RCA top-1 / top-3 | `expected.cause` is the first / among the first three hypotheses |
+| RCA top-1 / top-3 | `expected.cause` is the first / among the first three hypotheses of the *primary* incident: the first one after the onset at the expected origin. A fault without one counts as wrong |
 | Attribution | Primary hypothesis cites `expected.causal_change` (meaningful at L2 only) |
-| Grounded on 1st try | Diagnoses passing the grounding check without retry; a proxy for hallucination rate |
+| Grounded w/o retry | Incidents with no diagnosis citing evidence that does not exist; a proxy for hallucination rate |
+| Well-formed 1st try | Incidents whose diagnoses never broke the submission contract (shape, types). Counted apart from grounding (ADR-0021) |
 | Confidence gap | Mean confidence of correct minus incorrect diagnoses. Near zero means confidence is uninformative and the HITL threshold is meaningless |
 | HITL rate | Share of incidents that interrupted for human context |
 
@@ -237,9 +238,9 @@ Detection metrics do not depend on L or K and are computed once.
 
 | Metric | Definition |
 |---|---|
-| SQL validity | Generated SQL passing `EXPLAIN` |
-| Plan completeness | Containment + correction + prevention present; downstream backfill present (L1+) |
-| Correct target | Actions target the origin dataset, not the symptom location |
+| Plan valid 1st try | Plans whose SQL passed the policy and `EXPLAIN` without a retry |
+| Plan completeness | Containment, correction and prevention all present |
+| Correct target | Some action targets the incident's origin dataset |
 
 **Cost:** LLM calls, tokens, and latency per incident. Required to interpret the K axis.
 
@@ -253,16 +254,11 @@ Answering interrupts with ground truth would leak the expected answer. Instead:
 
 ### 3.6 Output
 
-`make eval` writes raw results to `evals/results/<date>_<model>.json` and a Markdown table
-for the README:
-
-| Config | Inc/fault | Origin acc | RCA top-1 | Attribution | Grounded 1st | HITL rate | LLM calls/inc | Tokens/inc |
-|---|---|---|---|---|---|---|---|---|
-| L0 / K0 | | | | n/a | | | | |
-| L0 / K5 | | | | n/a | | | | |
-| L1 / K5 | | | | n/a | | | | |
-| L2 / K0 | | | | | | | | |
-| L2 / K5 | | | | | | | | |
+`make eval` (`dq-rca eval --budget 3.0`) appends one JSON line per scenario, seed and
+configuration to `evals/results/<date>_<model>/runs.jsonl`, rebuilds `summary.md` from
+it, and records the `L2/K5` model responses to `evals/recordings/` for `make demo`.
+It is resumable and stops at the budget (ADR-0021). The tables cover diagnosis,
+remediation and cost, and RCA top-1 per scenario.
 
 Values are reported as **fractions (e.g. 17/18), not percentages**: with this sample size
 a percentage implies more precision than the data supports. Every result records the

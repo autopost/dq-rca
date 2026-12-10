@@ -46,7 +46,7 @@ from dq_rca.domain import (
 )
 from dq_rca.evaluation.lockstep import run_detection
 from dq_rca.generator.scenario import ScenarioSpec
-from dq_rca.graph.incident import AgentConfig, IncidentGraphDeps
+from dq_rca.graph.incident import AgentConfig, IncidentGraphDeps, thread_id
 from dq_rca.graph.investigator import Investigator
 from dq_rca.ports import Clock
 
@@ -89,6 +89,8 @@ class IncidentOutcome:
     opened_at: str
     after_onset: bool
     status: str
+    revision: int = 0
+    """One outcome per investigation: a revised incident appears once per revision."""
     causes: list[str] = field(default_factory=list)
     """Hypothesis causes, ranked."""
     confidence: float | None = None
@@ -127,9 +129,16 @@ class RunOutcome:
         return (self.scenario, self.seed, self.config)
 
     @property
+    def latest(self) -> list[IncidentOutcome]:
+        """One outcome per incident: its last revision, in the order incidents opened."""
+        last = {i.incident_id: i for i in self.incidents}
+        return [last[incident_id] for incident_id in dict.fromkeys(last)]
+
+    @property
     def primary(self) -> IncidentOutcome | None:
-        """The incident scored for diagnosis: the first one at the expected origin."""
-        for incident in self.incidents:
+        """The incident scored for diagnosis: the first one at the expected origin, as of
+        its last revision (the report a human ends up with)."""
+        for incident in self.latest:
             if incident.after_onset and incident.origin == self.truth.origin:
                 return incident
         return None
@@ -168,11 +177,12 @@ def investigate_unattended(
 ) -> tuple[IncidentReport | None, list[HumanRequest]]:
     """Run one incident, answering every human request without ground truth."""
     requests: list[HumanRequest] = []
+    thread = thread_id(incident)
     report = investigator(incident)
     for _ in range(MAX_RESUMES):
         if report is not None:
             break
-        waiting = investigator.waiting(incident.incident_id)
+        waiting = investigator.waiting(thread)
         if not waiting:
             break
         request = HumanRequest.model_validate(waiting[0])
@@ -188,7 +198,7 @@ def investigate_unattended(
                 approved=True,
                 answer="auto-approved (evaluation)",
             )
-        report = investigator.resume(response)
+        report = investigator.resume(response, thread)
     return report, requests
 
 
@@ -348,7 +358,7 @@ def _investigator_factory(
                 started = time.monotonic()
                 report, requests = investigate_unattended(investigator, incident)
                 outcome = _outcome(
-                    incident, report, requests, investigator.state(incident.incident_id)
+                    incident, report, requests, investigator.state(thread_id(incident))
                 )
                 after = runner.tracker.usage
                 outcome.opened_at = clock.now().isoformat()
@@ -378,6 +388,7 @@ def _outcome(
         opened_at="",
         after_onset=False,
         status=report.status.value if report else "unfinished",
+        revision=incident.revision,
         grounding_failures=state.get("grounding_failures", 0),
         format_failures=state.get("format_failures", 0),
         plan_failures=state.get("plan_failures", 0),

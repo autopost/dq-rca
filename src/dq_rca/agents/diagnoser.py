@@ -7,6 +7,7 @@ back to the model as a critique; the graph bounds the retries.
 """
 
 import json
+import re
 from collections.abc import Collection, Sequence
 from contextlib import suppress
 from typing import Any
@@ -117,6 +118,13 @@ def incident_brief(incident: Incident, evidence: Sequence[Evidence]) -> str:
             else "no lineage and no run events; reason from profiles and the catalog"
         )
         + (", change events available." if level.has_change_events else ", no change events."),
+    ]
+    if incident.revision:
+        lines.append(
+            f"Revision {incident.revision}: data for this batch arrived after the incident "
+            "was opened. Findings from before and after it arrived are both listed."
+        )
+    lines += [
         "",
         "Evidence:",
     ]
@@ -144,9 +152,55 @@ def decode_json_fields(arguments: dict[str, Any]) -> dict[str, Any]:
     return decoded
 
 
+EVIDENCE_ID = re.compile(
+    r"\b(?:finding|catalog|lineage|run|change|profile_history|profile|human|schema_diff|sample)"
+    r":[^\s,;]+"
+)
+"""Evidence ids by their prefixes (agents/evidence.py, agents/tools.py); ids have no spaces."""
+
+
+def citation_ids(citation: str) -> list[str]:
+    """The evidence ids in one citation.
+
+    Models annotate citations (``"run:8e09...: job completed"``) or cite two ids in one
+    string. The ids are extracted and each must still exist exactly; a citation with no
+    id is kept as written, so the grounding check reports it.
+    """
+    ids = [match.rstrip(":.)") for match in EVIDENCE_ID.findall(citation)]
+    return ids or [citation]
+
+
+def clean_citations(arguments: dict[str, Any]) -> dict[str, Any]:
+    hypotheses = arguments.get("hypotheses")
+    if not isinstance(hypotheses, list):
+        return arguments
+
+    def ids(citations: Any) -> Any:
+        if not isinstance(citations, list):
+            return citations
+        cleaned = [i for c in citations for i in (citation_ids(c) if isinstance(c, str) else [c])]
+        return list(dict.fromkeys(cleaned))
+
+    cleaned_hypotheses = []
+    for hypothesis in hypotheses:
+        if isinstance(hypothesis, dict):
+            hypothesis = {**hypothesis}
+            if "supporting_evidence" in hypothesis:
+                hypothesis["supporting_evidence"] = ids(hypothesis["supporting_evidence"])
+            if isinstance(hypothesis.get("ruled_out"), list):
+                hypothesis["ruled_out"] = [
+                    {**r, "evidence": ids(r["evidence"])}
+                    if isinstance(r, dict) and "evidence" in r
+                    else r
+                    for r in hypothesis["ruled_out"]
+                ]
+        cleaned_hypotheses.append(hypothesis)
+    return {**arguments, "hypotheses": cleaned_hypotheses}
+
+
 def parse_submission(incident_id: str, arguments: dict[str, Any]) -> Diagnosis:
     """Raise ``ValidationError`` when the model's arguments break the contract."""
-    submission = DiagnosisSubmission.model_validate(decode_json_fields(arguments))
+    submission = DiagnosisSubmission.model_validate(clean_citations(decode_json_fields(arguments)))
     return Diagnosis(
         incident_id=incident_id,
         hypotheses=submission.hypotheses,
@@ -165,8 +219,8 @@ def critique(problems: Sequence[str], malformed: bool = False) -> str:
         f"Call {SUBMIT_DIAGNOSIS} again with arguments of exactly this shape: "
         f"{DIAGNOSIS_SHAPE}. `open_questions` is a top-level field, not a hypothesis."
         if malformed
-        else "Cite only evidence ids from the incident brief or from tool results, "
-        f"then call {SUBMIT_DIAGNOSIS} again."
+        else "Cite only evidence ids from the incident brief or from tool results, copied "
+        f"exactly, then call {SUBMIT_DIAGNOSIS} again."
     )
     return "Your diagnosis was rejected: " + "; ".join(problems) + ". " + advice
 

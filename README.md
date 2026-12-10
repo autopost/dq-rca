@@ -53,6 +53,13 @@ uv run dq-rca resume 'inc:b0031:raw.orders' --reject "repair b0031 with a SQL ba
 uv run dq-rca resume 'inc:b0031:raw.orders' --approve
 ```
 
+Evaluate against ground truth, and replay recorded responses without a key:
+
+```bash
+make eval            # 7 scenarios x 3 seeds x 5 configs on Haiku; resumable, BUDGET=3.0 USD
+make demo            # column_rename with recorded responses; SCENARIO=unit_change SEED=2
+```
+
 ## Repository layout
 
 ```

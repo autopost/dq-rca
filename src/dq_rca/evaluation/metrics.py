@@ -53,7 +53,7 @@ def summarize(outcomes: Sequence[RunOutcome], config: str) -> ConfigSummary:
     runs = [o for o in outcomes if o.config == config]
     faulty = [r for r in runs if r.truth.fault is not None]
     incidents = [i for r in runs for i in r.incidents]
-    after_onset = [(r, i) for r in faulty for i in r.incidents if i.after_onset]
+    after_onset = [(r, i) for r in faulty for i in r.latest if i.after_onset]
     primaries = [(r, r.primary) for r in faulty]
     scored = [(r, p) for r, p in primaries if p is not None]
     with_change = [(r, p) for r, p in primaries if r.truth.causal_change is not None]
@@ -68,7 +68,7 @@ def summarize(outcomes: Sequence[RunOutcome], config: str) -> ConfigSummary:
     return ConfigSummary(
         config=config,
         runs=len(runs),
-        incidents_per_fault=_mean([sum(i.after_onset for i in r.incidents) for r in faulty]),
+        incidents_per_fault=_mean([sum(i.after_onset for i in r.latest) for r in faulty]),
         origin_accuracy=fraction([i.origin == r.truth.origin for r, i in after_onset]),
         rca_top1=fraction([correct(r, p, 1) for r, p in primaries]),
         rca_top3=fraction([correct(r, p, 3) for r, p in primaries]),
@@ -89,8 +89,8 @@ def summarize(outcomes: Sequence[RunOutcome], config: str) -> ConfigSummary:
         plan_valid_first_try=fraction([i.plan_failures == 0 for i in planned]),
         plan_complete=fraction([len(i.plan_phases) == 3 for i in planned]),
         plan_targets_origin=fraction([i.origin in i.plan_targets for i in planned]),
-        false_alarms=sum(len(r.incidents) for r in runs if r.truth.fault is None)
-        + sum(not i.after_onset for r in faulty for i in r.incidents),
+        false_alarms=sum(len(r.latest) for r in runs if r.truth.fault is None)
+        + sum(not i.after_onset for r in faulty for i in r.latest),
         calls_per_incident=_mean([i.calls for i in incidents]),
         tokens_per_incident=_mean([i.input_tokens + i.output_tokens for i in incidents]),
         seconds_per_incident=_mean([i.seconds for i in incidents]),

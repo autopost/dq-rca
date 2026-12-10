@@ -129,7 +129,9 @@ def missing_output_finding(
     if z < config.z_threshold:
         return None
     return Finding(
-        finding_id=finding_id(dataset, batch_id, CheckKind.FRESHNESS, None, RuleSource.LEARNED),
+        finding_id=finding_id(
+            dataset, batch_id, CheckKind.FRESHNESS, None, RuleSource.LEARNED, "missing"
+        ),
         dataset=dataset,
         batch_id=batch_id,
         check=CheckKind.FRESHNESS,

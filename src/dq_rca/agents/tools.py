@@ -159,7 +159,8 @@ class InvestigationTools:
                     f"{label} {io.dataset}: " + (", ".join(changes) if changes else "no change")
                 )
         return Evidence(
-            evidence_id=f"schema_diff:{a.run_id}..{b.run_id}",
+            # Short run prefixes: full ids twice made an id models shortened on their own.
+            evidence_id=f"schema_diff:{a.run_id[:8]}..{b.run_id[:8]}",
             source=EvidenceSource.RUN,
             summary=f"{a.job_name} {a.batch_id} vs {b.job_name} {b.batch_id}: "
             + ("; ".join(facts) or "no comparable datasets"),

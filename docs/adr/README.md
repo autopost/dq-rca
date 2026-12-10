@@ -26,3 +26,5 @@ record that supersedes the old one.
 | [0018](0018-learned-checks-and-incident-lifecycle.md) | Learned checks, tuned thresholds, persistent-incident deduplication | Accepted |
 | [0019](0019-incident-graph-per-thread.md) | One incident graph thread per incident; enforced tool budget; Haiku | Accepted |
 | [0020](0020-remediation-validation-and-approval.md) | Remediation SQL checked by policy and EXPLAIN; approval with one revision | Accepted |
+| [0021](0021-eval-harness-and-structured-output.md) | Eval harness, recorded replay, tolerant decoding of structured output | Accepted |
+| [0022](0022-incident-revision-on-late-data.md) | Revise and re-diagnose an incident when its late data arrives | Accepted |

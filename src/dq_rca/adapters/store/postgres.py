@@ -171,6 +171,13 @@ class PostgresStateStore:
             ),
         )
 
+    def update_incident(self, incident: Incident, seen_at: datetime) -> None:
+        self._conn.execute(
+            "UPDATE dq.incidents SET incident = %s, severity = %s, "
+            "last_seen_at = greatest(last_seen_at, %s) WHERE incident_id = %s",
+            (_json(incident), incident.severity.value, seen_at, incident.incident_id),
+        )
+
     def recent_incidents(self, since: datetime) -> Sequence[Incident]:
         rows = self._conn.execute(
             "SELECT incident FROM dq.incidents WHERE last_seen_at >= %s ORDER BY opened_at",

@@ -563,8 +563,15 @@ def _cited_first(state: IncidentState) -> list[Evidence]:
     return sorted(evidence.values(), key=lambda e: (e.evidence_id not in cited, e.evidence_id))
 
 
-def thread_config(incident_id: str) -> RunnableConfig:
-    return {"configurable": {"thread_id": incident_id}}
+def thread_id(incident: Incident) -> str:
+    """One thread per revision: a revised incident is a new investigation (ADR-0022)."""
+    if incident.revision == 0:
+        return incident.incident_id
+    return f"{incident.incident_id}@r{incident.revision}"
+
+
+def thread_config(thread: str) -> RunnableConfig:
+    return {"configurable": {"thread_id": thread}}
 
 
 def pending_interrupts(snapshot_tasks: Sequence[Any]) -> list[Any]:

@@ -14,6 +14,7 @@ from dq_rca.graph.incident import (
     IncidentState,
     build_incident_graph,
     thread_config,
+    thread_id,
 )
 
 
@@ -24,22 +25,22 @@ class Investigator:
     def __call__(self, incident: Incident) -> IncidentReport | None:
         """Run the graph for a new incident; ``None`` if it paused for a human."""
         start: IncidentState = {"incident": incident}
-        return _report(self._graph.invoke(start, thread_config(incident.incident_id)))
+        return _report(self._graph.invoke(start, thread_config(thread_id(incident))))
 
-    def resume(self, response: HumanResponse) -> IncidentReport | None:
+    def resume(self, response: HumanResponse, thread: str) -> IncidentReport | None:
+        """Continue the paused ``thread`` (see ``thread_id``) with the human's response."""
         result = self._graph.invoke(
-            Command(resume=response.model_dump(mode="json")),
-            thread_config(response.incident_id),
+            Command(resume=response.model_dump(mode="json")), thread_config(thread)
         )
         return _report(result)
 
-    def state(self, incident_id: str) -> dict[str, Any]:
+    def state(self, thread: str) -> dict[str, Any]:
         """The thread's current state values (for evaluation and inspection)."""
-        return dict(self._graph.get_state(thread_config(incident_id)).values)
+        return dict(self._graph.get_state(thread_config(thread)).values)
 
-    def waiting(self, incident_id: str) -> list[dict[str, Any]]:
+    def waiting(self, thread: str) -> list[dict[str, Any]]:
         """Interrupt payloads of a paused thread (the pending ``HumanRequest``)."""
-        snapshot = self._graph.get_state(thread_config(incident_id))
+        snapshot = self._graph.get_state(thread_config(thread))
         return [i.value for task in snapshot.tasks for i in task.interrupts]
 
 

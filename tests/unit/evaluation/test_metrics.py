@@ -104,3 +104,16 @@ def test_confidence_gap_and_markdown() -> None:
     assert "| L2/K0 | 1.0 | 2/2 | 1/2 |" in text
     assert "L2/K5" not in text  # configurations without runs are left out
     assert "| column_rename | 1/2 |" in text
+
+
+def test_a_revised_incident_is_scored_on_its_last_revision_and_counted_once() -> None:
+    opened = incident("raw.orders", "upstream_outage")
+    revised = incident("raw.orders", "upstream_delay", revision=1)
+    late = GroundTruth(
+        fault="delay_load", origin="raw.orders", cause="upstream_delay", causal_change=None
+    )
+    summary = summarize([run("L1/K5", late, opened, revised)], "L1/K5")
+
+    assert summary.rca_top1 == Fraction(1, 1)
+    assert summary.incidents_per_fault == 1.0
+    assert summary.cost == 2 * 0.002  # both investigations were paid for

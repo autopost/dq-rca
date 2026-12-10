@@ -56,7 +56,7 @@ from dq_rca.evaluation.lockstep import DetectionRun, run_detection
 from dq_rca.evaluation.metrics import markdown
 from dq_rca.generator.scenario import ScenarioSpec, load_scenarios
 from dq_rca.generator.simulation import reset, simulate
-from dq_rca.graph.incident import AgentConfig, IncidentGraphDeps
+from dq_rca.graph.incident import AgentConfig, IncidentGraphDeps, thread_id
 from dq_rca.graph.investigator import Investigator
 from dq_rca.ports import Clock
 from dq_rca.reporting import render_markdown
@@ -271,7 +271,9 @@ def resume(
             sink,
             AgentConfig(tool_budget=tool_budget),
         )
-        Investigator(deps, postgres_checkpointer(database_url)).resume(response)
+        Investigator(deps, postgres_checkpointer(database_url)).resume(
+            response, thread_id(current.incident)
+        )
         _print_incident(current.incident, store.report(incident_id), sink)
     _print_usage(tracker)
 

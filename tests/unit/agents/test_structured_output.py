@@ -45,3 +45,44 @@ def test_stray_closing_brackets_after_an_encoded_array_are_dropped() -> None:
     # Observed from claude-haiku-5-5 in `open_questions`.
     assert decode_json_fields({"q": '["a", "b"]}]'}) == {"q": ["a", "b"]}
     assert decode_json_fields({"q": '["a"] trailing'}) == {"q": '["a"] trailing'}
+
+
+def test_annotated_citations_are_reduced_to_their_ids() -> None:
+    # Observed from claude-haiku-5-5 with tools: ids followed by the model's comments.
+    from dq_rca.agents.diagnoser import citation_ids
+
+    assert citation_ids("run:8e098050-07a0: input src.orders_service removed customer_id") == [
+        "run:8e098050-07a0"
+    ]
+    assert citation_ids("lineage:raw.orders: fed by src.orders_service only") == [
+        "lineage:raw.orders"
+    ]
+    assert citation_ids("run:4ec4 and finding:staging.orders_enriched/b0030: null rate 1.0") == [
+        "run:4ec4",
+        "finding:staging.orders_enriched/b0030",
+    ]
+    assert citation_ids("change:chg-0011: deployed 2.3.0 at 2026-03-03 05:34") == [
+        "change:chg-0011"
+    ]
+    assert citation_ids("compare_schemas: no change") == ["compare_schemas: no change"]
+
+
+def test_parsed_diagnosis_carries_clean_ids() -> None:
+    diagnosis = parse_submission(
+        "i",
+        {
+            "hypotheses": [
+                {
+                    "cause": "upstream_delay",
+                    "statement": "s",
+                    "confidence": 0.7,
+                    "supporting_evidence": ["run:a1: completed", "run:a1"],
+                    "ruled_out": [
+                        {"alternative": "x", "reason": "y", "evidence": ["change:c1: off"]}
+                    ],
+                }
+            ]
+        },
+    )
+    assert diagnosis.primary.supporting_evidence == ["run:a1"]
+    assert diagnosis.primary.ruled_out[0].evidence == ["change:c1"]

@@ -108,3 +108,28 @@ def test_budget_stops_before_the_next_investigation(
             results=tmp_path / "runs.jsonl",
         )
     assert load_outcomes(tmp_path / "runs.jsonl") == []
+
+
+def test_late_data_is_diagnosed_again_once_it_arrives(
+    conn: psycopg.Connection, repo_root: Path, tmp_path: Path
+) -> None:
+    spec = load_scenarios(repo_root / "config" / "scenarios")["late_arrival"]
+    [outcome] = run_eval(
+        conn,
+        [spec],
+        [1],
+        [EvalConfig.parse("L1/K0")],
+        catalog=YamlCatalogSource(repo_root / "config" / "catalog.yaml").load(),
+        sql_dir=repo_root / "sql",
+        model_factory=scripted,
+        model_name="claude-haiku-5-5",
+        budget=Budget(1.0),
+        results=tmp_path / "runs.jsonl",
+    )
+
+    revisions = [(i.incident_id, i.revision) for i in outcome.incidents]
+    [incident_id] = {i for i, _ in revisions}
+    assert sorted(r for _, r in revisions) == [0, 1]
+    assert outcome.primary is not None
+    assert outcome.primary.revision == 1
+    assert incident_id.startswith("inc:")
