@@ -35,26 +35,61 @@ flowchart LR
   end
 
   subgraph DQ["DQ-RCA"]
-    RT["Runtime<br/>batch watermarks"]
-    PROF["Profiler<br/>aggregates only"]
-    MON["Monitor<br/>declared + learned checks"]
-    CLS["Classifier<br/>lineage correlation · severity · dedup"]
-    GRAPH["Incident graph<br/>one LangGraph thread per incident"]
+    subgraph DET["Detection: deterministic, no LLM"]
+      RT["Runtime<br/>batch watermarks"]
+      PROF["Profiler<br/>aggregates only"]
+      MON["Monitor<br/>declared + learned checks"]
+      CLS["Classifier<br/>lineage correlation · severity · dedup"]
+      RT --> PROF --> MON --> CLS
+    end
+
+    subgraph GRAPH["Incident graph: one LangGraph thread per incident"]
+      EVD["Evidence<br/>prefetch + read-only tools"]
+      DIAG["<b>Agent 1: Root-Cause Diagnoser</b><br/>why did it break?"]
+      GRD["Grounding check<br/>cited evidence must exist"]
+      PROP["<b>Agent 2: Remediation Proposer</b><br/>how to fix it?"]
+      VAL["SQL check<br/>policy + EXPLAIN"]
+      EVD --> DIAG --> GRD -- "grounded diagnosis" --> PROP --> VAL
+      DIAG -. "tool calls, budget K" .-> EVD
+      GRD -. "critique, retry" .-> DIAG
+      VAL -. "critique, retry" .-> PROP
+    end
+
     STORE[("Own store<br/>profiles · incidents · reports · checkpoints")]
-    RT --> PROF --> MON --> CLS --> GRAPH
-    PROF --> STORE
-    CLS --> STORE
+    CLS -- "incident" --> EVD
+    DET --> STORE
     GRAPH <--> STORE
   end
 
+  LLM{{"Claude Haiku 5.5"}}
+  DIAG <-.-> LLM
+  PROP <-.-> LLM
+
   RUNS --> RT
   WH -- "read-only" --> PROF
-  RUNS & CHG & CAT --> GRAPH
+  RUNS & CHG & CAT --> EVD
   CAT --> MON & CLS
-  WH -- "EXPLAIN, read-only tx" --> GRAPH
-  GRAPH --> SINK["Report sink<br/>Markdown"]
-  GRAPH <--> HUMAN["Human gate<br/>context · approval"]
+  WH -- "EXPLAIN, read-only tx" --> VAL
+  VAL --> SINK["Report sink<br/>Markdown"]
+  HUMAN["Human gate"]
+  GRD -. "unsure: ask for context" .-> HUMAN
+  VAL -. "SEV2+: ask for approval" .-> HUMAN
+
+  classDef agent fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#1f1147
+  classDef model fill:#ede9fe,stroke:#7c3aed,color:#1f1147
+  classDef check fill:#ecfdf5,stroke:#059669,color:#052e1c
+  class DIAG,PROP agent
+  class LLM model
+  class GRD,VAL check
 ```
+
+The LLM appears in exactly two places, the purple nodes. **Agent 1, the Root-Cause
+Diagnoser**, reads the evidence, may call read-only tools within a budget, and submits a
+diagnosis with citations. **Agent 2, the Remediation Proposer**, turns a grounded
+diagnosis into a plan with SQL. Each agent's output passes a deterministic check (green)
+before anything moves on: the grounding check for the diagnosis, the SQL policy and
+`EXPLAIN` for the plan. A failed check goes back to the agent as a critique. Everything
+else, detection included, is plain code.
 
 Everything outside the core sits behind a port (`src/dq_rca/ports/`): warehouse
 profiler, run events, change events, catalog, row sampler, SQL validator, store, sinks
@@ -83,7 +118,7 @@ process restarts; the simulation keeps running meanwhile.
 ```mermaid
 flowchart TD
   S0(("start")) --> PRE["prefetch<br/>deterministic evidence"]
-  PRE --> DIAG["diagnose<br/>Haiku"]
+  PRE --> DIAG["diagnose<br/>Agent 1 · Haiku"]
   DIAG -- "tool calls<br/>budget K" --> TOOLS["tools<br/>read-only"]
   TOOLS --> DIAG
   DIAG -- "submit_diagnosis" --> GROUND{"ground<br/>citations exist?"}
@@ -91,7 +126,7 @@ flowchart TD
   GROUND -- "retries exhausted" --> ESC["escalate"]
   GROUND -- "confidence below 0.6" --> ASK1["HITL 1<br/>ask for context"]
   ASK1 --> DIAG
-  GROUND -- "grounded" --> PROP["propose<br/>Haiku"]
+  GROUND -- "grounded" --> PROP["propose<br/>Agent 2 · Haiku"]
   PROP --> VAL{"validate<br/>SQL policy + EXPLAIN"}
   VAL -- "invalid: critique, retry" --> PROP
   VAL -- "SEV2+" --> ASK2["HITL 2<br/>approval"]
@@ -100,6 +135,11 @@ flowchart TD
   ASK2 -- "approved / rejected twice" --> REP
   ESC --> REP
   REP --> DONE(("done"))
+
+  classDef agent fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#1f1147
+  classDef check fill:#ecfdf5,stroke:#059669,color:#052e1c
+  class DIAG,PROP agent
+  class GROUND,VAL check
 ```
 
 - **Hybrid diagnosis** ([ADR-0003](docs/adr/0003-hybrid-diagnoser.md)). A deterministic
