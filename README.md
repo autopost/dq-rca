@@ -164,6 +164,9 @@ flowchart TD
   look identical until the data arrives; when it does, the incident gets a new revision
   and is diagnosed again on its own thread.
 
+Step by step, with the evidence ids, the checks and the approval commands:
+[docs/investigation.md](docs/investigation.md).
+
 ### Integration levels
 
 DQ-RCA is useful with only read access to the warehouse, and gets better as the host
@@ -288,7 +291,7 @@ src/dq_rca/
   evaluation/      eval harness and metrics
 evals/             eval results and recorded responses for the demo
 tests/             unit, graph and integration tests
-docs/              ADRs, integration and evaluation guides
+docs/              ADRs, investigation, integration and evaluation guides
 ```
 
 ## Design records
