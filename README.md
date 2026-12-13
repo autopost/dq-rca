@@ -36,14 +36,7 @@ flowchart LR
   end
 
   subgraph DQ["DQ-RCA"]
-    subgraph DET["Detection: deterministic, no LLM"]
-      direction TB
-      RT["Runtime<br/>batch watermarks"]
-      PROF["Profiler<br/>aggregates only"]
-      MON["Monitor<br/>declared + learned checks"]
-      CLS["Classifier<br/>lineage correlation · severity · dedup"]
-      RT --> PROF --> MON --> CLS
-    end
+    DET["<b>Detection: deterministic, no LLM</b><br/><br/>Runtime: batch watermarks<br/>↓<br/>Profiler: aggregates only<br/>↓<br/>Monitor: declared + learned checks<br/>↓<br/>Classifier: correlation · severity · dedup"]
 
     subgraph GRAPH["Incident graph: one LangGraph thread per incident"]
       EVD["Evidence<br/>prefetch + read-only tools"]
@@ -81,6 +74,8 @@ flowchart LR
   class DIAG,PROP agent
   class LLM model
   class GRD,VAL check
+  classDef det fill:#f8fafc,stroke:#64748b,color:#0f172a
+  class DET det
 ```
 
 The LLM appears in exactly two places, the purple nodes. **Agent 1, the Root-Cause
