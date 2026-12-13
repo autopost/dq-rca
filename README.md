@@ -218,7 +218,8 @@ What it shows, and what it does not:
   ablation does not rank them.
 - Integration pays off in cost and noise rather than accuracy: at L0 one fault opens
   3.7 incidents on average (a storm along lineage); at L1+ exactly one.
-- First-try plan validity is low with tools, but every plan is complete after retries.
+- First-try plan validity is low with tools, but after retries 191 of 192 plans have
+  all three phases (containment, correction, prevention).
   The checks catch real errors: several statements in one action, job commands
   (`RE-RUN`, `REBUILD`) written as SQL, actions missing required fields.
 - The first full run scored 9–16 of 18; its analysis, and the two fixes it led to, are in

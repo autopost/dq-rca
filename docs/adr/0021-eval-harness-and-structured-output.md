@@ -100,10 +100,11 @@ Reading it:
   (no run metadata) reaches 17/18, up from 9/18.
 - The remaining misses are spread out; the weakest scenario is `partial_null_bug` at
   L0 (no lineage, so no way to tell a job bug from bad input).
-- First-try plan validity is low with tools (5/20 at L1/K5), yet every plan is complete
-  after retries. In the recorded L2/K5 plans, the checks rejected two statements in one
-  action; job commands written as SQL (`RE-RUN`, `REBUILD`); and four malformed
-  submissions (a missing `rationale`, a phase outside the three allowed).
+- First-try plan validity is low with tools (5/20 at L1/K5), yet after retries 191 of
+  192 plans are complete (the exception is one L0/K5 plan). In the recorded L2/K5
+  plans, the checks rejected two statements in one action; job commands written as SQL
+  (`RE-RUN`, `REBUILD`); and four malformed submissions (a missing `rationale`, a phase
+  outside the three allowed).
   These are the errors ADR-0020 exists to catch before a human sees the plan.
 
 ## Alternatives considered
