@@ -24,33 +24,36 @@ found in **15–17 of 18 faults** in every configuration, with **0 false alarms*
 ## Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 35, "nodeSpacing": 55}}}%%
+%%{init: {"flowchart": {"rankSpacing": 35, "nodeSpacing": 40}}}%%
 flowchart LR
-  subgraph HOST["Observed platform<br/>(simulated, faults injected)"]
-    WH[("Warehouse")]
-    RUNS["Run events<br/>OpenLineage"]
+  subgraph HOST["Observed platform (simulated)"]
     CAT["Catalog<br/>tiers ·<br/>contracts"]
+    RUNS["Run events<br/>OpenLineage"]
+    WH[("Warehouse")]
     CHG["Change<br/>events"]
   end
 
   subgraph DQ["DQ-RCA"]
-    subgraph DET["Detection<br/>deterministic, no LLM"]
+    subgraph DET["Detection (no LLM)"]
       PROF["Profiler<br/>per batch,<br/>aggregates<br/>only"]
       MON["Monitor<br/>declared +<br/>learned<br/>checks"]
       CLS["Classifier<br/>correlation ·<br/>severity ·<br/>dedup"]
       PROF --> MON --> CLS
     end
 
-    subgraph GRAPH["Incident graph<br/>one LangGraph thread per incident"]
+    subgraph GRAPH["Incident graph (LangGraph)"]
+      LLM{{"LLM<br/>any chat<br/>model"}}
       EVD["Evidence<br/>prefetch +<br/>read-only<br/>tools"]
       DIAG["<b>Agent 1</b><br/>Root-Cause<br/>Diagnoser"]
       GRD["Grounding<br/>check"]
       PROP["<b>Agent 2</b><br/>Remediation<br/>Proposer"]
-      VAL["SQL check<br/>policy +<br/>EXPLAIN"]
+      VAL["SQL check<br/>policy +<br/>EXPLAIN<br/>on warehouse"]
       EVD --> DIAG --> GRD --> PROP --> VAL
       DIAG -. "tools,<br/>budget K" .-> EVD
       GRD -. "retry" .-> DIAG
       VAL -. "retry" .-> PROP
+      DIAG <-. "calls" .-> LLM
+      LLM <-. "calls" .-> PROP
     end
 
     STORE[("Own store")]
@@ -59,14 +62,9 @@ flowchart LR
     GRAPH <--> STORE
   end
 
-  LLM{{"LLM<br/>any chat<br/>model"}}
-  DIAG <-.-> LLM
-  PROP <-.-> LLM
-
+  CAT --> MON
   RUNS & WH --> PROF
-  RUNS & CHG & CAT --> EVD
-  CAT --> MON & CLS
-  WH -- "EXPLAIN" --> VAL
+  HOST -- "runs · changes ·<br/>catalog" --> EVD
   VAL --> SINK["Report"]
   HUMAN["Human<br/>gate"]
   GRD -. "unsure" .-> HUMAN
