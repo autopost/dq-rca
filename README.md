@@ -219,8 +219,8 @@ What it shows, and what it does not:
 - Integration pays off in cost and noise rather than accuracy: at L0 one fault opens
   3.7 incidents on average (a storm along lineage); at L1+ exactly one.
 - First-try plan validity is low with tools, but every plan is complete after retries.
-  The checks catch real errors: SQL using a producer's new column name that does not
-  exist in the warehouse, several statements in one action, job commands written as SQL.
+  The checks catch real errors: several statements in one action, job commands
+  (`RE-RUN`, `REBUILD`) written as SQL, actions missing required fields.
 - The first full run scored 9–16 of 18; its analysis, and the two fixes it led to, are in
   [ADR-0021](docs/adr/0021-eval-harness-and-structured-output.md).
 - The scenarios are synthetic and few. They test the reasoning chain end to end; they
