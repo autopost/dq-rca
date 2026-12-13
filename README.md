@@ -35,11 +35,10 @@ flowchart LR
 
   subgraph DQ["DQ-RCA"]
     subgraph DET["Detection<br/>deterministic, no LLM"]
-      RT["Runtime<br/>batch<br/>watermarks"]
-      PROF["Profiler<br/>aggregates<br/>only"]
+      PROF["Profiler<br/>per batch,<br/>aggregates<br/>only"]
       MON["Monitor<br/>declared +<br/>learned<br/>checks"]
       CLS["Classifier<br/>correlation ·<br/>severity ·<br/>dedup"]
-      RT --> PROF --> MON --> CLS
+      PROF --> MON --> CLS
     end
 
     subgraph GRAPH["Incident graph<br/>one LangGraph thread per incident"]
@@ -64,8 +63,7 @@ flowchart LR
   DIAG <-.-> LLM
   PROP <-.-> LLM
 
-  RUNS --> RT
-  WH --> PROF
+  RUNS & WH --> PROF
   RUNS & CHG & CAT --> EVD
   CAT --> MON & CLS
   WH -- "EXPLAIN" --> VAL
@@ -80,6 +78,10 @@ flowchart LR
   class DIAG,PROP agent
   class LLM model
   class GRD,VAL check
+  style HOST fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  style DQ fill:#f8fafc,stroke:#94a3b8,color:#0f172a
+  style DET fill:#e2e8f0,stroke:#64748b,color:#0f172a
+  style GRAPH fill:#e2e8f0,stroke:#64748b,color:#0f172a
 ```
 
 The LLM appears in exactly two places, the purple nodes. **Agent 1, the Root-Cause
@@ -88,7 +90,9 @@ diagnosis with citations. **Agent 2, the Remediation Proposer**, turns a grounde
 diagnosis into a plan with SQL. Each agent's output passes a deterministic check (green)
 before anything moves on: the grounding check for the diagnosis, the SQL policy and
 `EXPLAIN` for the plan. A failed check goes back to the agent as a critique. Everything
-else, detection included, is plain code. DQ-RCA's own store holds profile history,
+else, detection included, is plain code. Profiling runs when a batch is complete: on
+run events with a watermark for late data (L1+), or on time windows without them (L0).
+DQ-RCA's own store holds profile history,
 incidents, reports and the LangGraph checkpoints; reports go to Markdown in the demo.
 
 Everything outside the core sits behind a port (`src/dq_rca/ports/`): warehouse
