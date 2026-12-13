@@ -173,7 +173,8 @@ flowchart TD
   and is diagnosed again on its own thread.
 
 Step by step, with the evidence ids, the checks and the approval commands:
-[docs/investigation.md](docs/investigation.md).
+[docs/investigation.md](docs/investigation.md). Terms are defined in the
+[glossary](docs/glossary.md).
 
 ### Integration levels
 
@@ -299,7 +300,7 @@ src/dq_rca/
   evaluation/      eval harness and metrics
 evals/             eval results and recorded responses for the demo
 tests/             unit, graph and integration tests
-docs/              ADRs, investigation, integration and evaluation guides
+docs/              ADRs, glossary, investigation, integration and evaluation guides
 ```
 
 ## Design records
