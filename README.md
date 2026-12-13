@@ -24,49 +24,55 @@ found in **15–17 of 18 faults** in every configuration, with **0 false alarms*
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 25}}}%%
 flowchart LR
-  subgraph HOST["Observed platform (simulated here)"]
-    PIPE["Pipeline runner<br/>+ fault injection"]
-    WH[("Warehouse<br/>raw · staging · marts")]
-    RUNS["Run events<br/>OpenLineage-shaped"]
-    CHG["Change events<br/>deploys · migrations"]
-    CAT["catalog.yaml<br/>owners · tiers · contracts"]
-    PIPE --> WH
-    PIPE --> RUNS
+  subgraph HOST["Observed platform<br/>(simulated, faults injected)"]
+    WH[("Warehouse")]
+    RUNS["Run events<br/>OpenLineage"]
+    CHG["Change<br/>events"]
+    CAT["Catalog<br/>tiers ·<br/>contracts"]
   end
 
   subgraph DQ["DQ-RCA"]
-    DET["<b>Detection: deterministic, no LLM</b><br/><br/>Runtime: batch watermarks<br/>↓<br/>Profiler: aggregates only<br/>↓<br/>Monitor: declared + learned checks<br/>↓<br/>Classifier: correlation · severity · dedup"]
-
-    subgraph GRAPH["Incident graph: one LangGraph thread per incident"]
-      EVD["Evidence<br/>prefetch + read-only tools"]
-      DIAG["<b>Agent 1: Root-Cause Diagnoser</b><br/>why did it break?"]
-      GRD["Grounding check<br/>cited evidence must exist"]
-      PROP["<b>Agent 2: Remediation Proposer</b><br/>how to fix it?"]
-      VAL["SQL check<br/>policy + EXPLAIN"]
-      EVD --> DIAG --> GRD -- "grounded diagnosis" --> PROP --> VAL
-      DIAG -. "tool calls, budget K" .-> EVD
-      GRD -. "critique, retry" .-> DIAG
-      VAL -. "critique, retry" .-> PROP
+    subgraph DET["Detection<br/>deterministic, no LLM"]
+      RT["Runtime<br/>batch<br/>watermarks"]
+      PROF["Profiler<br/>aggregates<br/>only"]
+      MON["Monitor<br/>declared +<br/>learned<br/>checks"]
+      CLS["Classifier<br/>correlation ·<br/>severity ·<br/>dedup"]
+      RT --> PROF --> MON --> CLS
     end
 
-    STORE[("Own store<br/>profiles · incidents · reports · checkpoints")]
-    DET -- "incident" --> EVD
+    subgraph GRAPH["Incident graph<br/>one LangGraph thread per incident"]
+      EVD["Evidence<br/>prefetch +<br/>read-only<br/>tools"]
+      DIAG["<b>Agent 1</b><br/>Root-Cause<br/>Diagnoser"]
+      GRD["Grounding<br/>check"]
+      PROP["<b>Agent 2</b><br/>Remediation<br/>Proposer"]
+      VAL["SQL check<br/>policy +<br/>EXPLAIN"]
+      EVD --> DIAG --> GRD --> PROP --> VAL
+      DIAG -. "tools,<br/>budget K" .-> EVD
+      GRD -. "retry" .-> DIAG
+      VAL -. "retry" .-> PROP
+    end
+
+    STORE[("Own store")]
+    CLS -- "incident" --> EVD
     DET --> STORE
     GRAPH <--> STORE
   end
 
-  LLM{{"LLM<br/>any chat model"}}
+  LLM{{"LLM<br/>any chat<br/>model"}}
   DIAG <-.-> LLM
   PROP <-.-> LLM
 
-  WH & RUNS & CAT --> DET
+  RUNS --> RT
+  WH --> PROF
   RUNS & CHG & CAT --> EVD
-  WH -- "EXPLAIN, read-only tx" --> VAL
-  VAL --> SINK["Report sink<br/>Markdown"]
-  HUMAN["Human gate"]
-  GRD -. "unsure: ask for context" .-> HUMAN
-  VAL -. "SEV2+: ask for approval" .-> HUMAN
+  CAT --> MON & CLS
+  WH -- "EXPLAIN" --> VAL
+  VAL --> SINK["Report"]
+  HUMAN["Human<br/>gate"]
+  GRD -. "unsure" .-> HUMAN
+  VAL -. "SEV2+" .-> HUMAN
 
   classDef agent fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#1f1147
   classDef model fill:#ede9fe,stroke:#7c3aed,color:#1f1147
@@ -74,8 +80,6 @@ flowchart LR
   class DIAG,PROP agent
   class LLM model
   class GRD,VAL check
-  classDef det fill:#f8fafc,stroke:#64748b,color:#0f172a
-  class DET det
 ```
 
 The LLM appears in exactly two places, the purple nodes. **Agent 1, the Root-Cause
@@ -84,7 +88,8 @@ diagnosis with citations. **Agent 2, the Remediation Proposer**, turns a grounde
 diagnosis into a plan with SQL. Each agent's output passes a deterministic check (green)
 before anything moves on: the grounding check for the diagnosis, the SQL policy and
 `EXPLAIN` for the plan. A failed check goes back to the agent as a critique. Everything
-else, detection included, is plain code.
+else, detection included, is plain code. DQ-RCA's own store holds profile history,
+incidents, reports and the LangGraph checkpoints; reports go to Markdown in the demo.
 
 Everything outside the core sits behind a port (`src/dq_rca/ports/`): warehouse
 profiler, run events, change events, catalog, row sampler, SQL validator, store, sinks
