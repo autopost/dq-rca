@@ -24,52 +24,56 @@ found in **15–17 of 18 faults** in every configuration, with **0 false alarms*
 ## Architecture
 
 ```mermaid
-flowchart TB
+flowchart LR
   subgraph HOST["Observed platform (simulated here)"]
     PIPE["Pipeline runner<br/>+ fault injection"]
-    WH[("Warehouse")]
+    WH[("Warehouse<br/>raw · staging · marts")]
     RUNS["Run events<br/>OpenLineage-shaped"]
     CHG["Change events<br/>deploys · migrations"]
-    CAT["Catalog<br/>owners · tiers · contracts"]
-    PIPE --> WH & RUNS
+    CAT["catalog.yaml<br/>owners · tiers · contracts"]
+    PIPE --> WH
+    PIPE --> RUNS
   end
 
   subgraph DQ["DQ-RCA"]
     subgraph DET["Detection: deterministic, no LLM"]
-      direction LR
-      RT["Runtime<br/>watermarks"] --> PROF["Profiler<br/>aggregates only"]
-      PROF --> MON["Monitor<br/>checks"] --> CLS["Classifier<br/>correlation · severity"]
+      direction TB
+      RT["Runtime<br/>batch watermarks"]
+      PROF["Profiler<br/>aggregates only"]
+      MON["Monitor<br/>declared + learned checks"]
+      CLS["Classifier<br/>lineage correlation · severity · dedup"]
+      RT --> PROF --> MON --> CLS
     end
 
     subgraph GRAPH["Incident graph: one LangGraph thread per incident"]
       EVD["Evidence<br/>prefetch + read-only tools"]
-      DIAG["<b>Agent 1</b><br/>Root-Cause Diagnoser"]
+      DIAG["<b>Agent 1: Root-Cause Diagnoser</b><br/>why did it break?"]
       GRD["Grounding check<br/>cited evidence must exist"]
-      PROP["<b>Agent 2</b><br/>Remediation Proposer"]
+      PROP["<b>Agent 2: Remediation Proposer</b><br/>how to fix it?"]
       VAL["SQL check<br/>policy + EXPLAIN"]
-      EVD --> DIAG --> GRD -- "grounded" --> PROP --> VAL
-      DIAG -. "tools, budget K" .-> EVD
+      EVD --> DIAG --> GRD -- "grounded diagnosis" --> PROP --> VAL
+      DIAG -. "tool calls, budget K" .-> EVD
       GRD -. "critique, retry" .-> DIAG
       VAL -. "critique, retry" .-> PROP
     end
 
-    STORE[("Own store<br/>incidents · checkpoints")]
+    STORE[("Own store<br/>profiles · incidents · reports · checkpoints")]
     DET -- "incident" --> EVD
     DET --> STORE
     GRAPH <--> STORE
   end
 
-  WH & RUNS & CAT --> DET
-  RUNS & CHG & CAT --> EVD
-  WH -- "EXPLAIN" --> VAL
-
   LLM{{"LLM<br/>any chat model"}}
   DIAG <-.-> LLM
   PROP <-.-> LLM
+
+  WH & RUNS & CAT --> DET
+  RUNS & CHG & CAT --> EVD
+  WH -- "EXPLAIN, read-only tx" --> VAL
+  VAL --> SINK["Report sink<br/>Markdown"]
   HUMAN["Human gate"]
-  GRD -. "unsure: context" .-> HUMAN
-  VAL -. "SEV2+: approval" .-> HUMAN
-  VAL --> SINK["Report"]
+  GRD -. "unsure: ask for context" .-> HUMAN
+  VAL -. "SEV2+: ask for approval" .-> HUMAN
 
   classDef agent fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#1f1147
   classDef model fill:#ede9fe,stroke:#7c3aed,color:#1f1147
