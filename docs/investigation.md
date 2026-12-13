@@ -140,6 +140,10 @@ phases (containment, correction, prevention). Before a human sees it, code check
 A failing plan goes back to the Proposer as a critique. Actions still failing after
 retries are downgraded to escalations with the reason attached, not silently dropped.
 
+Only `sql` and `backfill` actions are checked by code. `config`, `check`, `alert` and
+`escalation` actions are free text that only the reviewer checks; see
+[Limitations](#7-limitations).
+
 ## 5. Approval (HITL 2)
 
 1. **When.** The plan passed its checks and the incident is SEV2 or worse
@@ -189,3 +193,33 @@ is implemented with Slack buttons or a web UI, and the graph does not change.
 5. The Proposer plans from the cited evidence only; code checks the SQL with the
    warehouse.
 6. A human approves severe plans, and applies them.
+
+## 7. Limitations
+
+**Re-runs are not validated.** Many real fixes are not SQL: re-run a job for one batch,
+re-ingest one tenant's data, restart a feed. The Proposer expresses them as
+`escalation` or `config` actions in free text, which no code checks; the policy even
+rejects a job command written as SQL. In `partner_feed_outage` (one region's orders
+missing, the closest scenario to "one tenant did not load"), Haiku's plan had no SQL at
+all: flag the batch as incomplete, ask the producer to re-export, re-run `load_orders`
+for the batch, add a per-country completeness check. The policy and `EXPLAIN` had
+nothing to check, and the fix itself rested on the reviewer alone.
+
+SQL still helps around a re-run: a query that sizes the gap per tenant, a containment
+statement that quarantines the partial batch, a verification query to run afterwards.
+The re-run itself would need its own check, considered and deferred:
+
+- a structured `rerun` action (`job`, `batch_id`, parameters such as a tenant),
+  checked against run metadata: the job exists and writes the origin, the batch exists,
+  and a non-idempotent job is preceded by removing the partial data (re-running over a
+  partial load is how `duplicate_load` happens);
+- optionally, an orchestrator port that validates the DAG and its parameters without
+  triggering it, the counterpart of `EXPLAIN`.
+
+**Small segments can go unseen.** Profiles are per dataset. A missing tenant that
+contributes 1% of the rows is inside the noise of row-count checks. A distribution
+check on a profiled column catches it (`partner_feed_outage` is detected through the
+`country` mix), so a tenant needs its key column profiled; checks segmented by tenant
+(`segment_by` in a contract) do not exist yet.
+
+**Grounding checks existence, not support.** See [section 3](#3-the-grounding-check).

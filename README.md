@@ -158,7 +158,9 @@ flowchart TD
   containment, correction and prevention phases. SQL must be one DML statement with no
   DDL, any `UPDATE` or `DELETE` needs a containment step, and every statement is
   `EXPLAIN`ed in a read-only transaction that is rolled back. Actions still failing
-  after retries are downgraded to escalations, not dropped.
+  after retries are downgraded to escalations, not dropped. Non-SQL fixes, such as
+  re-running a job for one batch or tenant, are free text that only the reviewer checks
+  ([limitations](docs/investigation.md#7-limitations)).
 - **Late data revises the incident**
   ([ADR-0022](docs/adr/0022-incident-revision-on-late-data.md)). An outage and a delay
   look identical until the data arrives; when it does, the incident gets a new revision
