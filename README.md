@@ -9,8 +9,9 @@ The split of responsibilities is the core idea:
 - **Deterministic code** does everything statistics and graphs can do: profiling,
   detection, correlation of findings over lineage, severity, deduplication, and every
   check on the agents' output.
-- **LLM agents** (LangGraph, Claude Haiku) do the part that needs reasoning: *why* it
-  broke, from runs, lineage and recent changes, and *how* to fix it. Every claim must
+- **LLM agents** (LangGraph, any chat model; evaluated on Claude Haiku) do the part
+  that needs reasoning: *why* it broke, from runs, lineage and recent changes, and
+  *how* to fix it. Every claim must
   cite evidence that exists, and every SQL statement must pass a policy check and
   `EXPLAIN` before a human sees it.
 - **Humans** answer when the agent is unsure and approve plans for severe incidents.
@@ -23,57 +24,52 @@ found in **15–17 of 18 faults** in every configuration, with **0 false alarms*
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph HOST["Observed platform (simulated here)"]
     PIPE["Pipeline runner<br/>+ fault injection"]
-    WH[("Warehouse<br/>raw · staging · marts")]
+    WH[("Warehouse")]
     RUNS["Run events<br/>OpenLineage-shaped"]
     CHG["Change events<br/>deploys · migrations"]
-    CAT["catalog.yaml<br/>owners · tiers · contracts"]
-    PIPE --> WH
-    PIPE --> RUNS
+    CAT["Catalog<br/>owners · tiers · contracts"]
+    PIPE --> WH & RUNS
   end
 
   subgraph DQ["DQ-RCA"]
     subgraph DET["Detection: deterministic, no LLM"]
-      RT["Runtime<br/>batch watermarks"]
-      PROF["Profiler<br/>aggregates only"]
-      MON["Monitor<br/>declared + learned checks"]
-      CLS["Classifier<br/>lineage correlation · severity · dedup"]
-      RT --> PROF --> MON --> CLS
+      direction LR
+      RT["Runtime<br/>watermarks"] --> PROF["Profiler<br/>aggregates only"]
+      PROF --> MON["Monitor<br/>checks"] --> CLS["Classifier<br/>correlation · severity"]
     end
 
     subgraph GRAPH["Incident graph: one LangGraph thread per incident"]
       EVD["Evidence<br/>prefetch + read-only tools"]
-      DIAG["<b>Agent 1: Root-Cause Diagnoser</b><br/>why did it break?"]
+      DIAG["<b>Agent 1</b><br/>Root-Cause Diagnoser"]
       GRD["Grounding check<br/>cited evidence must exist"]
-      PROP["<b>Agent 2: Remediation Proposer</b><br/>how to fix it?"]
+      PROP["<b>Agent 2</b><br/>Remediation Proposer"]
       VAL["SQL check<br/>policy + EXPLAIN"]
-      EVD --> DIAG --> GRD -- "grounded diagnosis" --> PROP --> VAL
-      DIAG -. "tool calls, budget K" .-> EVD
+      EVD --> DIAG --> GRD -- "grounded" --> PROP --> VAL
+      DIAG -. "tools, budget K" .-> EVD
       GRD -. "critique, retry" .-> DIAG
       VAL -. "critique, retry" .-> PROP
     end
 
-    STORE[("Own store<br/>profiles · incidents · reports · checkpoints")]
-    CLS -- "incident" --> EVD
+    STORE[("Own store<br/>incidents · checkpoints")]
+    DET -- "incident" --> EVD
     DET --> STORE
     GRAPH <--> STORE
   end
 
-  LLM{{"Claude Haiku 5.5"}}
+  WH & RUNS & CAT --> DET
+  RUNS & CHG & CAT --> EVD
+  WH -- "EXPLAIN" --> VAL
+
+  LLM{{"LLM<br/>any chat model"}}
   DIAG <-.-> LLM
   PROP <-.-> LLM
-
-  RUNS --> RT
-  WH -- "read-only" --> PROF
-  RUNS & CHG & CAT --> EVD
-  CAT --> MON & CLS
-  WH -- "EXPLAIN, read-only tx" --> VAL
-  VAL --> SINK["Report sink<br/>Markdown"]
   HUMAN["Human gate"]
-  GRD -. "unsure: ask for context" .-> HUMAN
-  VAL -. "SEV2+: ask for approval" .-> HUMAN
+  GRD -. "unsure: context" .-> HUMAN
+  VAL -. "SEV2+: approval" .-> HUMAN
+  VAL --> SINK["Report"]
 
   classDef agent fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#1f1147
   classDef model fill:#ede9fe,stroke:#7c3aed,color:#1f1147
@@ -118,7 +114,7 @@ process restarts; the simulation keeps running meanwhile.
 ```mermaid
 flowchart TD
   S0(("start")) --> PRE["prefetch<br/>deterministic evidence"]
-  PRE --> DIAG["diagnose<br/>Agent 1 · Haiku"]
+  PRE --> DIAG["diagnose<br/>Agent 1 · LLM"]
   DIAG -- "tool calls<br/>budget K" --> TOOLS["tools<br/>read-only"]
   TOOLS --> DIAG
   DIAG -- "submit_diagnosis" --> GROUND{"ground<br/>citations exist?"}
@@ -126,7 +122,7 @@ flowchart TD
   GROUND -- "retries exhausted" --> ESC["escalate"]
   GROUND -- "confidence below 0.6" --> ASK1["HITL 1<br/>ask for context"]
   ASK1 --> DIAG
-  GROUND -- "grounded" --> PROP["propose<br/>Agent 2 · Haiku"]
+  GROUND -- "grounded" --> PROP["propose<br/>Agent 2 · LLM"]
   PROP --> VAL{"validate<br/>SQL policy + EXPLAIN"}
   VAL -- "invalid: critique, retry" --> PROP
   VAL -- "SEV2+" --> ASK2["HITL 2<br/>approval"]
