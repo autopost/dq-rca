@@ -27,6 +27,7 @@ found in **15–17 of 18 faults** in every configuration, with **0 false alarms*
 %%{init: {"flowchart": {"rankSpacing": 35, "nodeSpacing": 40}}}%%
 flowchart LR
   subgraph HOST["Observed platform (simulated)"]
+    SP[" "]
     CAT["Catalog<br/>tiers ·<br/>contracts"]
     RUNS["Run events<br/>OpenLineage"]
     WH[("Warehouse")]
@@ -63,7 +64,9 @@ flowchart LR
   end
 
   CAT --> MON
-  RUNS & WH --> PROF
+  CAT ~~~ EVD
+  SP ~~~ PROP
+  WH --> PROF
   HOST -- "runs · changes ·<br/>catalog" --> EVD
   VAL --> SINK["Report"]
   HUMAN["Human<br/>gate"]
@@ -76,6 +79,7 @@ flowchart LR
   class DIAG,PROP agent
   class LLM model
   class GRD,VAL check
+  style SP fill:none,stroke:none
   style HOST fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
   style DQ fill:#f8fafc,stroke:#94a3b8,color:#0f172a
   style DET fill:#e2e8f0,stroke:#64748b,color:#0f172a
