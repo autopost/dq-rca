@@ -24,13 +24,13 @@ found in **15–17 of 18 faults** in every configuration, with **0 false alarms*
 ## Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 25}}}%%
+%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 35, "nodeSpacing": 55}}}%%
 flowchart LR
   subgraph HOST["Observed platform<br/>(simulated, faults injected)"]
     WH[("Warehouse")]
     RUNS["Run events<br/>OpenLineage"]
-    CHG["Change<br/>events"]
     CAT["Catalog<br/>tiers ·<br/>contracts"]
+    CHG["Change<br/>events"]
   end
 
   subgraph DQ["DQ-RCA"]
