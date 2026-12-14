@@ -1,5 +1,9 @@
 # DQ-RCA — Root-Cause Analysis for Data-Quality Incidents
 
+[![CI](https://github.com/autopost/dq-rca/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/autopost/dq-rca/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
+
 DQ-RCA watches a data pipeline, detects data-quality incidents (schema drift, null and
 distribution shifts, volume and freshness problems), finds the probable root cause, and
 proposes a remediation plan that a human reviews and applies.
