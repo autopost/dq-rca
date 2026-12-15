@@ -124,16 +124,19 @@ Same model, scenarios, seeds and agent code; only the logging differs. The 5/20 
 run-to-run variance, not an effect of missing change events or of the tool budget, and
 first-try plan validity over about 20 plans cannot rank configurations.
 
-The rejections of the repeat, 9 in 6 plans:
+The rejections of the repeat, 8 in 5 investigations:
 
 - job commands or prose in a `backfill` artifact (3): `RERUN …` twice, and a sentence
   starting "Once staging b0031 is rebuilt…";
-- a missing `rationale` (5, in two plans; one plan repeated it three times);
+- a missing `rationale` (4, in two investigations);
 - one `EXPLAIN` failure: `payment_status` taken from `raw.payments` instead of
   `staging.orders_enriched`.
 
-Four of the six plans are `late_arrival`, where the natural fix is a re-run: the
-limitation recorded in `docs/investigation.md`.
+Three of the five are `late_arrival`, where the natural fix is a re-run: the limitation
+recorded in `docs/investigation.md`. One of them, the revision of `late_arrival` seed 1,
+omitted `rationale` three times and escalated without a plan. Plan metrics count only
+investigations that ended with a plan, so it appears in neither numerator nor
+denominator; it shows only as an escalated incident.
 
 ## Alternatives considered
 
