@@ -274,3 +274,5 @@ def test_format_and_grounding_failures_are_counted_apart() -> None:
     )
     assert result["format_failures"] == 1
     assert result["grounding_failures"] == 1
+    assert len(result["diagnosis_rejections"]) == 2
+    assert "run:nope" in result["diagnosis_rejections"][1]

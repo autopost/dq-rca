@@ -147,6 +147,7 @@ def test_explain_error_goes_back_to_the_proposer() -> None:
     assert 'action 2: EXPLAIN failed: column "nope" does not exist' in str(critique.content)
     assert result["report"].status is IncidentStatus.PROPOSED
     assert result["plan_attempts"] == 2
+    assert result["plan_rejections"] == ['action 2: EXPLAIN failed: column "nope" does not exist']
 
 
 def test_rewrite_without_containment_is_rejected() -> None:

@@ -93,6 +93,8 @@ class IncidentState(TypedDict, total=False):
     """Diagnoses citing evidence that does not exist, over the whole thread (eval metric)."""
     format_failures: Annotated[int, operator.add]
     """Diagnoses missing or breaking the submission contract, over the whole thread."""
+    diagnosis_rejections: Annotated[list[str], _append]
+    """The problems of every rejected diagnosis, in order (eval metric)."""
     diagnosis: Diagnosis | None
     problems: list[str]
     human_asked: bool
@@ -105,6 +107,8 @@ class IncidentState(TypedDict, total=False):
     plan_problems: list[str]
     plan_failures: Annotated[int, operator.add]
     """Plans rejected by the policy or EXPLAIN, over the whole thread (eval metric)."""
+    plan_rejections: Annotated[list[str], _append]
+    """The problems of every rejected plan, in order (eval metric)."""
     revisions: int
     """Plans rejected by a human so far."""
     plan_approved: bool | None
@@ -226,6 +230,7 @@ def build_incident_graph(
             "grounded": not problems,
             "grounding_failures": 1 if problems and diagnosis is not None else 0,
             "format_failures": 1 if diagnosis is None else 0,
+            "diagnosis_rejections": ["; ".join(problems)] if problems else [],
             "problems": problems,
         }
         if not problems:
@@ -328,6 +333,7 @@ def build_incident_graph(
             "plan_attempts": attempts,
             "plan_problems": problems,
             "plan_failures": 1 if problems else 0,
+            "plan_rejections": ["; ".join(problems)] if problems else [],
         }
         if plan is not None and (not problems or attempts > config.max_retries):
             if problems:

@@ -100,12 +100,16 @@ class IncidentOutcome:
     """Diagnoses citing evidence that does not exist (hallucination proxy)."""
     format_failures: int = 0
     """Diagnoses missing or breaking the submission contract."""
+    diagnosis_rejections: list[str] = field(default_factory=list)
+    """Why each rejected diagnosis was rejected, as the critique told the model."""
     context_requests: int = 0
     approval_requests: int = 0
     plan_phases: list[str] = field(default_factory=list)
     plan_targets: list[str] = field(default_factory=list)
     sql_actions: int = 0
     plan_failures: int = 0
+    plan_rejections: list[str] = field(default_factory=list)
+    """Why each rejected plan was rejected, as the critique told the model."""
     calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
@@ -392,6 +396,8 @@ def _outcome(
         grounding_failures=state.get("grounding_failures", 0),
         format_failures=state.get("format_failures", 0),
         plan_failures=state.get("plan_failures", 0),
+        diagnosis_rejections=state.get("diagnosis_rejections", []),
+        plan_rejections=state.get("plan_rejections", []),
         context_requests=sum(r.kind is HumanRequestKind.CONTEXT for r in requests),
         approval_requests=sum(r.kind is HumanRequestKind.APPROVAL for r in requests),
     )
