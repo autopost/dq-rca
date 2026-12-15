@@ -1,0 +1,852 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0032:raw.orders": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Skrw429XmiqxGzaUx9rzqV",
+       "input": {
+        "run_id": "caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01YDibr8GnTCAux2FvZhAtEK",
+       "input": {
+        "run_id": "7f2d9862-7271-4d58-ad8e-a133fb0fcc95"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01DHovLJQrA2qBh7CnhnMd8h",
+       "input": {
+        "dataset": "src.orders_service"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-c296-74f1-adb6-4b1ed6140880-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JHEzLci9auLQFv3nLE",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4071,
+       "output_tokens": 198,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+       },
+       "id": "toolu_01Skrw429XmiqxGzaUx9rzqV",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "7f2d9862-7271-4d58-ad8e-a133fb0fcc95"
+       },
+       "id": "toolu_01YDibr8GnTCAux2FvZhAtEK",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "src.orders_service"
+       },
+       "id": "toolu_01DHovLJQrA2qBh7CnhnMd8h",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4071,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 198,
+      "total_tokens": 4269
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01M4QkE6NTKqU5wwjHUfUyKp",
+       "input": {
+        "run_a": "c84b33e0-f639-4244-b814-0c48dcf4baf4",
+        "run_b": "caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01172M4PHqgcpsqniHT6hacz",
+       "input": {
+        "batches": 10,
+        "dataset": "mart.daily_revenue"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-c781-75dc-a38d-50181a9bc6a6-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JHLaC8uMSrK9XVaRbJ",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4553,
+       "output_tokens": 195,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_a": "c84b33e0-f639-4244-b814-0c48dcf4baf4",
+        "run_b": "caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+       },
+       "id": "toolu_01M4QkE6NTKqU5wwjHUfUyKp",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "batches": 10,
+        "dataset": "mart.daily_revenue"
+       },
+       "id": "toolu_01172M4PHqgcpsqniHT6hacz",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4553,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 195,
+      "total_tokens": 4748
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01WDLjcN21NhYy19oekMdZwh",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1 or build_daily_revenue v1.0.1",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count",
+             "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+            ],
+            "reason": "The country shift and the row drop already exist in raw.orders, which is upstream of both jobs. Both jobs completed. The mart's drop from 8 to 6 rows is downstream of the raw.orders drop and does not show independent loss."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows",
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Lag is 0 min for raw.orders in every batch, including b0032, and the row count is lower, not just late."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count"
+            ],
+            "reason": "Row count fell and the country mix changed. A duplicate load would add rows, not remove them and drop particular countries."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Country codes stay valid: GB and IE vanish and no new codes appear except PL in the top list, which is also in b0033. Rows are missing, not recoded, and the total is down about 17%."
+           }
+          ],
+          "statement": "Partial upstream outage at the source: the src.orders_service feed stopped delivering a subset of orders in batch b0032. The GB and IE rows (14% and 4% of the prior mix) are entirely absent, while US and DE stayed present, producing a 492-row batch versus a ~592 baseline. The loss is in the producer, not in the pipeline, because the drop is already present in raw.orders on arrival and all downstream jobs completed normally.",
+          "statement_note": "placeholder",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned",
+           "finding:raw.orders/b0032/volume/_/learned/row_count",
+           "profile_history:raw.orders:country",
+           "profile_history:raw.orders:rows",
+           "run:c84b33e0-f639-4244-b814-0c48dcf4baf4",
+           "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8",
+           "run:7f2d9862-7271-4d58-ad8e-a133fb0fcc95"
+          ]
+         },
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.2,
+          "ruled_out": [
+           {
+            "alternative": "Schema-level change",
+            "evidence": [
+             "schema_diff:c84b33e0..caf19cec"
+            ],
+            "reason": "No change events are available at integration level L1, and compare_schemas returned no comparable datasets, so this cannot be verified."
+           }
+          ],
+          "statement": "A schema or encoding change in src.orders_service dropped or remapped the country values for GB and IE, so those rows were filtered out at load.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service deliver fewer orders for GB and IE in b0032, or were those rows dropped or re-coded by the producer? Source-side counts by country for b0032 would settle it.",
+         "Is there a source-side deployment, schema change, or incident on src.orders_service around 2026-03-03 that the change log (not available at L1) would show?",
+         "Does the batch b0033 recovery in the GB and IE mix indicate a transient outage that has ended?",
+         "Was the load_orders v1.0.0 filter or country mapping changed? Its code diff would rule out a loader-side filter."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-cc96-7478-a5a1-16bc4c1be788-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JHRcojHTkYRfKingxf",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4202,
+       "output_tokens": 1321,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1 or build_daily_revenue v1.0.1",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count",
+             "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+            ],
+            "reason": "The country shift and the row drop already exist in raw.orders, which is upstream of both jobs. Both jobs completed. The mart's drop from 8 to 6 rows is downstream of the raw.orders drop and does not show independent loss."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows",
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Lag is 0 min for raw.orders in every batch, including b0032, and the row count is lower, not just late."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count"
+            ],
+            "reason": "Row count fell and the country mix changed. A duplicate load would add rows, not remove them and drop particular countries."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Country codes stay valid: GB and IE vanish and no new codes appear except PL in the top list, which is also in b0033. Rows are missing, not recoded, and the total is down about 17%."
+           }
+          ],
+          "statement": "Partial upstream outage at the source: the src.orders_service feed stopped delivering a subset of orders in batch b0032. The GB and IE rows (14% and 4% of the prior mix) are entirely absent, while US and DE stayed present, producing a 492-row batch versus a ~592 baseline. The loss is in the producer, not in the pipeline, because the drop is already present in raw.orders on arrival and all downstream jobs completed normally.",
+          "statement_note": "placeholder",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned",
+           "finding:raw.orders/b0032/volume/_/learned/row_count",
+           "profile_history:raw.orders:country",
+           "profile_history:raw.orders:rows",
+           "run:c84b33e0-f639-4244-b814-0c48dcf4baf4",
+           "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8",
+           "run:7f2d9862-7271-4d58-ad8e-a133fb0fcc95"
+          ]
+         },
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.2,
+          "ruled_out": [
+           {
+            "alternative": "Schema-level change",
+            "evidence": [
+             "schema_diff:c84b33e0..caf19cec"
+            ],
+            "reason": "No change events are available at integration level L1, and compare_schemas returned no comparable datasets, so this cannot be verified."
+           }
+          ],
+          "statement": "A schema or encoding change in src.orders_service dropped or remapped the country values for GB and IE, so those rows were filtered out at load.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service deliver fewer orders for GB and IE in b0032, or were those rows dropped or re-coded by the producer? Source-side counts by country for b0032 would settle it.",
+         "Is there a source-side deployment, schema change, or incident on src.orders_service around 2026-03-03 that the change log (not available at L1) would show?",
+         "Does the batch b0033 recovery in the GB and IE mix indicate a transient outage that has ended?",
+         "Was the load_orders v1.0.0 filter or country mapping changed? Its code diff would rule out a loader-side filter."
+        ]
+       },
+       "id": "toolu_01WDLjcN21NhYy19oekMdZwh",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4202,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1321,
+      "total_tokens": 5523
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01MAi9wH4seCV97Q5JCxfcms",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1 or build_daily_revenue v1.0.1",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count",
+             "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+            ],
+            "reason": "The country shift and row drop already exist in raw.orders, which is upstream of both jobs. Both jobs completed. The mart drop from 8 to 6 rows is downstream of the raw.orders drop and shows no independent loss."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows",
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Lag is 0 min for raw.orders in every batch, including b0032, and the row count is lower, not just late."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count"
+            ],
+            "reason": "Row count fell and the country mix changed. A duplicate load would add rows, not remove them and drop particular countries."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Country codes stay valid. GB and IE vanish rather than being recoded, and the total is down about 17%."
+           }
+          ],
+          "statement": "Partial upstream outage at the source: src.orders_service stopped delivering a subset of orders in batch b0032. The GB and IE rows (14% and 4% of the prior mix) are absent while US and DE remain, producing a 492-row batch against a ~592 baseline. The loss is already present in raw.orders on arrival, and all downstream jobs completed normally, so the loss originates in the producer rather than in the pipeline.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned",
+           "finding:raw.orders/b0032/volume/_/learned/row_count",
+           "profile_history:raw.orders:country",
+           "profile_history:raw.orders:rows",
+           "run:c84b33e0-f639-4244-b814-0c48dcf4baf4",
+           "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8",
+           "run:7f2d9862-7271-4d58-ad8e-a133fb0fcc95"
+          ]
+         },
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.2,
+          "ruled_out": [
+           {
+            "alternative": "Schema-level change",
+            "evidence": [
+             "schema_diff:c84b33e0..caf19cec"
+            ],
+            "reason": "No change events are available at integration level L1, and compare_schemas returned no comparable datasets, so this cannot be verified."
+           }
+          ],
+          "statement": "A schema or encoding change in src.orders_service dropped or remapped the GB and IE country values, so those rows were filtered out at load.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service deliver fewer orders for GB and IE in b0032, or were those rows dropped or re-coded by the producer? Source-side counts by country for b0032 would settle it.",
+         "Was there a source-side deployment, schema change, or incident on src.orders_service around 2026-03-03? Change events, not available at L1, would show this.",
+         "Does the b0033 recovery in the GB and IE mix (absent in b0033 top list, PL appears) indicate the outage has ended, or is the mix change persistent?",
+         "Did the load_orders v1.0.0 filter or country mapping change? Its code diff would rule out a loader-side filter."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-e636-764c-b919-153425beadf4-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JHudHewKvYX1bxEcVs",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5719,
+       "output_tokens": 1291,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1 or build_daily_revenue v1.0.1",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count",
+             "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8"
+            ],
+            "reason": "The country shift and row drop already exist in raw.orders, which is upstream of both jobs. Both jobs completed. The mart drop from 8 to 6 rows is downstream of the raw.orders drop and shows no independent loss."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows",
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Lag is 0 min for raw.orders in every batch, including b0032, and the row count is lower, not just late."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "finding:raw.orders/b0032/volume/_/learned/row_count"
+            ],
+            "reason": "Row count fell and the country mix changed. A duplicate load would add rows, not remove them and drop particular countries."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:raw.orders:country"
+            ],
+            "reason": "Country codes stay valid. GB and IE vanish rather than being recoded, and the total is down about 17%."
+           }
+          ],
+          "statement": "Partial upstream outage at the source: src.orders_service stopped delivering a subset of orders in batch b0032. The GB and IE rows (14% and 4% of the prior mix) are absent while US and DE remain, producing a 492-row batch against a ~592 baseline. The loss is already present in raw.orders on arrival, and all downstream jobs completed normally, so the loss originates in the producer rather than in the pipeline.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned",
+           "finding:raw.orders/b0032/volume/_/learned/row_count",
+           "profile_history:raw.orders:country",
+           "profile_history:raw.orders:rows",
+           "run:c84b33e0-f639-4244-b814-0c48dcf4baf4",
+           "run:caf19cec-4ecb-440b-acd1-991c4fdeafb8",
+           "run:7f2d9862-7271-4d58-ad8e-a133fb0fcc95"
+          ]
+         },
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.2,
+          "ruled_out": [
+           {
+            "alternative": "Schema-level change",
+            "evidence": [
+             "schema_diff:c84b33e0..caf19cec"
+            ],
+            "reason": "No change events are available at integration level L1, and compare_schemas returned no comparable datasets, so this cannot be verified."
+           }
+          ],
+          "statement": "A schema or encoding change in src.orders_service dropped or remapped the GB and IE country values, so those rows were filtered out at load.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/distribution/country/learned"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service deliver fewer orders for GB and IE in b0032, or were those rows dropped or re-coded by the producer? Source-side counts by country for b0032 would settle it.",
+         "Was there a source-side deployment, schema change, or incident on src.orders_service around 2026-03-03? Change events, not available at L1, would show this.",
+         "Does the b0033 recovery in the GB and IE mix (absent in b0033 top list, PL appears) indicate the outage has ended, or is the mix change persistent?",
+         "Did the load_orders v1.0.0 filter or country mapping change? Its code diff would rule out a loader-side filter."
+        ]
+       },
+       "id": "toolu_01MAi9wH4seCV97Q5JCxfcms",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5719,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1291,
+      "total_tokens": 7010
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01QP9QNefjPRo9rUaFp5eYnR",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notification: mark batch_id b0032 as PARTIAL (suspected upstream outage, GB and IE missing, ~492 vs ~592 rows) on raw.orders, staging.orders_enriched, mart.daily_revenue and mart.customer_segments; hold finance and marketing reports that read b0032 until the batch is re-delivered.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue is tier-1 and currently understates revenue for GB and IE; consumers must not use b0032 figures as final while the loss is open. This is reversible and does not touch data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0032 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "Owner: team-orders-service (producer of src.orders_service). Please confirm whether batch b0032 extraction dropped orders for country GB and IE (about 14% and 4% of prior mix; about 100 rows short of the ~592 baseline). Check the extract filter, partition or shard for those countries, and any producer release or outage around 2026-03-03 before 09:05. Re-deliver the complete b0032 extract to raw.orders and report the restored row count and country mix.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Diagnosis places the fault in the producer; the data platform cannot recreate the missing orders, so the producer must redeliver them.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Escalate to team-data-platform source owners of src.orders_service"
+         },
+         {
+          "artifact": "After the producer redelivers b0032: (1) reload raw.orders for b0032 from the complete extract using load_orders v1.0.0 with the batch replaced, not appended; (2) re-run build_orders_enriched v1.0.1 and build_daily_revenue v1.0.1 for b0032 so staging.orders_enriched, mart.daily_revenue and mart.customer_segments are rebuilt; (3) verify b0032 row count is near 592 and GB and IE are present before clearing the PARTIAL flag.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Downstream outputs were built from incomplete input; rebuilding from the restored source is the only correct fix, and it avoids manual row edits to mart tables.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Re-run b0032 downstream jobs after complete redelivery"
+         },
+         {
+          "artifact": "checks:\n  - name: raw_orders_country_mix_stable\n    dataset: raw.orders\n    batch_key: batch_id\n    type: distribution\n    column: country\n    metric: total_variation_vs_trailing_median\n    window_batches: 8\n    threshold: 0.10\n    severity: sev1\n  - name: raw_orders_country_presence\n    dataset: raw.orders\n    batch_key: batch_id\n    type: category_presence\n    column: country\n    expected_categories_source: trailing_8_batches_share_above_1pct\n    max_missing: 0\n    severity: sev1\n  - name: raw_orders_row_count_band\n    dataset: raw.orders\n    batch_key: batch_id\n    type: row_count\n    baseline: trailing_median_8\n    min_ratio: 0.85\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "Current checks caught the drop only as a distribution shift and row-count z-score after load; a category-presence check would flag a missing high-share country directly and block downstream jobs earlier.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Add per-country volume and share check on raw.orders"
+         },
+         {
+          "artifact": "alert route: on raw.orders check failures of type row_count or category_presence, page team-data-platform on-call and notify team-orders-service with batch_id and per-country counts; include the lag and row-count history so producer outages are distinguishable from pipeline bugs.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "The diagnosed cause sits in the producer, so the producer team needs to hear about partial deliveries directly and early.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Route raw.orders volume alerts to producer on-call"
+         }
+        ],
+        "summary": "Batch b0032 is missing GB and IE orders because the producer src.orders_service stopped delivering a subset of orders; the loss is already in raw.orders on arrival, so the fix is upstream. Contain by flagging the b0032 downstream outputs as incomplete, escalate to the producer team to redeliver the missing orders, then re-run the load and derived builds for b0032 and add a per-country volume check to catch recurrence."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-f9a9-7688-9741-4b34696b9c46-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JJGuDL9CRxNPJ9TWwA",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3310,
+       "output_tokens": 1643,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notification: mark batch_id b0032 as PARTIAL (suspected upstream outage, GB and IE missing, ~492 vs ~592 rows) on raw.orders, staging.orders_enriched, mart.daily_revenue and mart.customer_segments; hold finance and marketing reports that read b0032 until the batch is re-delivered.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue is tier-1 and currently understates revenue for GB and IE; consumers must not use b0032 figures as final while the loss is open. This is reversible and does not touch data.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0032 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "Owner: team-orders-service (producer of src.orders_service). Please confirm whether batch b0032 extraction dropped orders for country GB and IE (about 14% and 4% of prior mix; about 100 rows short of the ~592 baseline). Check the extract filter, partition or shard for those countries, and any producer release or outage around 2026-03-03 before 09:05. Re-deliver the complete b0032 extract to raw.orders and report the restored row count and country mix.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Diagnosis places the fault in the producer; the data platform cannot recreate the missing orders, so the producer must redeliver them.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Escalate to team-data-platform source owners of src.orders_service"
+         },
+         {
+          "artifact": "After the producer redelivers b0032: (1) reload raw.orders for b0032 from the complete extract using load_orders v1.0.0 with the batch replaced, not appended; (2) re-run build_orders_enriched v1.0.1 and build_daily_revenue v1.0.1 for b0032 so staging.orders_enriched, mart.daily_revenue and mart.customer_segments are rebuilt; (3) verify b0032 row count is near 592 and GB and IE are present before clearing the PARTIAL flag.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Downstream outputs were built from incomplete input; rebuilding from the restored source is the only correct fix, and it avoids manual row edits to mart tables.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Re-run b0032 downstream jobs after complete redelivery"
+         },
+         {
+          "artifact": "checks:\n  - name: raw_orders_country_mix_stable\n    dataset: raw.orders\n    batch_key: batch_id\n    type: distribution\n    column: country\n    metric: total_variation_vs_trailing_median\n    window_batches: 8\n    threshold: 0.10\n    severity: sev1\n  - name: raw_orders_country_presence\n    dataset: raw.orders\n    batch_key: batch_id\n    type: category_presence\n    column: country\n    expected_categories_source: trailing_8_batches_share_above_1pct\n    max_missing: 0\n    severity: sev1\n  - name: raw_orders_row_count_band\n    dataset: raw.orders\n    batch_key: batch_id\n    type: row_count\n    baseline: trailing_median_8\n    min_ratio: 0.85\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "Current checks caught the drop only as a distribution shift and row-count z-score after load; a category-presence check would flag a missing high-share country directly and block downstream jobs earlier.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Add per-country volume and share check on raw.orders"
+         },
+         {
+          "artifact": "alert route: on raw.orders check failures of type row_count or category_presence, page team-data-platform on-call and notify team-orders-service with batch_id and per-country counts; include the lag and row-count history so producer outages are distinguishable from pipeline bugs.",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "The diagnosed cause sits in the producer, so the producer team needs to hear about partial deliveries directly and early.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Route raw.orders volume alerts to producer on-call"
+         }
+        ],
+        "summary": "Batch b0032 is missing GB and IE orders because the producer src.orders_service stopped delivering a subset of orders; the loss is already in raw.orders on arrival, so the fix is upstream. Contain by flagging the b0032 downstream outputs as incomplete, escalate to the producer team to redeliver the missing orders, then re-run the load and derived builds for b0032 and add a per-country volume check to catch recurrence."
+       },
+       "id": "toolu_01QP9QNefjPRo9rUaFp5eYnR",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3310,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1643,
+      "total_tokens": 4953
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

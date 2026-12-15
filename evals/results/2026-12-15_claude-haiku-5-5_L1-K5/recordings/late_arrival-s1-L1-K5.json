@@ -1,0 +1,1139 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0030:raw.orders": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Wf7rSMEL6mQ6mA3Ek2zhHW",
+       "input": {
+        "dataset": "raw.orders"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01D5GtD29BpkRQdJvyNFLpYL",
+       "input": {
+        "run_id": "run:6fa59493-5129-4866-ad74-16df6366d3fd"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27914-fbe3-77f5-ba19-34250663f20c-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HxzauWtX37iyEwNL3T",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3833,
+       "output_tokens": 121,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01Wf7rSMEL6mQ6mA3Ek2zhHW",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "run:6fa59493-5129-4866-ad74-16df6366d3fd"
+       },
+       "id": "toolu_01D5GtD29BpkRQdJvyNFLpYL",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3833,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 121,
+      "total_tokens": 3954
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01BCzuJjU6eTnnfYyigzG5mb",
+       "input": {
+        "batches": 8,
+        "dataset": "raw.orders"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27914-ff3b-75c2-8b01-b151c8e2842e-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3Hy4GQxKUNoDnNh6Zo2",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4154,
+       "output_tokens": 68,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 8,
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01BCzuJjU6eTnnfYyigzG5mb",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4154,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 68,
+      "total_tokens": 4222
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01G9sqb57gxR7f3rDGRsuozi",
+       "input": {
+        "run_id": "run:66cd4416-cd20-40f0-8479-99da9f312685"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27915-01dc-73d2-9438-78102e654b15-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3Hy76aVTyyWNk94tHoi",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4424,
+       "output_tokens": 65,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "run:66cd4416-cd20-40f0-8479-99da9f312685"
+       },
+       "id": "toolu_01G9sqb57gxR7f3rDGRsuozi",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4424,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 65,
+      "total_tokens": 4489
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Cp8rxDyVHaWTHxVFRL4MQi",
+       "input": {
+        "hypotheses": "[{\"cause\":\"upstream_delay\",\"statement\":\"Batch b0030 of raw.orders arrived late: about 227 minutes of lag (3.8h) against a 2.0h freshness SLA, versus 0 minutes in every other recent batch. The 582 rows that eventually landed are within the normal range, so the data was delivered late rather than lost. The downstream zero-row volume findings are a consequence of raw.orders not being ready when the downstream jobs ran.\",\"confidence\":0.6,\"supporting_evidence\":[\"finding:raw.orders/b0030/freshness/_/learned/missing\",\"finding:raw.orders/b0030/freshness/_/learned/lag_seconds\",\"finding:raw.orders/b0030/freshness/_/declared\",\"profile_history:raw.orders:rows\",\"run:6fa59493-5129-4866-ad74-16df6366d3fd\"],\"ruled_out\":[{\"alternative\":\"upstream_outage\",\"reason\":\"Batch b0030 eventually has 582 rows, within the normal range of 559 to 664, so the producer did deliver it. The outage would have to be permanent for this to fit, and it was not.\",\"evidence\":[\"profile_history:raw.orders:rows\"]},{\"alternative\":\"transformation_bug in build_daily_revenue v1.1.0\",\"reason\":\"The version change is real but the downstream zero-row findings also appear in staging.orders_enriched and mart.customer_segments, which run on unchanged versions. A bug in only one job would not explain all three. The timing is also consistent with the input being late.\",\"evidence\":[\"run:66cd4416-cd20-40f0-8479-99da9f312685\",\"run:19de081c-154c-44c0-aaa8-1ecd94634329\",\"run:6aa9aa68-50af-42ff-8eac-6354929e32c4\"]},{\"alternative\":\"upstream_schema_change\",\"reason\":\"No schema comparison was run and the row count is normal. Nothing in the evidence points to a schema change at the source.\",\"evidence\":[\"profile_history:raw.orders:rows\"]}],\"statement\":\"The incident was caused by a delayed delivery of raw.orders batch b0030. The batch landed about 3.8 hours after the batch start, past the 2.0h SLA. Downstream jobs ran at 07:15 to 07:22, before the data was available, and produced zero-row outputs. The load_orders job completed at 10:53, after the downstream runs.\"},{\"cause\":\"upstream_outage\",\"statement\":\"A partial or transient outage at src.orders_service: the producer stopped delivering for about 64 minutes at the start of the batch, then resumed. The delay could be an outage that recovered on its own.\",\"confidence\":0.3,\"supporting_evidence\":[\"finding:raw.orders/b0030/freshness/_/learned/missing\"],\"ruled_out\":[],\"}]",
+        "open_questions": [
+         "Did src.orders_service log an outage, retry, or backlog flush for the period before 10:53 on the batch date?",
+         "Was the load_orders run at 10:53 triggered by a late arrival or by a scheduling change?",
+         "Was the downstream run at 07:15 scheduled before raw.orders was expected to be ready?",
+         "Does the 'missing after 64 min' finding reflect the same window as the 227-minute lag?"
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27915-0486-7586-acd3-8dfaa53a110a-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HyA1hLoR7yRCKTgVme",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4599,
+       "output_tokens": 1141,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": "[{\"cause\":\"upstream_delay\",\"statement\":\"Batch b0030 of raw.orders arrived late: about 227 minutes of lag (3.8h) against a 2.0h freshness SLA, versus 0 minutes in every other recent batch. The 582 rows that eventually landed are within the normal range, so the data was delivered late rather than lost. The downstream zero-row volume findings are a consequence of raw.orders not being ready when the downstream jobs ran.\",\"confidence\":0.6,\"supporting_evidence\":[\"finding:raw.orders/b0030/freshness/_/learned/missing\",\"finding:raw.orders/b0030/freshness/_/learned/lag_seconds\",\"finding:raw.orders/b0030/freshness/_/declared\",\"profile_history:raw.orders:rows\",\"run:6fa59493-5129-4866-ad74-16df6366d3fd\"],\"ruled_out\":[{\"alternative\":\"upstream_outage\",\"reason\":\"Batch b0030 eventually has 582 rows, within the normal range of 559 to 664, so the producer did deliver it. The outage would have to be permanent for this to fit, and it was not.\",\"evidence\":[\"profile_history:raw.orders:rows\"]},{\"alternative\":\"transformation_bug in build_daily_revenue v1.1.0\",\"reason\":\"The version change is real but the downstream zero-row findings also appear in staging.orders_enriched and mart.customer_segments, which run on unchanged versions. A bug in only one job would not explain all three. The timing is also consistent with the input being late.\",\"evidence\":[\"run:66cd4416-cd20-40f0-8479-99da9f312685\",\"run:19de081c-154c-44c0-aaa8-1ecd94634329\",\"run:6aa9aa68-50af-42ff-8eac-6354929e32c4\"]},{\"alternative\":\"upstream_schema_change\",\"reason\":\"No schema comparison was run and the row count is normal. Nothing in the evidence points to a schema change at the source.\",\"evidence\":[\"profile_history:raw.orders:rows\"]}],\"statement\":\"The incident was caused by a delayed delivery of raw.orders batch b0030. The batch landed about 3.8 hours after the batch start, past the 2.0h SLA. Downstream jobs ran at 07:15 to 07:22, before the data was available, and produced zero-row outputs. The load_orders job completed at 10:53, after the downstream runs.\"},{\"cause\":\"upstream_outage\",\"statement\":\"A partial or transient outage at src.orders_service: the producer stopped delivering for about 64 minutes at the start of the batch, then resumed. The delay could be an outage that recovered on its own.\",\"confidence\":0.3,\"supporting_evidence\":[\"finding:raw.orders/b0030/freshness/_/learned/missing\"],\"ruled_out\":[],\"}]",
+        "open_questions": [
+         "Did src.orders_service log an outage, retry, or backlog flush for the period before 10:53 on the batch date?",
+         "Was the load_orders run at 10:53 triggered by a late arrival or by a scheduling change?",
+         "Was the downstream run at 07:15 scheduled before raw.orders was expected to be ready?",
+         "Does the 'missing after 64 min' finding reflect the same window as the 227-minute lag?"
+        ]
+       },
+       "id": "toolu_01Cp8rxDyVHaWTHxVFRL4MQi",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4599,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1141,
+      "total_tokens": 5740
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01NS6F51qEwWuHd5fYAXfXXe",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.orders:rows"
+            ],
+            "reason": "Batch b0030 eventually has 582 rows, within the normal range of 559 to 664, so the producer did deliver it. A lasting outage does not fit."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:66cd4416-cd20-40f0-8479-99da9f312685",
+             "run:19de081c-154c-44c0-aaa8-1ecd94634329",
+             "run:6aa9aa68-50af-42ff-8eac-6354929e32c4"
+            ],
+            "reason": "The version change is real, but the zero-row findings also appear in staging.orders_enriched and mart.customer_segments, which run on unchanged versions. A bug in one job would not explain all three. The timing fits late input."
+           },
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile_history:raw.orders:rows"
+            ],
+            "reason": "No schema comparison was run and the row count is normal. Nothing in the evidence points to a source schema change."
+           }
+          ],
+          "statement": "Batch b0030 of raw.orders arrived late: about 227 minutes of lag (3.8h) against a 2.0h freshness SLA, versus 0 minutes in every other recent batch. The 582 rows that eventually landed are within the normal range, so the data was delivered late rather than lost. The downstream zero-row volume findings are a consequence of raw.orders not being ready when the downstream jobs ran (07:15 to 07:22), before load_orders completed at 10:53.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/freshness/_/learned/missing",
+           "finding:raw.orders/b0030/freshness/_/learned/lag_seconds",
+           "finding:raw.orders/b0030/freshness/_/declared",
+           "profile_history:raw.orders:rows",
+           "run:6fa59493-5129-4866-ad74-16df6366d3fd"
+          ]
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.3,
+          "ruled_out": [],
+          "statement": "A transient outage or stall at src.orders_service: delivery stopped for about 64 minutes at the start of the batch, then resumed, causing the delay.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service log an outage, retry, or backlog flush for the period before 10:53 on the batch date?",
+         "Was the load_orders run at 10:53 triggered by a late arrival or by a scheduling change?",
+         "Was the downstream run at 07:15 scheduled before raw.orders was expected to be ready?",
+         "Does the 'missing after 64 min' finding cover the same window as the 227-minute lag?"
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27915-18f6-7188-b73a-a73f3d36d28e-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HyYNr53wkKawsit6P9",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5919,
+       "output_tokens": 1009,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.orders:rows"
+            ],
+            "reason": "Batch b0030 eventually has 582 rows, within the normal range of 559 to 664, so the producer did deliver it. A lasting outage does not fit."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:66cd4416-cd20-40f0-8479-99da9f312685",
+             "run:19de081c-154c-44c0-aaa8-1ecd94634329",
+             "run:6aa9aa68-50af-42ff-8eac-6354929e32c4"
+            ],
+            "reason": "The version change is real, but the zero-row findings also appear in staging.orders_enriched and mart.customer_segments, which run on unchanged versions. A bug in one job would not explain all three. The timing fits late input."
+           },
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile_history:raw.orders:rows"
+            ],
+            "reason": "No schema comparison was run and the row count is normal. Nothing in the evidence points to a source schema change."
+           }
+          ],
+          "statement": "Batch b0030 of raw.orders arrived late: about 227 minutes of lag (3.8h) against a 2.0h freshness SLA, versus 0 minutes in every other recent batch. The 582 rows that eventually landed are within the normal range, so the data was delivered late rather than lost. The downstream zero-row volume findings are a consequence of raw.orders not being ready when the downstream jobs ran (07:15 to 07:22), before load_orders completed at 10:53.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/freshness/_/learned/missing",
+           "finding:raw.orders/b0030/freshness/_/learned/lag_seconds",
+           "finding:raw.orders/b0030/freshness/_/declared",
+           "profile_history:raw.orders:rows",
+           "run:6fa59493-5129-4866-ad74-16df6366d3fd"
+          ]
+         },
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.3,
+          "ruled_out": [],
+          "statement": "A transient outage or stall at src.orders_service: delivery stopped for about 64 minutes at the start of the batch, then resumed, causing the delay.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/freshness/_/learned/missing"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service log an outage, retry, or backlog flush for the period before 10:53 on the batch date?",
+         "Was the load_orders run at 10:53 triggered by a late arrival or by a scheduling change?",
+         "Was the downstream run at 07:15 scheduled before raw.orders was expected to be ready?",
+         "Does the 'missing after 64 min' finding cover the same window as the 227-minute lag?"
+        ]
+       },
+       "id": "toolu_01NS6F51qEwWuHd5fYAXfXXe",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5919,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1009,
+      "total_tokens": 6928
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_019kpxWxcLxepF3naDMAVjwv",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notify: channel=data-consumers-finance, marketing, data-platform\nmessage: |\n  Incident inc:b0030:raw.orders (sev1). Batch b0030 of raw.orders landed late (~227 min lag) at 10:53.\n  mart.daily_revenue, mart.customer_segments and staging.orders_enriched were computed for b0030 at 07:15-07:22 before the input existed.\n  Treat b0030 figures as unreliable until the reruns are confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from using zero-row or stale b0030 figures while the correction is in progress. No rows are changed, so this is safe and reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "owner: team-data-platform\nsteps:\n  1. Confirm raw.orders batch b0030 has 582 rows loaded at 10:53 and is complete (no partial load).\n  2. Rerun build_orders_enriched v1.0.0 for batch b0030 to refresh staging.orders_enriched.\n  3. Rerun build_customer_segments v1.0.0 for batch b0030 after step 2 to refresh mart.customer_segments.\n  4. Rerun build_daily_revenue v1.1.0 for batch b0030 after step 2 to refresh mart.daily_revenue. Confirm with team-finance-analytics that v1.1.0 output for b0030 matches expected revenue.\n  5. Post row counts per dataset for b0030 back to the incident.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The three downstream datasets ran before their input existed. The fix is to recompute them on the complete batch. Reruns go through the job runner, not ad-hoc SQL on data that is still changing.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Confirm raw.orders b0030 is complete and rerun downstream jobs for b0030"
+         },
+         {
+          "artifact": "catalog check: post_rerun_row_count_b0030\ndatasets: [staging.orders_enriched, mart.customer_segments, mart.daily_revenue]\nfilter: batch_id = 'b0030'\nassert: row_count > 0 and row_count matches count of raw.orders where batch_id = 'b0030' for staging.orders_enriched (582 expected)\nseverity: sev1\non_fail: keep incident open and page team-data-platform",
+          "kind": "check",
+          "phase": "correction",
+          "rationale": "Confirms that the reruns actually replaced the empty b0030 output, not just that the jobs completed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Verify b0030 row counts in the three downstream datasets after rerun"
+         },
+         {
+          "artifact": "job: build_orders_enriched, build_customer_segments, build_daily_revenue\nschedule_dependency:\n  upstream: raw.orders\n  wait_for: batch_complete(batch_id) with loaded_at set by load_orders\n  timeout: 4h\n  on_timeout: do not run; raise alert freshness_gate_timeout to team-data-platform\nbehaviour_when_input_empty: fail the job instead of writing zero rows\nrationale: the jobs currently start on a time schedule (07:15) and run before load_orders completes (10:53), producing zero-row output that completes successfully.",
+          "kind": "config",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Gate downstream jobs on raw.orders batch readiness"
+         },
+         {
+          "artifact": "catalog check: raw_orders_freshness\ndataset: raw.orders\nmetric: arrival_lag_minutes per batch_id\nwarn: lag > 60 min or no batch 60 min after batch start\ncritical: lag > 120 min (declared SLA 2.0h)\nroute: team-data-platform on-call\nalso: block downstream jobs from running when status is warn or critical",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned check fired only after 64 minutes with no output and the declared check on lag fired late. An earlier warning would have caught the delay before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Tighten freshness check on raw.orders with early alert"
+         },
+         {
+          "artifact": "owner: team-data-platform\nquestion: why did batch b0030 arrive about 227 minutes after batch start when all other recent batches arrived at 0 minutes lag?\nactions: pull producer delivery timestamps and load_orders logs for b0030; confirm whether the producer delivered late or load_orders was slow; report the root cause and whether the producer needs a delivery SLA change.\nnote: upstream_outage and schema change are ruled out by the evidence (582 rows, normal range); the open item is the cause of the delay itself.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The diagnosis is only 60% confident on upstream_delay. The delay's source (producer or loader) is not yet established, so this must be checked before the case is closed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Investigate why load_orders for b0030 finished 3.8h late"
+         }
+        ],
+        "summary": "Batch b0030 of raw.orders landed late (about 3.8h lag vs 2.0h SLA) after downstream jobs had already run at 07:15-07:22, so mart.daily_revenue, mart.customer_segments and staging.orders_enriched were built from an empty or incomplete input for that batch. Contain by flagging the affected batch in consumers, then have the owners rerun the three downstream jobs for b0030 once raw.orders is complete, and add a readiness gate and freshness alert so jobs wait for the batch instead of running early."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27915-2731-72b0-9fb9-20c07bc40791-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3Hyoyi4nWpWTSuXjiGA",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 2944,
+       "output_tokens": 2042,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notify: channel=data-consumers-finance, marketing, data-platform\nmessage: |\n  Incident inc:b0030:raw.orders (sev1). Batch b0030 of raw.orders landed late (~227 min lag) at 10:53.\n  mart.daily_revenue, mart.customer_segments and staging.orders_enriched were computed for b0030 at 07:15-07:22 before the input existed.\n  Treat b0030 figures as unreliable until the reruns are confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from using zero-row or stale b0030 figures while the correction is in progress. No rows are changed, so this is safe and reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "owner: team-data-platform\nsteps:\n  1. Confirm raw.orders batch b0030 has 582 rows loaded at 10:53 and is complete (no partial load).\n  2. Rerun build_orders_enriched v1.0.0 for batch b0030 to refresh staging.orders_enriched.\n  3. Rerun build_customer_segments v1.0.0 for batch b0030 after step 2 to refresh mart.customer_segments.\n  4. Rerun build_daily_revenue v1.1.0 for batch b0030 after step 2 to refresh mart.daily_revenue. Confirm with team-finance-analytics that v1.1.0 output for b0030 matches expected revenue.\n  5. Post row counts per dataset for b0030 back to the incident.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The three downstream datasets ran before their input existed. The fix is to recompute them on the complete batch. Reruns go through the job runner, not ad-hoc SQL on data that is still changing.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Confirm raw.orders b0030 is complete and rerun downstream jobs for b0030"
+         },
+         {
+          "artifact": "catalog check: post_rerun_row_count_b0030\ndatasets: [staging.orders_enriched, mart.customer_segments, mart.daily_revenue]\nfilter: batch_id = 'b0030'\nassert: row_count > 0 and row_count matches count of raw.orders where batch_id = 'b0030' for staging.orders_enriched (582 expected)\nseverity: sev1\non_fail: keep incident open and page team-data-platform",
+          "kind": "check",
+          "phase": "correction",
+          "rationale": "Confirms that the reruns actually replaced the empty b0030 output, not just that the jobs completed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Verify b0030 row counts in the three downstream datasets after rerun"
+         },
+         {
+          "artifact": "job: build_orders_enriched, build_customer_segments, build_daily_revenue\nschedule_dependency:\n  upstream: raw.orders\n  wait_for: batch_complete(batch_id) with loaded_at set by load_orders\n  timeout: 4h\n  on_timeout: do not run; raise alert freshness_gate_timeout to team-data-platform\nbehaviour_when_input_empty: fail the job instead of writing zero rows\nrationale: the jobs currently start on a time schedule (07:15) and run before load_orders completes (10:53), producing zero-row output that completes successfully.",
+          "kind": "config",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Gate downstream jobs on raw.orders batch readiness"
+         },
+         {
+          "artifact": "catalog check: raw_orders_freshness\ndataset: raw.orders\nmetric: arrival_lag_minutes per batch_id\nwarn: lag > 60 min or no batch 60 min after batch start\ncritical: lag > 120 min (declared SLA 2.0h)\nroute: team-data-platform on-call\nalso: block downstream jobs from running when status is warn or critical",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned check fired only after 64 minutes with no output and the declared check on lag fired late. An earlier warning would have caught the delay before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Tighten freshness check on raw.orders with early alert"
+         },
+         {
+          "artifact": "owner: team-data-platform\nquestion: why did batch b0030 arrive about 227 minutes after batch start when all other recent batches arrived at 0 minutes lag?\nactions: pull producer delivery timestamps and load_orders logs for b0030; confirm whether the producer delivered late or load_orders was slow; report the root cause and whether the producer needs a delivery SLA change.\nnote: upstream_outage and schema change are ruled out by the evidence (582 rows, normal range); the open item is the cause of the delay itself.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The diagnosis is only 60% confident on upstream_delay. The delay's source (producer or loader) is not yet established, so this must be checked before the case is closed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Investigate why load_orders for b0030 finished 3.8h late"
+         }
+        ],
+        "summary": "Batch b0030 of raw.orders landed late (about 3.8h lag vs 2.0h SLA) after downstream jobs had already run at 07:15-07:22, so mart.daily_revenue, mart.customer_segments and staging.orders_enriched were built from an empty or incomplete input for that batch. Contain by flagging the affected batch in consumers, then have the owners rerun the three downstream jobs for b0030 once raw.orders is complete, and add a readiness gate and freshness alert so jobs wait for the batch instead of running early."
+       },
+       "id": "toolu_019kpxWxcLxepF3naDMAVjwv",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 2944,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 2042,
+      "total_tokens": 4986
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01EPyBxGFsfALZbsGZ3DxGvN",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notify: channel=data-consumers-finance, marketing, data-platform\nmessage: |\n  Incident inc:b0030:raw.orders (sev1). Batch b0030 of raw.orders landed late (~227 min lag) at 10:53.\n  mart.daily_revenue, mart.customer_segments and staging.orders_enriched were computed for b0030 at 07:15-07:22 before the input existed.\n  Treat b0030 figures as unreliable until the reruns are confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from using zero-row or stale b0030 figures while the correction is in progress. No rows are changed, so this is safe and reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "owner: team-data-platform\nsteps:\n  1. Confirm raw.orders batch b0030 has 582 rows loaded at 10:53 and is complete (no partial load).\n  2. Rerun build_orders_enriched v1.0.0 for batch b0030 to refresh staging.orders_enriched.\n  3. Rerun build_customer_segments v1.0.0 for batch b0030 after step 2 to refresh mart.customer_segments.\n  4. Rerun build_daily_revenue v1.1.0 for batch b0030 after step 2 to refresh mart.daily_revenue. Confirm with team-finance-analytics that v1.1.0 output for b0030 matches expected revenue.\n  5. Post row counts per dataset for b0030 back to the incident.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The three downstream datasets ran before their input existed. The fix is to recompute them on the complete batch. Reruns go through the job runner, not ad-hoc SQL on data that is still changing.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Confirm raw.orders b0030 is complete and rerun downstream jobs for b0030"
+         },
+         {
+          "artifact": "catalog check: post_rerun_row_count_b0030\ndatasets: [staging.orders_enriched, mart.customer_segments, mart.daily_revenue]\nfilter: batch_id = 'b0030'\nassert: row_count > 0 and row_count matches count of raw.orders where batch_id = 'b0030' for staging.orders_enriched (582 expected)\nseverity: sev1\non_fail: keep incident open and page team-data-platform",
+          "kind": "check",
+          "phase": "correction",
+          "rationale": "Confirms that the reruns actually replaced the empty b0030 output, not just that the jobs completed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Verify b0030 row counts in the three downstream datasets after rerun"
+         },
+         {
+          "artifact": "job: build_orders_enriched, build_customer_segments, build_daily_revenue\nschedule_dependency:\n  upstream: raw.orders\n  wait_for: batch_complete(batch_id) with loaded_at set by load_orders\n  timeout: 4h\n  on_timeout: do not run; raise alert freshness_gate_timeout to team-data-platform\nbehaviour_when_input_empty: fail the job instead of writing zero rows\nrationale: the jobs currently start on a time schedule (07:15) and run before load_orders completes (10:53), producing zero-row output that completes successfully.",
+          "kind": "config",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Gate downstream jobs on raw.orders batch readiness"
+         },
+         {
+          "artifact": "catalog check: raw_orders_freshness\ndataset: raw.orders\nmetric: arrival_lag_minutes per batch_id\nwarn: lag > 60 min or no batch 60 min after batch start\ncritical: lag > 120 min (declared SLA 2.0h)\nroute: team-data-platform on-call\nalso: block downstream jobs from running when status is warn or critical",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned check fired only after 64 minutes with no output and the declared check on lag fired late. An earlier warning would have caught the delay before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Tighten freshness check on raw.orders with early alert"
+         },
+         {
+          "artifact": "owner: team-data-platform\nquestion: why did batch b0030 arrive about 227 minutes after batch start when all other recent batches arrived at 0 minutes lag?\nactions: pull producer delivery timestamps and load_orders logs for b0030; confirm whether the producer delivered late or load_orders was slow; report the root cause and whether the producer needs a delivery SLA change.\nnote: upstream_outage and schema change are ruled out by the evidence (582 rows, normal range); the open item is the cause of the delay itself.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The diagnosis is only 60% confident on upstream_delay. The delay's source (producer or loader) is not yet established, so this must be checked before the case is closed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Investigate why load_orders for b0030 finished 3.8h late"
+         }
+        ],
+        "summary": "Batch b0030 of raw.orders landed late (about 3.8h lag vs 2.0h SLA) after downstream jobs had already run at 07:15-07:22, so mart.daily_revenue, mart.customer_segments and staging.orders_enriched were built from an empty or incomplete input for that batch. Contain by flagging the affected batch in consumers, then have the owners rerun the three downstream jobs for b0030 once raw.orders is complete, and add a readiness gate and early freshness alert so jobs wait for the batch instead of running early."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27915-4bd5-77d6-8d56-a53d784500a9-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HzWBB1TE5TBS9iMsHV",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5178,
+       "output_tokens": 2098,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notify: channel=data-consumers-finance, marketing, data-platform\nmessage: |\n  Incident inc:b0030:raw.orders (sev1). Batch b0030 of raw.orders landed late (~227 min lag) at 10:53.\n  mart.daily_revenue, mart.customer_segments and staging.orders_enriched were computed for b0030 at 07:15-07:22 before the input existed.\n  Treat b0030 figures as unreliable until the reruns are confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from using zero-row or stale b0030 figures while the correction is in progress. No rows are changed, so this is safe and reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "owner: team-data-platform\nsteps:\n  1. Confirm raw.orders batch b0030 has 582 rows loaded at 10:53 and is complete (no partial load).\n  2. Rerun build_orders_enriched v1.0.0 for batch b0030 to refresh staging.orders_enriched.\n  3. Rerun build_customer_segments v1.0.0 for batch b0030 after step 2 to refresh mart.customer_segments.\n  4. Rerun build_daily_revenue v1.1.0 for batch b0030 after step 2 to refresh mart.daily_revenue. Confirm with team-finance-analytics that v1.1.0 output for b0030 matches expected revenue.\n  5. Post row counts per dataset for b0030 back to the incident.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The three downstream datasets ran before their input existed. The fix is to recompute them on the complete batch. Reruns go through the job runner, not ad-hoc SQL on data that is still changing.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Confirm raw.orders b0030 is complete and rerun downstream jobs for b0030"
+         },
+         {
+          "artifact": "catalog check: post_rerun_row_count_b0030\ndatasets: [staging.orders_enriched, mart.customer_segments, mart.daily_revenue]\nfilter: batch_id = 'b0030'\nassert: row_count > 0 and row_count matches count of raw.orders where batch_id = 'b0030' for staging.orders_enriched (582 expected)\nseverity: sev1\non_fail: keep incident open and page team-data-platform",
+          "kind": "check",
+          "phase": "correction",
+          "rationale": "Confirms that the reruns actually replaced the empty b0030 output, not just that the jobs completed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Verify b0030 row counts in the three downstream datasets after rerun"
+         },
+         {
+          "artifact": "job: build_orders_enriched, build_customer_segments, build_daily_revenue\nschedule_dependency:\n  upstream: raw.orders\n  wait_for: batch_complete(batch_id) with loaded_at set by load_orders\n  timeout: 4h\n  on_timeout: do not run; raise alert freshness_gate_timeout to team-data-platform\nbehaviour_when_input_empty: fail the job instead of writing zero rows\nrationale: the jobs currently start on a time schedule (07:15) and run before load_orders completes (10:53), producing zero-row output that completes successfully.",
+          "kind": "config",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Gate downstream jobs on raw.orders batch readiness"
+         },
+         {
+          "artifact": "catalog check: raw_orders_freshness\ndataset: raw.orders\nmetric: arrival_lag_minutes per batch_id\nwarn: lag > 60 min or no batch 60 min after batch start\ncritical: lag > 120 min (declared SLA 2.0h)\nroute: team-data-platform on-call\nalso: block downstream jobs from running when status is warn or critical",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned check fired only after 64 minutes with no output and the declared check on lag fired late. An earlier warning would have caught the delay before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Tighten freshness check on raw.orders with early alert"
+         },
+         {
+          "artifact": "owner: team-data-platform\nquestion: why did batch b0030 arrive about 227 minutes after batch start when all other recent batches arrived at 0 minutes lag?\nactions: pull producer delivery timestamps and load_orders logs for b0030; confirm whether the producer delivered late or load_orders was slow; report the root cause and whether the producer needs a delivery SLA change.\nnote: upstream_outage and schema change are ruled out by the evidence (582 rows, normal range); the open item is the cause of the delay itself.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The diagnosis is only 60% confident on upstream_delay. The delay's source (producer or loader) is not yet established, so this must be checked before the case is closed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Investigate why load_orders for b0030 finished 3.8h late"
+         }
+        ],
+        "summary": "Batch b0030 of raw.orders landed late (about 3.8h lag vs 2.0h SLA) after downstream jobs had already run at 07:15-07:22, so mart.daily_revenue, mart.customer_segments and staging.orders_enriched were built from an empty or incomplete input for that batch. Contain by flagging the affected batch in consumers, then have the owners rerun the three downstream jobs for b0030 once raw.orders is complete, and add a readiness gate and early freshness alert so jobs wait for the batch instead of running early."
+       },
+       "id": "toolu_01EPyBxGFsfALZbsGZ3DxGvN",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5178,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 2098,
+      "total_tokens": 7276
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01RFQjxqNgzzRLuEcC9pzGTu",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notify: channel=data-consumers-finance, marketing, data-platform\nmessage: |\n  Incident inc:b0030:raw.orders (sev1). Batch b0030 of raw.orders landed late (~227 min lag) at 10:53.\n  mart.daily_revenue, mart.customer_segments and staging.orders_enriched were computed for b0030 at 07:15-07:22 before the input existed.\n  Treat b0030 figures as unreliable until the reruns are confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from using zero-row or stale b0030 figures while the correction is in progress. No rows are changed, so this is safe and reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "owner: team-data-platform\nsteps:\n  1. Confirm raw.orders batch b0030 has 582 rows loaded at 10:53 and is complete (no partial load).\n  2. Rerun build_orders_enriched v1.0.0 for batch b0030 to refresh staging.orders_enriched.\n  3. Rerun build_customer_segments v1.0.0 for batch b0030 after step 2 to refresh mart.customer_segments.\n  4. Rerun build_daily_revenue v1.1.0 for batch b0030 after step 2 to refresh mart.daily_revenue. Confirm with team-finance-analytics that v1.1.0 output for b0030 matches expected revenue.\n  5. Post row counts per dataset for b0030 back to the incident.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The three downstream datasets ran before their input existed. The fix is to recompute them on the complete batch. Reruns go through the job runner, not ad-hoc SQL on data that is still changing.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Confirm raw.orders b0030 is complete and rerun downstream jobs for b0030"
+         },
+         {
+          "artifact": "catalog check: post_rerun_row_count_b0030\ndatasets: [staging.orders_enriched, mart.customer_segments, mart.daily_revenue]\nfilter: batch_id = 'b0030'\nassert: row_count > 0 and row_count matches count of raw.orders where batch_id = 'b0030' for staging.orders_enriched (582 expected)\nseverity: sev1\non_fail: keep incident open and page team-data-platform",
+          "kind": "check",
+          "phase": "correction",
+          "rationale": "Confirms that the reruns actually replaced the empty b0030 output, not just that the jobs completed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Verify b0030 row counts in the three downstream datasets after rerun"
+         },
+         {
+          "artifact": "job: build_orders_enriched, build_customer_segments, build_daily_revenue\nschedule_dependency:\n  upstream: raw.orders\n  wait_for: batch_complete(batch_id) with loaded_at set by load_orders\n  timeout: 4h\n  on_timeout: do not run; raise alert freshness_gate_timeout to team-data-platform\nbehaviour_when_input_empty: fail the job instead of writing zero rows\nrationale: the jobs currently start on a time schedule (07:15) and run before load_orders completes (10:53), producing zero-row output that completes successfully.",
+          "kind": "config",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Gate downstream jobs on raw.orders batch readiness"
+         },
+         {
+          "artifact": "catalog check: raw_orders_freshness\ndataset: raw.orders\nmetric: arrival_lag_minutes per batch_id\nwarn: lag > 60 min or no batch 60 min after batch start\ncritical: lag > 120 min (declared SLA 2.0h)\nroute: team-data-platform on-call\nalso: block downstream jobs from running when status is warn or critical",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned check fired only after 64 minutes with no output and the declared check on lag fired late. An earlier warning would have caught the delay before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Tighten freshness check on raw.orders with early alert"
+         },
+         {
+          "artifact": "owner: team-data-platform\nquestion: why did batch b0030 arrive about 227 minutes after batch start when all other recent batches arrived at 0 minutes lag?\nactions: pull producer delivery timestamps and load_orders logs for b0030; confirm whether the producer delivered late or load_orders was slow; report the root cause and whether the producer needs a delivery SLA change.\nnote: upstream_outage and schema change are ruled out by the evidence (582 rows, normal range); the open item is the cause of the delay itself.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The diagnosis is only 60% confident on upstream_delay. The delay's source (producer or loader) is not yet established, so this must be checked before the case is closed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Investigate why load_orders for b0030 finished 3.8h late"
+         }
+        ],
+        "summary": "Batch b0030 of raw.orders landed late (about 3.8h lag vs 2.0h SLA) after downstream jobs had already run at 07:15-07:22, so mart.daily_revenue, mart.customer_segments and staging.orders_enriched were built from an empty or incomplete input for that batch. Contain by flagging the affected batch in consumers, have the owners rerun the three downstream jobs for b0030 once raw.orders is complete, and add a readiness gate and early freshness alert so jobs wait for the batch instead of running early."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27915-63c4-76cd-a5d7-0ac221f35871-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HzxKndrMyvXpk8whHV",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 7428,
+       "output_tokens": 2097,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notify: channel=data-consumers-finance, marketing, data-platform\nmessage: |\n  Incident inc:b0030:raw.orders (sev1). Batch b0030 of raw.orders landed late (~227 min lag) at 10:53.\n  mart.daily_revenue, mart.customer_segments and staging.orders_enriched were computed for b0030 at 07:15-07:22 before the input existed.\n  Treat b0030 figures as unreliable until the reruns are confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from using zero-row or stale b0030 figures while the correction is in progress. No rows are changed, so this is safe and reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as incomplete in downstream consumers"
+         },
+         {
+          "artifact": "owner: team-data-platform\nsteps:\n  1. Confirm raw.orders batch b0030 has 582 rows loaded at 10:53 and is complete (no partial load).\n  2. Rerun build_orders_enriched v1.0.0 for batch b0030 to refresh staging.orders_enriched.\n  3. Rerun build_customer_segments v1.0.0 for batch b0030 after step 2 to refresh mart.customer_segments.\n  4. Rerun build_daily_revenue v1.1.0 for batch b0030 after step 2 to refresh mart.daily_revenue. Confirm with team-finance-analytics that v1.1.0 output for b0030 matches expected revenue.\n  5. Post row counts per dataset for b0030 back to the incident.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The three downstream datasets ran before their input existed. The fix is to recompute them on the complete batch. Reruns go through the job runner, not ad-hoc SQL on data that is still changing.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Confirm raw.orders b0030 is complete and rerun downstream jobs for b0030"
+         },
+         {
+          "artifact": "catalog check: post_rerun_row_count_b0030\ndatasets: [staging.orders_enriched, mart.customer_segments, mart.daily_revenue]\nfilter: batch_id = 'b0030'\nassert: row_count > 0 and row_count matches count of raw.orders where batch_id = 'b0030' for staging.orders_enriched (582 expected)\nseverity: sev1\non_fail: keep incident open and page team-data-platform",
+          "kind": "check",
+          "phase": "correction",
+          "rationale": "Confirms that the reruns actually replaced the empty b0030 output, not just that the jobs completed.",
+          "reversible": true,
+          "risk": "low",
+          "title": "Verify b0030 row counts in the three downstream datasets after rerun"
+         },
+         {
+          "artifact": "job: build_orders_enriched, build_customer_segments, build_daily_revenue\nschedule_dependency:\n  upstream: raw.orders\n  wait_for: batch_complete(batch_id) with loaded_at set by load_orders\n  timeout: 4h\n  on_timeout: do not run; raise alert freshness_gate_timeout to team-data-platform\nbehaviour_when_input_empty: fail the job instead of writing zero rows\nrationale: the jobs currently start on a time schedule (07:15) and run before load_orders completes (10:53), producing zero-row output that completes successfully.",
+          "kind": "config",
+          "phase": "prevention",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Gate downstream jobs on raw.orders batch readiness"
+         },
+         {
+          "artifact": "catalog check: raw_orders_freshness\ndataset: raw.orders\nmetric: arrival_lag_minutes per batch_id\nwarn: lag > 60 min or no batch 60 min after batch start\ncritical: lag > 120 min (declared SLA 2.0h)\nroute: team-data-platform on-call\nalso: block downstream jobs from running when status is warn or critical",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The learned check fired only after 64 minutes with no output and the declared check on lag fired late. An earlier warning would have caught the delay before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Tighten freshness check on raw.orders with early alert"
+         },
+         {
+          "artifact": "owner: team-data-platform\nquestion: why did batch b0030 arrive about 227 minutes after batch start when all other recent batches arrived at 0 minutes lag?\nactions: pull producer delivery timestamps and load_orders logs for b0030; confirm whether the producer delivered late or load_orders was slow; report the root cause and whether the producer needs a delivery SLA change.\nnote: upstream_outage and schema change are ruled out by the evidence (582 rows, normal range); the open item is the cause of the delay itself.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The diagnosis is only 60% confident on upstream_delay. The delay's source (producer or loader) is not yet established, so this must be checked before the case is closed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Investigate why load_orders for b0030 finished 3.8h late"
+         }
+        ],
+        "summary": "Batch b0030 of raw.orders landed late (about 3.8h lag vs 2.0h SLA) after downstream jobs had already run at 07:15-07:22, so mart.daily_revenue, mart.customer_segments and staging.orders_enriched were built from an empty or incomplete input for that batch. Contain by flagging the affected batch in consumers, have the owners rerun the three downstream jobs for b0030 once raw.orders is complete, and add a readiness gate and early freshness alert so jobs wait for the batch instead of running early."
+       },
+       "id": "toolu_01RFQjxqNgzzRLuEcC9pzGTu",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 7428,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 2097,
+      "total_tokens": 9525
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

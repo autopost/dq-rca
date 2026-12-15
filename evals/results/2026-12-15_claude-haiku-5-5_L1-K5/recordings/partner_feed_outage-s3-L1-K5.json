@@ -1,0 +1,971 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0032:raw.orders": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01KBT6UmXdHFJbzRR4asF9Ca",
+       "input": {
+        "dataset": "raw.orders"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_013NS1qxZDzJZ46KEdjkhdxV",
+       "input": {
+        "batches": 3,
+        "column": "country",
+        "dataset": "raw.orders"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-ade0-701e-918d-9c6156172399-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JMgaLJaqZe6hm6iVdK",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4070,
+       "output_tokens": 144,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01KBT6UmXdHFJbzRR4asF9Ca",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "batches": 3,
+        "column": "country",
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_013NS1qxZDzJZ46KEdjkhdxV",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4070,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 144,
+      "total_tokens": 4214
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01JtAJcgJdKd4KrKAiiYr9az",
+       "input": {
+        "run_id": "de74dcde-ba0c-4146-b1e7-cebe99a1d81a"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01V1xQypwb6gCFXCWrW67Kgc",
+       "input": {
+        "run_id": "c285eded-a886-4a7a-9407-9c51d902f745"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-b23a-72f9-8841-f40a73fb6501-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JMkyk5Kw8HRqFEL6Yw",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4518,
+       "output_tokens": 138,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "de74dcde-ba0c-4146-b1e7-cebe99a1d81a"
+       },
+       "id": "toolu_01JtAJcgJdKd4KrKAiiYr9az",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "c285eded-a886-4a7a-9407-9c51d902f745"
+       },
+       "id": "toolu_01V1xQypwb6gCFXCWrW67Kgc",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4518,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 138,
+      "total_tokens": 4656
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01DGavGfyoXbTf8krMZEfZ4V",
+       "input": {
+        "run_a": "de74dcde-ba0c-4146-b1e7-cebe99a1d81a",
+        "run_b": "de74dcde-ba0c-4146-b1e7-cebe99a1d81a"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-b655-725a-957e-1a7ce28ad6e3-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JMqTsMy4MbRvfrvVGx",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4865,
+       "output_tokens": 119,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_a": "de74dcde-ba0c-4146-b1e7-cebe99a1d81a",
+        "run_b": "de74dcde-ba0c-4146-b1e7-cebe99a1d81a"
+       },
+       "id": "toolu_01DGavGfyoXbTf8krMZEfZ4V",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4865,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 119,
+      "total_tokens": 4984
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_012KCCq1BV9biwiaqbgQzQPP",
+       "input": {
+        "hypotheses": "[{\"cause\":\"upstream_outage\",\"statement\":\"A partial outage at the producer src.orders_service: batch b0032 is missing the orders from specific countries (FR and ES dropped to 0%, and the total fell to 437 rows versus a ~600 baseline). The loss is concentrated in those countries, so this is a partial, not total, outage. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch.\",\"confidence\":0.55,\"supporting_evidence\":[\"finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)\",\"finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18\",\"profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the country mix is otherwise stable\",\"profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658\",\"finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream\",\"lineage:raw.orders: fed by src.orders_service only\",\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a: load_orders v1.0.0 completed normally for b0032\"],\"ruled_out\":[{\"alternative\":\"transformation_bug in load_orders (v1.0.0) or the downstream jobs\",\"reason\":\"The load_orders run completed, and the schema diff between its input and output shows no change. The jobs ran successfully at normal times, and the loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES, and there is no evidence of a deploy change in the run records.\",\"evidence\":[\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a\",\"schema_diff:de74dcde..de74dcde: no change\"]},{\"cause\":\"upstream_schema_change\",\"statement\":\"A producer schema change would show as a rename, drop, or type change, and the schema diff for load_orders shows no change. Schema change does not explain a lost row count or missing country values.\",\"confidence\":0.0,\"ruled_out\":[],\"supporting_evidence\":[],\"evidence\":[]},{\"cause\":\"upstream_delay\",\"statement\":\"Delay is not supported: lag_min is 0 for every batch in the history, and the row count is low rather than late.\",\"confidence\":0.0,\"supporting_evidence\":[],\"ruled_out\":[]}]",
+        "open_questions": "[\"Does src.orders_service have a record of an outage, backfill, or export failure for FR and ES orders on 2026-03-03 (batch b0032)?\",\"Is the reduced volume a true loss, or are FR and ES orders deferred to a later batch? Check whether b0033 (658 rows, FR/ES not shown) includes a backfill.\",\"Was there a change in the producer's country filter or region routing? That is not visible at integration level L1 (no change events).\",\"Can the producer be profiled for batch b0032? It is currently not profiled, so the cause cannot be placed upstream of raw.orders.\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-ba4b-73a8-8e64-a1916eb7a641-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JMuopDoC917DyFq5ZF",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4154,
+       "output_tokens": 1144,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": "[{\"cause\":\"upstream_outage\",\"statement\":\"A partial outage at the producer src.orders_service: batch b0032 is missing the orders from specific countries (FR and ES dropped to 0%, and the total fell to 437 rows versus a ~600 baseline). The loss is concentrated in those countries, so this is a partial, not total, outage. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch.\",\"confidence\":0.55,\"supporting_evidence\":[\"finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)\",\"finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18\",\"profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the country mix is otherwise stable\",\"profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658\",\"finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream\",\"lineage:raw.orders: fed by src.orders_service only\",\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a: load_orders v1.0.0 completed normally for b0032\"],\"ruled_out\":[{\"alternative\":\"transformation_bug in load_orders (v1.0.0) or the downstream jobs\",\"reason\":\"The load_orders run completed, and the schema diff between its input and output shows no change. The jobs ran successfully at normal times, and the loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES, and there is no evidence of a deploy change in the run records.\",\"evidence\":[\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a\",\"schema_diff:de74dcde..de74dcde: no change\"]},{\"cause\":\"upstream_schema_change\",\"statement\":\"A producer schema change would show as a rename, drop, or type change, and the schema diff for load_orders shows no change. Schema change does not explain a lost row count or missing country values.\",\"confidence\":0.0,\"ruled_out\":[],\"supporting_evidence\":[],\"evidence\":[]},{\"cause\":\"upstream_delay\",\"statement\":\"Delay is not supported: lag_min is 0 for every batch in the history, and the row count is low rather than late.\",\"confidence\":0.0,\"supporting_evidence\":[],\"ruled_out\":[]}]",
+        "open_questions": "[\"Does src.orders_service have a record of an outage, backfill, or export failure for FR and ES orders on 2026-03-03 (batch b0032)?\",\"Is the reduced volume a true loss, or are FR and ES orders deferred to a later batch? Check whether b0033 (658 rows, FR/ES not shown) includes a backfill.\",\"Was there a change in the producer's country filter or region routing? That is not visible at integration level L1 (no change events).\",\"Can the producer be profiled for batch b0032? It is currently not profiled, so the cause cannot be placed upstream of raw.orders.\"]}]"
+       },
+       "id": "toolu_012KCCq1BV9biwiaqbgQzQPP",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4154,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1144,
+      "total_tokens": 5298
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01KaweAeenwTS6jVwS4im9BK",
+       "input": {
+        "hypotheses": "[{\"cause\":\"upstream_outage\",\"statement\":\"A partial outage at the producer src.orders_service: batch b0032 is missing orders from specific countries (FR and ES fell to 0%, and total rows fell to 437 against a baseline of about 600). The loss is concentrated in those countries, so this is a partial rather than total outage. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch.\",\"confidence\":0.55,\"supporting_evidence\":[\"finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)\",\"finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18\",\"profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the other country shares are stable\",\"profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658\",\"finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream\",\"lineage:raw.orders: fed by src.orders_service only\",\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a: load_orders v1.0.0 completed normally for b0032\"],\"ruled_out\":[{\"alternative\":\"transformation_bug in load_orders (v1.0.0) or the downstream jobs\",\"reason\":\"The load_orders run completed, and the schema diff between its input and output shows no change. The loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES specifically, and there is no evidence of a deploy change in the run records.\",\"evidence\":[\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a\",\"schema_diff:de74dcde..de74dcde: no change\"]},{\"reason\":\"Schema change is not supported: the schema diff for load_orders shows no change, and a rename, drop or type change would not explain lost rows or missing country values.\",\"alternative\":\"upstream_schema_change\",\"evidence\":[\"schema_diff:de74dcde..de74dcde: no change\"]},{\"reason\":\"Delay is not supported: lag_min is 0 for every batch in the history, and the row count is low rather than late.\",\"alternative\":\"upstream_delay\",\"evidence\":[\"profile_history:raw.orders:rows: lag_min=0 for all batches\"]}]}],\"open_questions\":[\"Does src.orders_service have a record of an outage, backfill, or export failure for FR and ES orders on 2026-03-03 (batch b0032)?\",\"Is the reduced volume a true loss, or are FR and ES orders deferred to a later batch? Check whether b0033 (658 rows, FR/ES not shown) includes a backfill.\",\"Was there a change in the producer's country filter or region routing? That is not visible at integration level L1 (no change events).\",\"Can the producer be profiled for batch b0032? It is currently not profiled, so the cause cannot be placed upstream of raw.orders.\"]}"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-d03a-744a-a9fd-a82dc79bc906-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JNKowuebok79VxkR1C",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5485,
+       "output_tokens": 1100,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": "[{\"cause\":\"upstream_outage\",\"statement\":\"A partial outage at the producer src.orders_service: batch b0032 is missing orders from specific countries (FR and ES fell to 0%, and total rows fell to 437 against a baseline of about 600). The loss is concentrated in those countries, so this is a partial rather than total outage. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch.\",\"confidence\":0.55,\"supporting_evidence\":[\"finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)\",\"finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18\",\"profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the other country shares are stable\",\"profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658\",\"finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream\",\"lineage:raw.orders: fed by src.orders_service only\",\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a: load_orders v1.0.0 completed normally for b0032\"],\"ruled_out\":[{\"alternative\":\"transformation_bug in load_orders (v1.0.0) or the downstream jobs\",\"reason\":\"The load_orders run completed, and the schema diff between its input and output shows no change. The loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES specifically, and there is no evidence of a deploy change in the run records.\",\"evidence\":[\"run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a\",\"schema_diff:de74dcde..de74dcde: no change\"]},{\"reason\":\"Schema change is not supported: the schema diff for load_orders shows no change, and a rename, drop or type change would not explain lost rows or missing country values.\",\"alternative\":\"upstream_schema_change\",\"evidence\":[\"schema_diff:de74dcde..de74dcde: no change\"]},{\"reason\":\"Delay is not supported: lag_min is 0 for every batch in the history, and the row count is low rather than late.\",\"alternative\":\"upstream_delay\",\"evidence\":[\"profile_history:raw.orders:rows: lag_min=0 for all batches\"]}]}],\"open_questions\":[\"Does src.orders_service have a record of an outage, backfill, or export failure for FR and ES orders on 2026-03-03 (batch b0032)?\",\"Is the reduced volume a true loss, or are FR and ES orders deferred to a later batch? Check whether b0033 (658 rows, FR/ES not shown) includes a backfill.\",\"Was there a change in the producer's country filter or region routing? That is not visible at integration level L1 (no change events).\",\"Can the producer be profiled for batch b0032? It is currently not profiled, so the cause cannot be placed upstream of raw.orders.\"]}"
+       },
+       "id": "toolu_01KaweAeenwTS6jVwS4im9BK",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5485,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1100,
+      "total_tokens": 6585
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01XohuBP5EaxiJifHoyc9Vr4",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders (v1.0.0) or the downstream jobs",
+            "evidence": [
+             "run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a",
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "The load_orders run completed, and the schema diff between its input and output shows no change. The loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES specifically, and there is no evidence of a deploy change in the run records."
+           },
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "Schema change is not supported: the schema diff for load_orders shows no change, and a rename, drop or type change would not explain lost rows or missing country values."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows: lag_min=0 for all batches"
+            ],
+            "reason": "Delay is not supported: lag_min is 0 for every batch in the history, and the row count is low rather than late."
+           }
+          ],
+          "statement": "A partial outage at the producer src.orders_service: batch b0032 is missing orders from specific countries (FR and ES fell to 0%, and total rows fell to 437 against a baseline of about 600). The loss is concentrated in those countries, so this is a partial rather than total outage. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)",
+           "finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18",
+           "profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the other country shares are stable",
+           "profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658",
+           "finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream",
+           "lineage:raw.orders: fed by src.orders_service only",
+           "run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a: load_orders v1.0.0 completed normally for b0032"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Does src.orders_service have a record of an outage, backfill, or export failure for FR and ES orders on 2026-03-03 (batch b0032)?",
+         "Is the reduced volume a true loss, or are FR and ES orders deferred to a later batch? Check whether b0033 (658 rows, FR/ES not shown) includes a backfill.",
+         "Was there a change in the producer's country filter or region routing? That is not visible at integration level L1 (no change events).",
+         "Can the producer be profiled for batch b0032? It is currently not profiled, so the cause cannot be placed upstream of raw.orders."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-dfa3-75af-b3db-588503a9a163-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JNcghQPz5gchomMapm",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 6772,
+       "output_tokens": 1116,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders (v1.0.0) or the downstream jobs",
+            "evidence": [
+             "run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a",
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "The load_orders run completed, and the schema diff between its input and output shows no change. The loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES specifically, and there is no evidence of a deploy change in the run records."
+           },
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "Schema change is not supported: the schema diff for load_orders shows no change, and a rename, drop or type change would not explain lost rows or missing country values."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows: lag_min=0 for all batches"
+            ],
+            "reason": "Delay is not supported: lag_min is 0 for every batch in the history, and the row count is low rather than late."
+           }
+          ],
+          "statement": "A partial outage at the producer src.orders_service: batch b0032 is missing orders from specific countries (FR and ES fell to 0%, and total rows fell to 437 against a baseline of about 600). The loss is concentrated in those countries, so this is a partial rather than total outage. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)",
+           "finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18",
+           "profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the other country shares are stable",
+           "profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658",
+           "finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream",
+           "lineage:raw.orders: fed by src.orders_service only",
+           "run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a: load_orders v1.0.0 completed normally for b0032"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Does src.orders_service have a record of an outage, backfill, or export failure for FR and ES orders on 2026-03-03 (batch b0032)?",
+         "Is the reduced volume a true loss, or are FR and ES orders deferred to a later batch? Check whether b0033 (658 rows, FR/ES not shown) includes a backfill.",
+         "Was there a change in the producer's country filter or region routing? That is not visible at integration level L1 (no change events).",
+         "Can the producer be profiled for batch b0032? It is currently not profiled, so the cause cannot be placed upstream of raw.orders."
+        ]
+       },
+       "id": "toolu_01XohuBP5EaxiJifHoyc9Vr4",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 6772,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1116,
+      "total_tokens": 7888
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_015eJNPoFh51fRbh4wHQqEcj",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders (v1.0.0) or the downstream jobs",
+            "evidence": [
+             "run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a",
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "The load_orders run completed, and its schema diff shows no change. The loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES specifically, and there is no deploy evidence in the run records."
+           },
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "The schema diff shows no change, and a rename, drop or type change would not explain lost rows or missing country values."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows: lag_min=0 for all batches"
+            ],
+            "reason": "lag_min is 0 for every batch, and the row count is low rather than late."
+           }
+          ],
+          "statement": "Most likely a partial outage at the producer src.orders_service for batch b0032: FR and ES orders are absent and total volume fell to 437 rows against a baseline of about 600. The loss is concentrated in specific countries, so it is partial rather than total. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch. A human reviewer reports no further information is available, so the producer-side cause remains unconfirmed.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)",
+           "finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18",
+           "profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the other country shares are stable",
+           "profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658",
+           "finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream",
+           "lineage:raw.orders: fed by src.orders_service only",
+           "human:1: no additional information is available"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service have an outage, failed export, or country filter change for FR and ES orders on 2026-03-03 (batch b0032)? Unanswered, so the producer cause is unconfirmed.",
+         "Is the missing volume a true loss, or deferred to a later batch? Checking whether b0033 contains a backfill of FR and ES would help. Unanswered so far.",
+         "Can the producer be profiled for batch b0032? It is not profiled, so the cause cannot be placed upstream of raw.orders."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-ee29-7797-a27b-5c773f26adf0-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JNtbQt5KBoSAJHp61x",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 7996,
+       "output_tokens": 1059,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders (v1.0.0) or the downstream jobs",
+            "evidence": [
+             "run:de74dcde-ba0c-4146-b1e7-cebe99a1d81a",
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "The load_orders run completed, and its schema diff shows no change. The loss is already present in raw.orders, which is upstream of every job except the producer. A bug would need to filter FR and ES specifically, and there is no deploy evidence in the run records."
+           },
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "schema_diff:de74dcde..de74dcde: no change"
+            ],
+            "reason": "The schema diff shows no change, and a rename, drop or type change would not explain lost rows or missing country values."
+           },
+           {
+            "alternative": "upstream_delay",
+            "evidence": [
+             "profile_history:raw.orders:rows: lag_min=0 for all batches"
+            ],
+            "reason": "lag_min is 0 for every batch, and the row count is low rather than late."
+           }
+          ],
+          "statement": "Most likely a partial outage at the producer src.orders_service for batch b0032: FR and ES orders are absent and total volume fell to 437 rows against a baseline of about 600. The loss is concentrated in specific countries, so it is partial rather than total. Raw.orders, staging.orders_enriched and mart.daily_revenue are all short in the same batch. A human reviewer reports no further information is available, so the producer-side cause remains unconfirmed.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0032/volume/_/learned/row_count: raw.orders row_count 437 vs baseline 602.5 (z=-5.1)",
+           "finding:raw.orders/b0032/distribution/country/learned: FR 10%->0%, ES 7%->0%, total variation 0.18",
+           "profile_history:raw.orders:country: b0032 shows FR and ES absent while the other batches consistently show them, and the other country shares are stable",
+           "profile_history:raw.orders:rows: b0032 is the only low batch (437) in the window; neighbours are 572 and 658",
+           "finding:mart.daily_revenue/b0032/volume/_/learned/row_count: mart row_count 6 vs median 8, so the loss propagates downstream",
+           "lineage:raw.orders: fed by src.orders_service only",
+           "human:1: no additional information is available"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service have an outage, failed export, or country filter change for FR and ES orders on 2026-03-03 (batch b0032)? Unanswered, so the producer cause is unconfirmed.",
+         "Is the missing volume a true loss, or deferred to a later batch? Checking whether b0033 contains a backfill of FR and ES would help. Unanswered so far.",
+         "Can the producer be profiled for batch b0032? It is not profiled, so the cause cannot be placed upstream of raw.orders."
+        ]
+       },
+       "id": "toolu_015eJNPoFh51fRbh4wHQqEcj",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 7996,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1059,
+      "total_tokens": 9055
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01CdM3hPfcabxpqjCThnNBnL",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notify: channel=#data-incidents, consumers=[mart.daily_revenue (team-finance-analytics), mart.customer_segments (team-marketing-analytics), staging.orders_enriched (team-data-platform)]\nmessage: \"raw.orders batch b0032 is partial (437 rows vs ~600 baseline; FR and ES missing). Do not rely on b0032-derived figures until the producer confirms completeness.\"",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops tier-1 finance and marketing consumers from silently using short revenue and segment numbers while the cause is open. Non-destructive and easy to reverse.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": null,
+          "title": "Flag batch b0032 as incomplete on all downstream consumers"
+         },
+         {
+          "artifact": "Owner: producer team for src.orders_service (route via team-data-platform). Requested actions: (1) check export and job logs for 2026-03-03 batch b0032 for failures or partial exports affecting FR and ES; (2) check for any change to the country filter or region routing in the last 48h; (3) state whether FR/ES orders were deferred into b0033 (658 rows, FR/ES not visible there) or are lost; (4) if lost, re-export b0032 for FR and ES and confirm the row count; (5) run a profile on b0032 so the cause can be placed upstream of raw.orders.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The diagnosis points to the producer (confidence 50%), and only the producer can confirm the cause and provide the missing rows. The platform cannot fix this alone.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.orders_service",
+          "title": "Escalate to src.orders_service owners to confirm b0032 completeness"
+         },
+         {
+          "artifact": "Once the producer delivers the corrected b0032 extract (FR and ES rows included): (1) reload raw.orders for batch_id b0032 via load_orders from the corrected extract, replacing the partial load; (2) rerun staging.orders_enriched for b0032; (3) rerun mart.daily_revenue and mart.customer_segments for b0032; (4) verify raw.orders b0032 row count is back near the ~600 baseline and that FR and ES shares are non-zero (FR ~10%, ES ~7%). Do not delete or update rows by hand before the corrected extract exists.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Recomputation from a complete source is the only correct fix. Hand-editing short tables would hide the gap, and the missing rows cannot be reconstructed from the platform side.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Re-ingest b0032 once the producer re-exports, then rerun the dependent jobs"
+         },
+         {
+          "artifact": "checks:\n  - name: raw_orders_country_coverage\n    dataset: raw.orders\n    type: distribution\n    column: country\n    expected_categories_from: baseline_last_30_batches\n    rule: fail if any country with >=5% share in baseline has 0 rows in the batch, or total variation vs baseline > 0.10\n    severity: sev1\n    scope: batch_id",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The current checks caught the volume drop but not that specific countries vanished. A per-country coverage rule would catch this kind of partial loss at load time.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add a per-country coverage check on raw.orders"
+         },
+         {
+          "artifact": "alert: name=raw_orders_volume_drop, dataset=raw.orders, condition=row_count z-score < -3 vs 30-batch baseline, route=#data-incidents and team-data-platform on-call, block_downstream=true",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Earlier detection, plus blocking downstream jobs, would have stopped the short batch reaching mart.daily_revenue (6 rows vs baseline 8).",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Alert on volume drops before downstream consumption"
+         }
+        ],
+        "summary": "Batch b0032 is short by roughly 165 rows, with FR and ES missing, and the loss propagated to staging.orders_enriched, mart.daily_revenue and mart.customer_segments. The producer-side cause is unconfirmed, so the plan contains the damage, escalates to src.orders_service to confirm whether FR/ES orders were lost or deferred, and adds early detection; no data is rewritten until the producer answers."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-fe15-70a1-bd50-24b882e92e0d-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JPBygHbhEF3L6iyGa8",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3239,
+       "output_tokens": 1601,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notify: channel=#data-incidents, consumers=[mart.daily_revenue (team-finance-analytics), mart.customer_segments (team-marketing-analytics), staging.orders_enriched (team-data-platform)]\nmessage: \"raw.orders batch b0032 is partial (437 rows vs ~600 baseline; FR and ES missing). Do not rely on b0032-derived figures until the producer confirms completeness.\"",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops tier-1 finance and marketing consumers from silently using short revenue and segment numbers while the cause is open. Non-destructive and easy to reverse.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": null,
+          "title": "Flag batch b0032 as incomplete on all downstream consumers"
+         },
+         {
+          "artifact": "Owner: producer team for src.orders_service (route via team-data-platform). Requested actions: (1) check export and job logs for 2026-03-03 batch b0032 for failures or partial exports affecting FR and ES; (2) check for any change to the country filter or region routing in the last 48h; (3) state whether FR/ES orders were deferred into b0033 (658 rows, FR/ES not visible there) or are lost; (4) if lost, re-export b0032 for FR and ES and confirm the row count; (5) run a profile on b0032 so the cause can be placed upstream of raw.orders.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The diagnosis points to the producer (confidence 50%), and only the producer can confirm the cause and provide the missing rows. The platform cannot fix this alone.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "src.orders_service",
+          "title": "Escalate to src.orders_service owners to confirm b0032 completeness"
+         },
+         {
+          "artifact": "Once the producer delivers the corrected b0032 extract (FR and ES rows included): (1) reload raw.orders for batch_id b0032 via load_orders from the corrected extract, replacing the partial load; (2) rerun staging.orders_enriched for b0032; (3) rerun mart.daily_revenue and mart.customer_segments for b0032; (4) verify raw.orders b0032 row count is back near the ~600 baseline and that FR and ES shares are non-zero (FR ~10%, ES ~7%). Do not delete or update rows by hand before the corrected extract exists.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Recomputation from a complete source is the only correct fix. Hand-editing short tables would hide the gap, and the missing rows cannot be reconstructed from the platform side.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Re-ingest b0032 once the producer re-exports, then rerun the dependent jobs"
+         },
+         {
+          "artifact": "checks:\n  - name: raw_orders_country_coverage\n    dataset: raw.orders\n    type: distribution\n    column: country\n    expected_categories_from: baseline_last_30_batches\n    rule: fail if any country with >=5% share in baseline has 0 rows in the batch, or total variation vs baseline > 0.10\n    severity: sev1\n    scope: batch_id",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The current checks caught the volume drop but not that specific countries vanished. A per-country coverage rule would catch this kind of partial loss at load time.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add a per-country coverage check on raw.orders"
+         },
+         {
+          "artifact": "alert: name=raw_orders_volume_drop, dataset=raw.orders, condition=row_count z-score < -3 vs 30-batch baseline, route=#data-incidents and team-data-platform on-call, block_downstream=true",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Earlier detection, plus blocking downstream jobs, would have stopped the short batch reaching mart.daily_revenue (6 rows vs baseline 8).",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Alert on volume drops before downstream consumption"
+         }
+        ],
+        "summary": "Batch b0032 is short by roughly 165 rows, with FR and ES missing, and the loss propagated to staging.orders_enriched, mart.daily_revenue and mart.customer_segments. The producer-side cause is unconfirmed, so the plan contains the damage, escalates to src.orders_service to confirm whether FR/ES orders were lost or deferred, and adds early detection; no data is rewritten until the producer answers."
+       },
+       "id": "toolu_01CdM3hPfcabxpqjCThnNBnL",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3239,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1601,
+      "total_tokens": 4840
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

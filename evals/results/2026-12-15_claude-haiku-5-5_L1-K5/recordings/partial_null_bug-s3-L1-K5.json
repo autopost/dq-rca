@@ -1,0 +1,1064 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0033:staging.orders_enriched": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01PbbiAtzNUkMke14zqPYcaC",
+       "input": {
+        "run_id": "a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_012FPPJstMk6gNuGrN22x4P3",
+       "input": {
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-3b7e-724a-b890-13b0cfd68380-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JEhNWcBXQYob9k5Due",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3551,
+       "output_tokens": 121,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "id": "toolu_01PbbiAtzNUkMke14zqPYcaC",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_012FPPJstMk6gNuGrN22x4P3",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3551,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 121,
+      "total_tokens": 3672
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_018hdB6ZNSTnrqEz2sKLpbBo",
+       "input": {
+        "run_a": "run:a6898187-106d-4705-a556-788fc0fb605f",
+        "run_b": "run:a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_018VncXVEWSdvPaENP6zP82B",
+       "input": {
+        "columns": [
+         "payment_status"
+        ],
+        "dataset": "staging.orders_enriched",
+        "limit": 5
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-3fda-774d-ad47-d829f5c83aad-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JEmXHw3BZakw5Fksfw",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3915,
+       "output_tokens": 217,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_a": "run:a6898187-106d-4705-a556-788fc0fb605f",
+        "run_b": "run:a6898187-106d-4705-a556-788fc0fb605f"
+       },
+       "id": "toolu_018hdB6ZNSTnrqEz2sKLpbBo",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "columns": [
+         "payment_status"
+        ],
+        "dataset": "staging.orders_enriched",
+        "limit": 5
+       },
+       "id": "toolu_018VncXVEWSdvPaENP6zP82B",
+       "name": "sample_rows",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3915,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 217,
+      "total_tokens": 4132
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01FMGrL6fTdWb8oi6RecB1pj",
+       "input": {
+        "run_id": "8a1b6e72-9a3f-4e22-9cff-fba1ae7ce836"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01KuonWgEysTFgWRtTYmh3xW",
+       "input": {
+        "run_a": "run:a6898187-106d-4705-a556-788fc0fb605f",
+        "run_b": "run:4ab6d54e-f387-4829-bdab-ef2b927c67af"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-44e5-7493-936f-3eda11cdcea4-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JEs3RnGw8DKqvtMd7c",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4386,
+       "output_tokens": 192,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "8a1b6e72-9a3f-4e22-9cff-fba1ae7ce836"
+       },
+       "id": "toolu_01FMGrL6fTdWb8oi6RecB1pj",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "run:a6898187-106d-4705-a556-788fc0fb605f",
+        "run_b": "run:4ab6d54e-f387-4829-bdab-ef2b927c67af"
+       },
+       "id": "toolu_01KuonWgEysTFgWRtTYmh3xW",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4386,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 192,
+      "total_tokens": 4578
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01W5ubHqRpG4mCxwkopofPWW",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage or upstream_delay of raw.orders / raw.payments",
+            "evidence": [
+             "profile:staging.orders_enriched@b0033:upstream"
+            ],
+            "reason": "Upstream profile shows full row counts (658, 635) and no nulls in either raw input for b0033; lag_min is a constant 10 across all batches, so no delay signature."
+           },
+           {
+            "alternative": "upstream_schema_change in raw inputs",
+            "evidence": [
+             "schema_diff:a6898187..a6898187"
+            ],
+            "reason": "Schema comparison for build_orders_enriched b0033 shows no change in raw.orders, raw.payments, or output staging.orders_enriched."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Row count of 658 is within the normal range (536\u2013660) of prior batches; a duplicate load would inflate rows, and the anomaly is a null-rate shift, not a volume shift."
+           },
+           {
+            "alternative": "semantic_change in payment_status values",
+            "evidence": [
+             "sample:staging.orders_enriched@b0033"
+            ],
+            "reason": "Sampled non-null values are all 'captured', consistent with prior batches; the anomaly is nulls, not a new code set. The sample is small (5 rows), so this is only weak evidence."
+           }
+          ],
+          "statement": "A defect in job build_orders_enriched v1.1.0, deployed between batch b0032 and b0033, introduced the null spike in payment_status in staging.orders_enriched. Raw inputs (raw.orders, raw.payments) carry no nulls in b0033, so the nulls are created inside the transformation, not inherited from upstream.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/learned/null_rate: null_rate 0.1459 vs baseline median 0.02729 (z=+15.9)",
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared: 14.6% vs allowed 8.0%",
+           "profile_history:staging.orders_enriched:payment_status: b0026\u2013b0032 null rates 0.0217\u20130.0463; b0033 is 0.1459, the only outlier",
+           "run:a6898187-106d-4705-a556-788fc0fb605f: job build_orders_enriched v1.1.0 processed b0033; version changed from v1.0.0 (b0032) to v1.1.0",
+           "profile:staging.orders_enriched@b0033:upstream: raw.orders 658 rows no nulls; raw.payments 635 rows no nulls"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "Less likely: the v1.1.0 release changed how payment_status is mapped or derived, so more rows fall through to null without any schema change.",
+          "supporting_evidence": [
+           "Declared and learned checks both fire only on payment_status",
+           "Same-schema change in v1.1.0 is consistent with a logic change"
+          ]
+         }
+        ],
+        "open_questions": [
+         "What changed in the build_orders_enriched v1.1.0 code (diff against v1.0.0), specifically the payment_status derivation or join to raw.payments?",
+         "Do the null rows in b0033 correlate with a join key or payment-type subset that v1.1.0 mishandles?",
+         "Are raw.payments rows matched to orders in b0033 at the same rate as in b0032?",
+         "Is the downstream null spike in mart.customer_segments (v1.1.0) and mart.daily_revenue (v1.0.0, not changed) consistent with the origin? daily_revenue ran unchanged but its input is affected; this should be checked.",
+         "Was the v1.1.0 deploy time confirmed to precede the 10:15 b0033 run?"
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-4a93-75a0-8e4f-d7b251bf9d22-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JEyHijabecGRo7Rzn6",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3844,
+       "output_tokens": 1318,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage or upstream_delay of raw.orders / raw.payments",
+            "evidence": [
+             "profile:staging.orders_enriched@b0033:upstream"
+            ],
+            "reason": "Upstream profile shows full row counts (658, 635) and no nulls in either raw input for b0033; lag_min is a constant 10 across all batches, so no delay signature."
+           },
+           {
+            "alternative": "upstream_schema_change in raw inputs",
+            "evidence": [
+             "schema_diff:a6898187..a6898187"
+            ],
+            "reason": "Schema comparison for build_orders_enriched b0033 shows no change in raw.orders, raw.payments, or output staging.orders_enriched."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Row count of 658 is within the normal range (536\u2013660) of prior batches; a duplicate load would inflate rows, and the anomaly is a null-rate shift, not a volume shift."
+           },
+           {
+            "alternative": "semantic_change in payment_status values",
+            "evidence": [
+             "sample:staging.orders_enriched@b0033"
+            ],
+            "reason": "Sampled non-null values are all 'captured', consistent with prior batches; the anomaly is nulls, not a new code set. The sample is small (5 rows), so this is only weak evidence."
+           }
+          ],
+          "statement": "A defect in job build_orders_enriched v1.1.0, deployed between batch b0032 and b0033, introduced the null spike in payment_status in staging.orders_enriched. Raw inputs (raw.orders, raw.payments) carry no nulls in b0033, so the nulls are created inside the transformation, not inherited from upstream.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/learned/null_rate: null_rate 0.1459 vs baseline median 0.02729 (z=+15.9)",
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared: 14.6% vs allowed 8.0%",
+           "profile_history:staging.orders_enriched:payment_status: b0026\u2013b0032 null rates 0.0217\u20130.0463; b0033 is 0.1459, the only outlier",
+           "run:a6898187-106d-4705-a556-788fc0fb605f: job build_orders_enriched v1.1.0 processed b0033; version changed from v1.0.0 (b0032) to v1.1.0",
+           "profile:staging.orders_enriched@b0033:upstream: raw.orders 658 rows no nulls; raw.payments 635 rows no nulls"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "Less likely: the v1.1.0 release changed how payment_status is mapped or derived, so more rows fall through to null without any schema change.",
+          "supporting_evidence": [
+           "Declared and learned checks both fire only on payment_status",
+           "Same-schema change in v1.1.0 is consistent with a logic change"
+          ]
+         }
+        ],
+        "open_questions": [
+         "What changed in the build_orders_enriched v1.1.0 code (diff against v1.0.0), specifically the payment_status derivation or join to raw.payments?",
+         "Do the null rows in b0033 correlate with a join key or payment-type subset that v1.1.0 mishandles?",
+         "Are raw.payments rows matched to orders in b0033 at the same rate as in b0032?",
+         "Is the downstream null spike in mart.customer_segments (v1.1.0) and mart.daily_revenue (v1.0.0, not changed) consistent with the origin? daily_revenue ran unchanged but its input is affected; this should be checked.",
+         "Was the v1.1.0 deploy time confirmed to precede the 10:15 b0033 run?"
+        ]
+       },
+       "id": "toolu_01W5ubHqRpG4mCxwkopofPWW",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3844,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1318,
+      "total_tokens": 5162
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01JGkffkNZ1BrLWVZP2hnF3z",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage or upstream_delay of raw.orders / raw.payments",
+            "evidence": [
+             "profile:staging.orders_enriched@b0033:upstream",
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Upstream profile shows full row counts (658, 635) and no nulls in either raw input for b0033; lag_min is a constant 10 across all batches, so no delay signature."
+           },
+           {
+            "alternative": "upstream_schema_change in raw inputs",
+            "evidence": [
+             "schema_diff:a6898187..a6898187"
+            ],
+            "reason": "Schema comparison for build_orders_enriched b0033 shows no change in raw.orders, raw.payments, or output staging.orders_enriched."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Row count of 658 is within the normal range (536-660) of prior batches; a duplicate load would inflate rows, and the anomaly is a null-rate shift, not a volume shift."
+           },
+           {
+            "alternative": "semantic_change in payment_status values",
+            "evidence": [
+             "sample:staging.orders_enriched@b0033"
+            ],
+            "reason": "Sampled non-null values are all 'captured', consistent with prior batches; the anomaly is nulls, not a new code set. The sample is small (5 rows), so this is only weak evidence."
+           }
+          ],
+          "statement": "A defect in job build_orders_enriched v1.1.0, deployed between batch b0032 and b0033, introduced the null spike in payment_status in staging.orders_enriched. Raw inputs (raw.orders, raw.payments) carry no nulls in b0033, so the nulls are created inside the transformation, not inherited from upstream.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/learned/null_rate",
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared",
+           "profile_history:staging.orders_enriched:payment_status",
+           "run:a6898187-106d-4705-a556-788fc0fb605f",
+           "profile:staging.orders_enriched@b0033:upstream"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "Less likely: the v1.1.0 release changed how payment_status is mapped or derived, so more rows fall through to null without any schema change.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared",
+           "run:a6898187-106d-4705-a556-788fc0fb605f"
+          ]
+         }
+        ],
+        "open_questions": [
+         "What changed in the build_orders_enriched v1.1.0 code (diff against v1.0.0), specifically the payment_status derivation or join to raw.payments?",
+         "Do the null rows in b0033 correlate with a join key or payment-type subset that v1.1.0 mishandles?",
+         "Are raw.payments rows matched to orders in b0033 at the same rate as in b0032?",
+         "Downstream mart.daily_revenue ran unchanged (v1.0.0) on the same batch; check whether its null-sensitive outputs also shifted, to confirm the origin.",
+         "Was the v1.1.0 deploy confirmed to precede the 10:15 b0033 run?"
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-6034-734b-a8ef-551d56c3f364-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JFNy18ByuK8N3FqQCC",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5331,
+       "output_tokens": 1199,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_outage or upstream_delay of raw.orders / raw.payments",
+            "evidence": [
+             "profile:staging.orders_enriched@b0033:upstream",
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Upstream profile shows full row counts (658, 635) and no nulls in either raw input for b0033; lag_min is a constant 10 across all batches, so no delay signature."
+           },
+           {
+            "alternative": "upstream_schema_change in raw inputs",
+            "evidence": [
+             "schema_diff:a6898187..a6898187"
+            ],
+            "reason": "Schema comparison for build_orders_enriched b0033 shows no change in raw.orders, raw.payments, or output staging.orders_enriched."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:staging.orders_enriched:payment_status"
+            ],
+            "reason": "Row count of 658 is within the normal range (536-660) of prior batches; a duplicate load would inflate rows, and the anomaly is a null-rate shift, not a volume shift."
+           },
+           {
+            "alternative": "semantic_change in payment_status values",
+            "evidence": [
+             "sample:staging.orders_enriched@b0033"
+            ],
+            "reason": "Sampled non-null values are all 'captured', consistent with prior batches; the anomaly is nulls, not a new code set. The sample is small (5 rows), so this is only weak evidence."
+           }
+          ],
+          "statement": "A defect in job build_orders_enriched v1.1.0, deployed between batch b0032 and b0033, introduced the null spike in payment_status in staging.orders_enriched. Raw inputs (raw.orders, raw.payments) carry no nulls in b0033, so the nulls are created inside the transformation, not inherited from upstream.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/learned/null_rate",
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared",
+           "profile_history:staging.orders_enriched:payment_status",
+           "run:a6898187-106d-4705-a556-788fc0fb605f",
+           "profile:staging.orders_enriched@b0033:upstream"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "Less likely: the v1.1.0 release changed how payment_status is mapped or derived, so more rows fall through to null without any schema change.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0033/null_rate/payment_status/declared",
+           "run:a6898187-106d-4705-a556-788fc0fb605f"
+          ]
+         }
+        ],
+        "open_questions": [
+         "What changed in the build_orders_enriched v1.1.0 code (diff against v1.0.0), specifically the payment_status derivation or join to raw.payments?",
+         "Do the null rows in b0033 correlate with a join key or payment-type subset that v1.1.0 mishandles?",
+         "Are raw.payments rows matched to orders in b0033 at the same rate as in b0032?",
+         "Downstream mart.daily_revenue ran unchanged (v1.0.0) on the same batch; check whether its null-sensitive outputs also shifted, to confirm the origin.",
+         "Was the v1.1.0 deploy confirmed to precede the 10:15 b0033 run?"
+        ]
+       },
+       "id": "toolu_01JGkffkNZ1BrLWVZP2hnF3z",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5331,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1199,
+      "total_tokens": 6530
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01RpDwFMZRvAj7oVB2TA1tKH",
+       "input": {
+        "actions": [
+         {
+          "artifact": "quarantine:\n  dataset: staging.orders_enriched\n  batch_id: b0033\n  status: quarantined\n  reason: payment_status null_rate 0.1459 vs allowed 0.08 (incident inc:b0033:staging.orders_enriched)\nhold_downstream:\n  - mart.daily_revenue   # tier-1, team-finance-analytics: do not publish b0033 rows\n  - mart.customer_segments  # tier-2, team-marketing-analytics: do not publish b0033 rows\nnotify:\n  - team-finance-analytics\n  - team-marketing-analytics\n  - team-data-platform",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null-polluted batch from propagating into the tier-1 revenue mart and the segment mart while the cause is fixed. No rows are changed, so it is fully reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Flag staging.orders_enriched batch b0033 as quarantined and hold downstream refresh"
+         },
+         {
+          "artifact": "Owner: team-data-platform.\nWhat to do:\n1. Pause further scheduled runs of build_orders_enriched v1.1.0 until fixed.\n2. Diff v1.0.0 vs v1.1.0 in the payment_status mapping and the join/derivation that feeds it; the v1.1.0 change is the only deployed change between b0032 and b0033.\n3. Either roll back to v1.0.0 for the next run or ship a fix, then re-run batch b0033 and confirm payment_status null_rate is back near baseline (~0.02-0.05) with row count ~658.\n4. Confirm with the raw inputs (raw.payments payment_status is null-free for b0033) that the nulls are created in the transformation.\n5. Report back so the quarantine on b0033 can be lifted and the marts re-run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Diagnosed cause is a transformation defect in build_orders_enriched v1.1.0, which the data platform owns. Raw inputs are clean, so no upstream action is needed.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hand over build_orders_enriched v1.1.0 regression to team-data-platform"
+         },
+         {
+          "artifact": "UPDATE staging.orders_enriched AS o SET payment_status = p.payment_status FROM raw.payments AS p WHERE o.batch_id = 'b0033' AND o.payment_status IS NULL AND p.order_id = o.order_id AND p.batch_id = 'b0033' AND p.payment_status IS NOT NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Only a fallback if the job re-run is not possible: restores nulls from raw.payments, which has no nulls for b0033. Preferred path is the full re-run of build_orders_enriched for b0033 by team-data-platform, which also corrects any other fields the defect touched. Batch-scoped, so only b0033 rows are touched.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Recompute payment_status for batch b0033 after the job fix (manual, do not run before re-processing)"
+         },
+         {
+          "artifact": "steps:\n  - verify: staging.orders_enriched b0033 payment_status null_rate < 0.08 and row count ~658\n  - rebuild: mart.daily_revenue for batch_id b0033\n  - rebuild: mart.customer_segments for batch_id b0033\n  - release quarantine on b0033 and notify team-finance-analytics and team-marketing-analytics",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Marts were held, so they must be rebuilt from the corrected staging batch rather than patched directly; this keeps lineage clean for the tier-1 revenue figures.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Re-run mart.daily_revenue and mart.customer_segments for b0033 after the staging fix is verified"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.08\n    severity: block_publish\n  - name: payment_status_null_rate_vs_baseline\n    type: learned_zscore\n    column: payment_status\n    max_z: 4\n    severity: alert\n    group_by: job_version\nnotes: block_publish stops marts from reading a batch that breaches the threshold; group_by job_version makes a regression after a deploy visible immediately.",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing declared check fired but did not block downstream consumption. A blocking gate plus a per-version baseline catches the same defect before it reaches the marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Add payment_status null-rate gate on staging.orders_enriched, tied to job version"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by flagging staging.orders_enriched and holding the downstream marts (mart.daily_revenue, tier-1, and mart.customer_segments) from consuming it, then have the data-platform team roll back or fix build_orders_enriched v1.1.0 and re-run b0033. Prevention adds a payment_status null-rate check and a job-version-linked alert so a recurrence is caught before publication."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-7076-75df-9e2d-caf32407e664-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JFgo4GHcyDCznNu5KE",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3163,
+       "output_tokens": 1930,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "quarantine:\n  dataset: staging.orders_enriched\n  batch_id: b0033\n  status: quarantined\n  reason: payment_status null_rate 0.1459 vs allowed 0.08 (incident inc:b0033:staging.orders_enriched)\nhold_downstream:\n  - mart.daily_revenue   # tier-1, team-finance-analytics: do not publish b0033 rows\n  - mart.customer_segments  # tier-2, team-marketing-analytics: do not publish b0033 rows\nnotify:\n  - team-finance-analytics\n  - team-marketing-analytics\n  - team-data-platform",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null-polluted batch from propagating into the tier-1 revenue mart and the segment mart while the cause is fixed. No rows are changed, so it is fully reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Flag staging.orders_enriched batch b0033 as quarantined and hold downstream refresh"
+         },
+         {
+          "artifact": "Owner: team-data-platform.\nWhat to do:\n1. Pause further scheduled runs of build_orders_enriched v1.1.0 until fixed.\n2. Diff v1.0.0 vs v1.1.0 in the payment_status mapping and the join/derivation that feeds it; the v1.1.0 change is the only deployed change between b0032 and b0033.\n3. Either roll back to v1.0.0 for the next run or ship a fix, then re-run batch b0033 and confirm payment_status null_rate is back near baseline (~0.02-0.05) with row count ~658.\n4. Confirm with the raw inputs (raw.payments payment_status is null-free for b0033) that the nulls are created in the transformation.\n5. Report back so the quarantine on b0033 can be lifted and the marts re-run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Diagnosed cause is a transformation defect in build_orders_enriched v1.1.0, which the data platform owns. Raw inputs are clean, so no upstream action is needed.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hand over build_orders_enriched v1.1.0 regression to team-data-platform"
+         },
+         {
+          "artifact": "UPDATE staging.orders_enriched AS o SET payment_status = p.payment_status FROM raw.payments AS p WHERE o.batch_id = 'b0033' AND o.payment_status IS NULL AND p.order_id = o.order_id AND p.batch_id = 'b0033' AND p.payment_status IS NOT NULL",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Only a fallback if the job re-run is not possible: restores nulls from raw.payments, which has no nulls for b0033. Preferred path is the full re-run of build_orders_enriched for b0033 by team-data-platform, which also corrects any other fields the defect touched. Batch-scoped, so only b0033 rows are touched.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Recompute payment_status for batch b0033 after the job fix (manual, do not run before re-processing)"
+         },
+         {
+          "artifact": "steps:\n  - verify: staging.orders_enriched b0033 payment_status null_rate < 0.08 and row count ~658\n  - rebuild: mart.daily_revenue for batch_id b0033\n  - rebuild: mart.customer_segments for batch_id b0033\n  - release quarantine on b0033 and notify team-finance-analytics and team-marketing-analytics",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Marts were held, so they must be rebuilt from the corrected staging batch rather than patched directly; this keeps lineage clean for the tier-1 revenue figures.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Re-run mart.daily_revenue and mart.customer_segments for b0033 after the staging fix is verified"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.08\n    severity: block_publish\n  - name: payment_status_null_rate_vs_baseline\n    type: learned_zscore\n    column: payment_status\n    max_z: 4\n    severity: alert\n    group_by: job_version\nnotes: block_publish stops marts from reading a batch that breaches the threshold; group_by job_version makes a regression after a deploy visible immediately.",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing declared check fired but did not block downstream consumption. A blocking gate plus a per-version baseline catches the same defect before it reaches the marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Add payment_status null-rate gate on staging.orders_enriched, tied to job version"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by flagging staging.orders_enriched and holding the downstream marts (mart.daily_revenue, tier-1, and mart.customer_segments) from consuming it, then have the data-platform team roll back or fix build_orders_enriched v1.1.0 and re-run b0033. Prevention adds a payment_status null-rate check and a job-version-linked alert so a recurrence is caught before publication."
+       },
+       "id": "toolu_01RpDwFMZRvAj7oVB2TA1tKH",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3163,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1930,
+      "total_tokens": 5093
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01ADMvVcTxAnPViW6h6dZQGE",
+       "input": {
+        "actions": [
+         {
+          "artifact": "quarantine:\n  dataset: staging.orders_enriched\n  batch_id: b0033\n  status: quarantined\n  reason: payment_status null_rate 0.1459 vs allowed 0.08 (incident inc:b0033:staging.orders_enriched)\nhold_downstream:\n  - mart.daily_revenue   # tier-1, team-finance-analytics: do not publish b0033 rows\n  - mart.customer_segments  # tier-2, team-marketing-analytics: do not publish b0033 rows\nnotify:\n  - team-finance-analytics\n  - team-marketing-analytics\n  - team-data-platform",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null-polluted batch from propagating into the tier-1 revenue mart and the segment mart while the cause is fixed. No rows are changed, so it is fully reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Quarantine staging.orders_enriched batch b0033 and hold downstream refresh"
+         },
+         {
+          "artifact": "Owner: team-data-platform.\nWhat to do:\n1. Pause further scheduled runs of build_orders_enriched v1.1.0 until fixed.\n2. Diff v1.0.0 vs v1.1.0 in the payment_status derivation; v1.1.0 is the only deployed change between b0032 and b0033.\n3. Either roll back to v1.0.0 for the next run or ship a fix, then re-run batch b0033 and confirm payment_status null_rate is back near baseline (~0.02-0.05) with row count ~658.\n4. Raw inputs (raw.orders, raw.payments) have no nulls for b0033, so the nulls are created inside the transformation.\n5. Report back so the quarantine on b0033 can be lifted and the marts re-run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Diagnosed cause is a transformation defect in build_orders_enriched v1.1.0, which the data platform owns. Raw inputs are clean, so no upstream action is needed.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hand over build_orders_enriched v1.1.0 regression to team-data-platform"
+         },
+         {
+          "artifact": "steps:\n  - re-run: build_orders_enriched (fixed or v1.0.0) for batch_id b0033, replacing the bad staging rows\n  - verify: staging.orders_enriched b0033 payment_status null_rate < 0.08 and row count ~658\n  - rebuild: mart.daily_revenue for batch_id b0033\n  - rebuild: mart.customer_segments for batch_id b0033\n  - release quarantine on b0033 and notify team-finance-analytics and team-marketing-analytics",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Re-processing the batch through the fixed job corrects the staging data at the source and keeps lineage clean. Marts are rebuilt from the corrected batch rather than patched directly, which matters for the tier-1 revenue figures. A direct SQL patch from raw.payments was not used because the job-level fix is the proper correction and the raw payment column mapping is not available for a safe row-level join.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild b0033 in staging and the held marts once the job fix is verified"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.08\n    severity: block_publish\n  - name: payment_status_null_rate_vs_baseline\n    type: learned_zscore\n    column: payment_status\n    max_z: 4\n    severity: alert\n    group_by: job_version\nnotes: block_publish stops marts from reading a batch that breaches the threshold; group_by job_version makes a regression after a deploy visible immediately.",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing declared check fired but did not block downstream consumption. A blocking gate plus a per-version baseline catches the same defect before it reaches the marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Add blocking payment_status null-rate gate on staging.orders_enriched, grouped by job version"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by quarantining staging.orders_enriched and holding the downstream marts (mart.daily_revenue, tier-1, and mart.customer_segments), then have the data-platform team roll back or fix build_orders_enriched v1.1.0 and re-run b0033. Prevention adds a blocking payment_status null-rate gate and a per-job-version baseline alert so a recurrence is caught before publication."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27918-901b-76ac-ae7b-bffae4f4e7de-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JGHKDFDXXV7E9hj4PQ",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5230,
+       "output_tokens": 1732,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "quarantine:\n  dataset: staging.orders_enriched\n  batch_id: b0033\n  status: quarantined\n  reason: payment_status null_rate 0.1459 vs allowed 0.08 (incident inc:b0033:staging.orders_enriched)\nhold_downstream:\n  - mart.daily_revenue   # tier-1, team-finance-analytics: do not publish b0033 rows\n  - mart.customer_segments  # tier-2, team-marketing-analytics: do not publish b0033 rows\nnotify:\n  - team-finance-analytics\n  - team-marketing-analytics\n  - team-data-platform",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null-polluted batch from propagating into the tier-1 revenue mart and the segment mart while the cause is fixed. No rows are changed, so it is fully reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Quarantine staging.orders_enriched batch b0033 and hold downstream refresh"
+         },
+         {
+          "artifact": "Owner: team-data-platform.\nWhat to do:\n1. Pause further scheduled runs of build_orders_enriched v1.1.0 until fixed.\n2. Diff v1.0.0 vs v1.1.0 in the payment_status derivation; v1.1.0 is the only deployed change between b0032 and b0033.\n3. Either roll back to v1.0.0 for the next run or ship a fix, then re-run batch b0033 and confirm payment_status null_rate is back near baseline (~0.02-0.05) with row count ~658.\n4. Raw inputs (raw.orders, raw.payments) have no nulls for b0033, so the nulls are created inside the transformation.\n5. Report back so the quarantine on b0033 can be lifted and the marts re-run.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Diagnosed cause is a transformation defect in build_orders_enriched v1.1.0, which the data platform owns. Raw inputs are clean, so no upstream action is needed.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Hand over build_orders_enriched v1.1.0 regression to team-data-platform"
+         },
+         {
+          "artifact": "steps:\n  - re-run: build_orders_enriched (fixed or v1.0.0) for batch_id b0033, replacing the bad staging rows\n  - verify: staging.orders_enriched b0033 payment_status null_rate < 0.08 and row count ~658\n  - rebuild: mart.daily_revenue for batch_id b0033\n  - rebuild: mart.customer_segments for batch_id b0033\n  - release quarantine on b0033 and notify team-finance-analytics and team-marketing-analytics",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Re-processing the batch through the fixed job corrects the staging data at the source and keeps lineage clean. Marts are rebuilt from the corrected batch rather than patched directly, which matters for the tier-1 revenue figures. A direct SQL patch from raw.payments was not used because the job-level fix is the proper correction and the raw payment column mapping is not available for a safe row-level join.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild b0033 in staging and the held marts once the job fix is verified"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: payment_status_null_rate\n    type: null_rate\n    column: payment_status\n    max: 0.08\n    severity: block_publish\n  - name: payment_status_null_rate_vs_baseline\n    type: learned_zscore\n    column: payment_status\n    max_z: 4\n    severity: alert\n    group_by: job_version\nnotes: block_publish stops marts from reading a batch that breaches the threshold; group_by job_version makes a regression after a deploy visible immediately.",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing declared check fired but did not block downstream consumption. A blocking gate plus a per-version baseline catches the same defect before it reaches the marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Add blocking payment_status null-rate gate on staging.orders_enriched, grouped by job version"
+         }
+        ],
+        "summary": "Contain the bad batch b0033 by quarantining staging.orders_enriched and holding the downstream marts (mart.daily_revenue, tier-1, and mart.customer_segments), then have the data-platform team roll back or fix build_orders_enriched v1.1.0 and re-run b0033. Prevention adds a blocking payment_status null-rate gate and a per-job-version baseline alert so a recurrence is caught before publication."
+       },
+       "id": "toolu_01ADMvVcTxAnPViW6h6dZQGE",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5230,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1732,
+      "total_tokens": 6962
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

@@ -1,0 +1,843 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0028:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01PCoebukz5ppmGNqNeiv3U6",
+       "input": {
+        "run_id": "run:93b37ffa-871e-4791-9ec1-9c247789850b"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01KTg6i7CUWQ7bGeb1dfJBBc",
+       "input": {
+        "run_id": "run:52875342-1811-4858-ad39-10c7828c0784"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27916-cd2c-7772-9d15-fe0d5c65167e-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3J7mwQ6fpttTrUyjDa2",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3937,
+       "output_tokens": 136,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "run:93b37ffa-871e-4791-9ec1-9c247789850b"
+       },
+       "id": "toolu_01PCoebukz5ppmGNqNeiv3U6",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "run:52875342-1811-4858-ad39-10c7828c0784"
+       },
+       "id": "toolu_01KTg6i7CUWQ7bGeb1dfJBBc",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3937,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 136,
+      "total_tokens": 4073
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_019Gap79JnJYthWB93wp7fDQ",
+       "input": {
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01V7ELo8zSnk3imMcoaRgiwR",
+       "input": {
+        "run_a": "run:52875342-1811-4858-ad39-10c7828c0784",
+        "run_b": "run:93b37ffa-871e-4791-9ec1-9c247789850b"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27916-d14c-7445-a6b3-0d52897813f4-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3J7s2yy8Cq1vukFHF1C",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4276,
+       "output_tokens": 171,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_019Gap79JnJYthWB93wp7fDQ",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "run:52875342-1811-4858-ad39-10c7828c0784",
+        "run_b": "run:93b37ffa-871e-4791-9ec1-9c247789850b"
+       },
+       "id": "toolu_01V7ELo8zSnk3imMcoaRgiwR",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4276,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 171,
+      "total_tokens": 4447
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01LoofWPxpExMP2Khoq9sakn",
+       "input": {
+        "batches": 5,
+        "column": "payment_status",
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27916-d68a-70fd-a394-ad0ed40f1c1f-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3J7x6LvMy4E1T1ykkU4",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4645,
+       "output_tokens": 96,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 5,
+        "column": "payment_status",
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_01LoofWPxpExMP2Khoq9sakn",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4645,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 96,
+      "total_tokens": 4741
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01VMZJxGpb5CDDE7neQk2Kcd",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change in raw.payments",
+            "reason": "Row count of 587 is within the normal range (553-639) and the upstream profile shows no nulls in raw.payments. Lag is the only anomaly, and no change events are available to show a schema change."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1",
+            "reason": "The run completed normally, and upstream raw.payments had no nulls in batch b0028. The 100% null rate in payment_status and paid_amount appeared only after raw.payments was late, and the job version did not change (it was v1.0.1 before this batch)."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "reason": "The version change to v1.1.0 is real and happened in this batch, but staging.orders_enriched was already 100% null before daily_revenue ran. The null spike is upstream of the job change, so the job cannot explain the origin, though it may have amplified the revenue collapse."
+           },
+           {
+            "alternative": "duplicate_load",
+            "reason": "Row count of 587 is normal, not doubled. No duplicate signal appears in the evidence."
+           }
+          ],
+          "statement": "raw.payments batch b0028 was delayed (arrived ~165 min after batch start instead of ~1 min) and the delay is the origin of the freshness incident. The 587-row batch did eventually arrive (load_payments completed at 07:49), so this is a late-delivery pattern from the producer side rather than a permanent stop. The downstream null spikes in staging.orders_enriched (paid_amount and payment_status at 100% null) and the gross_revenue collapse to 0 in mart.daily_revenue are secondary effects. The evidence does not show whether the payments stream was genuinely missing, and it is not clear if the late load was a partial or stalled delivery that later completed.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0028/freshness/_/learned/missing",
+           "finding:raw.payments/b0028/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0028/freshness/_/declared",
+           "profile_history:raw.payments:rows",
+           "run:93b37ffa-871e-4791-9ec1-9c247789850b"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "Explains the origin of the incident",
+            "reason": "The origin is raw.payments freshness, which is upstream of daily_revenue, so a job defect in daily_revenue cannot cause a freshness anomaly in raw.payments."
+           }
+          ],
+          "statement": "build_daily_revenue v1.1.0 (changed from v1.0.1 in this batch) may have caused the gross_revenue collapse in mart.daily_revenue, independent of the upstream delay. This is a lower-confidence alternative for the downstream symptom, not the origin.",
+          "supporting_evidence": [
+           "run:dae8d9b9-1efd-466a-ae28-61bf725d8e1f"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did the producer src.payments_api have an outage or backlog around batch b0028 (about 2026-03-03 05:00 to 07:45)? The source-side logs would show this.",
+         "Was the 587-row batch a complete delivery, or a partial one that was later supplemented? Compare it against the expected row count from raw.orders.",
+         "Why did staging.orders_enriched null out paid_amount and payment_status entirely when raw.payments had no nulls? Check whether build_orders_enriched v1.0.1 joins to raw.payments on a timestamp or key that was not yet available at 05:15, since the run started before load_payments finished at 07:49.",
+         "Was build_daily_revenue v1.1.0 change-reviewed, and does it change how gross_revenue is computed when payment status is null?"
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27916-d9d5-7351-ad70-74a614c43d81-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3J81iNggqA1bFgxYQ34",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4096,
+       "output_tokens": 1330,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change in raw.payments",
+            "reason": "Row count of 587 is within the normal range (553-639) and the upstream profile shows no nulls in raw.payments. Lag is the only anomaly, and no change events are available to show a schema change."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1",
+            "reason": "The run completed normally, and upstream raw.payments had no nulls in batch b0028. The 100% null rate in payment_status and paid_amount appeared only after raw.payments was late, and the job version did not change (it was v1.0.1 before this batch)."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "reason": "The version change to v1.1.0 is real and happened in this batch, but staging.orders_enriched was already 100% null before daily_revenue ran. The null spike is upstream of the job change, so the job cannot explain the origin, though it may have amplified the revenue collapse."
+           },
+           {
+            "alternative": "duplicate_load",
+            "reason": "Row count of 587 is normal, not doubled. No duplicate signal appears in the evidence."
+           }
+          ],
+          "statement": "raw.payments batch b0028 was delayed (arrived ~165 min after batch start instead of ~1 min) and the delay is the origin of the freshness incident. The 587-row batch did eventually arrive (load_payments completed at 07:49), so this is a late-delivery pattern from the producer side rather than a permanent stop. The downstream null spikes in staging.orders_enriched (paid_amount and payment_status at 100% null) and the gross_revenue collapse to 0 in mart.daily_revenue are secondary effects. The evidence does not show whether the payments stream was genuinely missing, and it is not clear if the late load was a partial or stalled delivery that later completed.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0028/freshness/_/learned/missing",
+           "finding:raw.payments/b0028/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0028/freshness/_/declared",
+           "profile_history:raw.payments:rows",
+           "run:93b37ffa-871e-4791-9ec1-9c247789850b"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "Explains the origin of the incident",
+            "reason": "The origin is raw.payments freshness, which is upstream of daily_revenue, so a job defect in daily_revenue cannot cause a freshness anomaly in raw.payments."
+           }
+          ],
+          "statement": "build_daily_revenue v1.1.0 (changed from v1.0.1 in this batch) may have caused the gross_revenue collapse in mart.daily_revenue, independent of the upstream delay. This is a lower-confidence alternative for the downstream symptom, not the origin.",
+          "supporting_evidence": [
+           "run:dae8d9b9-1efd-466a-ae28-61bf725d8e1f"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did the producer src.payments_api have an outage or backlog around batch b0028 (about 2026-03-03 05:00 to 07:45)? The source-side logs would show this.",
+         "Was the 587-row batch a complete delivery, or a partial one that was later supplemented? Compare it against the expected row count from raw.orders.",
+         "Why did staging.orders_enriched null out paid_amount and payment_status entirely when raw.payments had no nulls? Check whether build_orders_enriched v1.0.1 joins to raw.payments on a timestamp or key that was not yet available at 05:15, since the run started before load_payments finished at 07:49.",
+         "Was build_daily_revenue v1.1.0 change-reviewed, and does it change how gross_revenue is computed when payment status is null?"
+        ]
+       },
+       "id": "toolu_01VMZJxGpb5CDDE7neQk2Kcd",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4096,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1330,
+      "total_tokens": 5426
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_019EtYEXFnnAcvACbBLMzoNP",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change in raw.payments",
+            "reason": "The row count of 587 is within the normal range (553 to 639), and the upstream profile shows no nulls in raw.payments. Lag is the only anomaly, and no change events are available to show a schema change."
+           },
+           {
+            "alternative": "upstream_outage (permanent stop)",
+            "reason": "The batch did arrive and load_payments completed at 07:49, so the stream did not stop. The issue is lateness."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1",
+            "reason": "The run completed and its version did not change. Upstream raw.payments had no nulls, so the 100% null rate in payment_status and paid_amount arose from the missing or late payments input, not from a defect in the job's logic."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "reason": "The version change is real, but staging.orders_enriched was already fully null before daily_revenue ran at 05:20. The job change may have amplified the revenue collapse, but it cannot explain the origin."
+           },
+           {
+            "alternative": "duplicate_load",
+            "reason": "The row count of 587 is normal, not doubled, and no duplicate signal appears in the evidence."
+           }
+          ],
+          "statement": "raw.payments batch b0028 arrived about 165 minutes after batch start, against a normal lag of about 1 minute. The freshness incident is caused by this late delivery. The 587-row batch did eventually arrive (load_payments v1.0.0 completed at 07:49), and its row count is within the normal range, so the data was delayed rather than lost. The staging null spikes and the mart.daily_revenue collapse are downstream effects. The timing of the staging build (05:15, before load_payments finished at 07:49) is a plausible reason staging saw no payment rows, but that link is inferred, not confirmed by the evidence.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0028/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0028/freshness/_/declared",
+           "finding:raw.payments/b0028/freshness/_/learned/missing",
+           "profile_history:raw.payments:rows",
+           "run:93b37ffa-871e-4791-9ec1-9c247789850b",
+           "run:52875342-1811-4858-ad39-10c7828c0784"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.2,
+          "ruled_out": [
+           {
+            "alternative": "Explains the origin of the incident",
+            "reason": "The origin is the raw.payments freshness anomaly, which is upstream of daily_revenue, so a defect in daily_revenue cannot cause it."
+           }
+          ],
+          "statement": "build_daily_revenue v1.1.0 (changed from v1.0.1 in this batch) may have made the gross_revenue collapse in mart.daily_revenue worse. This is a lower-confidence alternative for the downstream symptom, not the origin.",
+          "supporting_evidence": [
+           "run:dae8d9b9-1efd-466a-ae28-61bf725d8e1f"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.payments_api have a backlog or outage between about 05:00 and 07:45 on 2026-03-03? Source-side logs would confirm or reject the delay explanation.",
+         "Does build_orders_enriched v1.0.1 read raw.payments at build time with no wait for the batch to complete? If so, that would explain the null spike and confirm the timing link."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27916-f227-77b9-8605-d823fb0e7862-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3J8ULmMFJgvdALjg8Mg",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5536,
+       "output_tokens": 1234,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_delay",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change in raw.payments",
+            "reason": "The row count of 587 is within the normal range (553 to 639), and the upstream profile shows no nulls in raw.payments. Lag is the only anomaly, and no change events are available to show a schema change."
+           },
+           {
+            "alternative": "upstream_outage (permanent stop)",
+            "reason": "The batch did arrive and load_payments completed at 07:49, so the stream did not stop. The issue is lateness."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.0.1",
+            "reason": "The run completed and its version did not change. Upstream raw.payments had no nulls, so the 100% null rate in payment_status and paid_amount arose from the missing or late payments input, not from a defect in the job's logic."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "reason": "The version change is real, but staging.orders_enriched was already fully null before daily_revenue ran at 05:20. The job change may have amplified the revenue collapse, but it cannot explain the origin."
+           },
+           {
+            "alternative": "duplicate_load",
+            "reason": "The row count of 587 is normal, not doubled, and no duplicate signal appears in the evidence."
+           }
+          ],
+          "statement": "raw.payments batch b0028 arrived about 165 minutes after batch start, against a normal lag of about 1 minute. The freshness incident is caused by this late delivery. The 587-row batch did eventually arrive (load_payments v1.0.0 completed at 07:49), and its row count is within the normal range, so the data was delayed rather than lost. The staging null spikes and the mart.daily_revenue collapse are downstream effects. The timing of the staging build (05:15, before load_payments finished at 07:49) is a plausible reason staging saw no payment rows, but that link is inferred, not confirmed by the evidence.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0028/freshness/_/learned/lag_seconds",
+           "finding:raw.payments/b0028/freshness/_/declared",
+           "finding:raw.payments/b0028/freshness/_/learned/missing",
+           "profile_history:raw.payments:rows",
+           "run:93b37ffa-871e-4791-9ec1-9c247789850b",
+           "run:52875342-1811-4858-ad39-10c7828c0784"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.2,
+          "ruled_out": [
+           {
+            "alternative": "Explains the origin of the incident",
+            "reason": "The origin is the raw.payments freshness anomaly, which is upstream of daily_revenue, so a defect in daily_revenue cannot cause it."
+           }
+          ],
+          "statement": "build_daily_revenue v1.1.0 (changed from v1.0.1 in this batch) may have made the gross_revenue collapse in mart.daily_revenue worse. This is a lower-confidence alternative for the downstream symptom, not the origin.",
+          "supporting_evidence": [
+           "run:dae8d9b9-1efd-466a-ae28-61bf725d8e1f"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.payments_api have a backlog or outage between about 05:00 and 07:45 on 2026-03-03? Source-side logs would confirm or reject the delay explanation.",
+         "Does build_orders_enriched v1.0.1 read raw.payments at build time with no wait for the batch to complete? If so, that would explain the null spike and confirm the timing link."
+        ]
+       },
+       "id": "toolu_019EtYEXFnnAcvACbBLMzoNP",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5536,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1234,
+      "total_tokens": 6770
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01XCWs27y6P9DAXiLraNy5wh",
+       "input": {
+        "actions": [
+         {
+          "artifact": "notify: channel=#data-incidents; message: mart.daily_revenue (tier-1, team-finance-analytics), mart.customer_segments and staging.orders_enriched hold batch b0028 built without payment rows (payment_status and paid_amount 100% null). Do not use revenue figures for 2026-03-03 until the rebuild is confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from consuming the collapsed revenue figures while the rebuild is pending. No data is changed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag downstream marts as stale for batch b0028"
+         },
+         {
+          "artifact": "Owner: team-data-platform. Confirm raw.payments batch b0028 (587 rows, loaded 07:49 by load_payments v1.0.0) is complete. Re-run build_orders_enriched (v1.0.1) for batch b0028 so payment_status and paid_amount are populated. Verify the null rate is back to normal before the next step.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The staging nulls are caused by the build running before the late payments data was loaded. A rebuild from complete inputs is the correct fix, not a row-level patch.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild staging.orders_enriched for b0028 after payments landed"
+         },
+         {
+          "artifact": "Owner: team-finance-analytics for mart.daily_revenue, team-marketing-analytics for mart.customer_segments. After staging is rebuilt, re-run build_daily_revenue for batch b0028 and the customer_segments build. Compare the revenue collapse with the prior days, since v1.1.0 may have amplified the drop; have the owner decide whether v1.1.0 should stay in production. Clear the stale flag only after the rebuilt totals are reviewed.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The revenue collapse is a downstream effect of the null staging data. The job change in v1.1.0 may have worsened it, so the owner needs to verify the rebuilt numbers and the version choice.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild mart.daily_revenue and mart.customer_segments for b0028 and confirm revenue"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\\nupstream_dependency:\\n  - dataset: raw.payments\\n    require: batch_id loaded (loaded_at present) before build starts\\n    on_missing: wait_with_timeout 30m then fail the run\\nfailure_check: payment_status null_rate <= 1% for batch\\n",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The build at 05:15 ran before the payments batch existed and succeeded silently. A dependency gate plus a null-rate check stops a successful but empty build from reaching marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Gate staging build on raw.payments arrival for the batch"
+         },
+         {
+          "artifact": "alert: name=raw_payments_arrival_lag; dataset=raw.payments; condition=lag_minutes > 30 for batch; severity=sev2 at 30m, escalate to sev1 at 2h (freshness SLA); route=team-data-platform on-call",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "The lag was 165 minutes against a normal 1 minute and was only noticed when the freshness SLA broke. An earlier alert gives time to act before downstream builds run.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Alert on raw.payments arrival lag above 30 minutes"
+         }
+        ],
+        "summary": "Batch b0028 of raw.payments arrived about 165 minutes late, so the staging build at 05:15 ran before payments existed and produced null payment fields that flowed into mart.daily_revenue and mart.customer_segments. The plan contains the downstream impact, has the owners rebuild staging and marts once the late batch is in place, and adds a lag alert and a payments-before-build dependency check so earlier detection is possible. No row-level edits are proposed because the source data is complete and correct."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-0586-767f-ba4a-b975d77f9add-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3J8qWyqHaFDgGe79gYw",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3112,
+       "output_tokens": 1502,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "notify: channel=#data-incidents; message: mart.daily_revenue (tier-1, team-finance-analytics), mart.customer_segments and staging.orders_enriched hold batch b0028 built without payment rows (payment_status and paid_amount 100% null). Do not use revenue figures for 2026-03-03 until the rebuild is confirmed.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops finance and marketing from consuming the collapsed revenue figures while the rebuild is pending. No data is changed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag downstream marts as stale for batch b0028"
+         },
+         {
+          "artifact": "Owner: team-data-platform. Confirm raw.payments batch b0028 (587 rows, loaded 07:49 by load_payments v1.0.0) is complete. Re-run build_orders_enriched (v1.0.1) for batch b0028 so payment_status and paid_amount are populated. Verify the null rate is back to normal before the next step.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The staging nulls are caused by the build running before the late payments data was loaded. A rebuild from complete inputs is the correct fix, not a row-level patch.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild staging.orders_enriched for b0028 after payments landed"
+         },
+         {
+          "artifact": "Owner: team-finance-analytics for mart.daily_revenue, team-marketing-analytics for mart.customer_segments. After staging is rebuilt, re-run build_daily_revenue for batch b0028 and the customer_segments build. Compare the revenue collapse with the prior days, since v1.1.0 may have amplified the drop; have the owner decide whether v1.1.0 should stay in production. Clear the stale flag only after the rebuilt totals are reviewed.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The revenue collapse is a downstream effect of the null staging data. The job change in v1.1.0 may have worsened it, so the owner needs to verify the rebuilt numbers and the version choice.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild mart.daily_revenue and mart.customer_segments for b0028 and confirm revenue"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\\nupstream_dependency:\\n  - dataset: raw.payments\\n    require: batch_id loaded (loaded_at present) before build starts\\n    on_missing: wait_with_timeout 30m then fail the run\\nfailure_check: payment_status null_rate <= 1% for batch\\n",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The build at 05:15 ran before the payments batch existed and succeeded silently. A dependency gate plus a null-rate check stops a successful but empty build from reaching marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Gate staging build on raw.payments arrival for the batch"
+         },
+         {
+          "artifact": "alert: name=raw_payments_arrival_lag; dataset=raw.payments; condition=lag_minutes > 30 for batch; severity=sev2 at 30m, escalate to sev1 at 2h (freshness SLA); route=team-data-platform on-call",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "The lag was 165 minutes against a normal 1 minute and was only noticed when the freshness SLA broke. An earlier alert gives time to act before downstream builds run.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Alert on raw.payments arrival lag above 30 minutes"
+         }
+        ],
+        "summary": "Batch b0028 of raw.payments arrived about 165 minutes late, so the staging build at 05:15 ran before payments existed and produced null payment fields that flowed into mart.daily_revenue and mart.customer_segments. The plan contains the downstream impact, has the owners rebuild staging and marts once the late batch is in place, and adds a lag alert and a payments-before-build dependency check so earlier detection is possible. No row-level edits are proposed because the source data is complete and correct."
+       },
+       "id": "toolu_01XCWs27y6P9DAXiLraNy5wh",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3112,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1502,
+      "total_tokens": 4614
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

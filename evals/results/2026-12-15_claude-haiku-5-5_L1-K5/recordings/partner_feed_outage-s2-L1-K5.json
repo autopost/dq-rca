@@ -1,0 +1,904 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0030:raw.orders": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01UTbMHtJJex7URpgXQ4yZj1",
+       "input": {
+        "dataset": "raw.orders"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01YLMdCraQLFCUpGvDqkVDTP",
+       "input": {
+        "run_id": "9ad66da3-af86-48f8-9189-c91dbe7ff0b0"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-320b-741b-a655-eb498cab377c-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JKMADsX87gy4Pvjzi9",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3756,
+       "output_tokens": 123,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01UTbMHtJJex7URpgXQ4yZj1",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "9ad66da3-af86-48f8-9189-c91dbe7ff0b0"
+       },
+       "id": "toolu_01YLMdCraQLFCUpGvDqkVDTP",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3756,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 123,
+      "total_tokens": 3879
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Uq8iGM538TMFVyXSWSwpkc",
+       "input": {
+        "columns": [
+         "country"
+        ],
+        "dataset": "raw.orders"
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01M3R45YCiRZC3AWcSaf4Q8U",
+       "input": {
+        "run_a": "9ad66da3-af86-48f8-9189-c91dbe7ff0b0",
+        "run_b": "9ad66da3-af86-48f8-9189-c91dbe7ff0b0"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-36a4-748e-ae1f-27fecc8b46e2-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JKRhpX19YQpwrVssQa",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4083,
+       "output_tokens": 196,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "columns": [
+         "country"
+        ],
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_01Uq8iGM538TMFVyXSWSwpkc",
+       "name": "sample_rows",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "9ad66da3-af86-48f8-9189-c91dbe7ff0b0",
+        "run_b": "9ad66da3-af86-48f8-9189-c91dbe7ff0b0"
+       },
+       "id": "toolu_01M3R45YCiRZC3AWcSaf4Q8U",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4083,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 196,
+      "total_tokens": 4279
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_012HocSGQLZwuJjqsRmRi9qy",
+       "input": {
+        "batches": 10,
+        "dataset": "raw.orders"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-3b26-758a-bf4f-52cdc72d460c-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JKWgTiC2M4MU1nsCKJ",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4493,
+       "output_tokens": 68,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 10,
+        "dataset": "raw.orders"
+       },
+       "id": "toolu_012HocSGQLZwuJjqsRmRi9qy",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4493,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 68,
+      "total_tokens": 4561
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01TfJ3fhBLYRPXk3aXPN1MwC",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            " evidence": [],
+            "alternative": "transformation_bug in load_orders, build_orders_enriched, or build_daily_revenue",
+            "reason": "The origin is raw.orders, and load_orders completed with no schema change. The skew is already in raw.orders before any downstream job runs, so a defect in the enrichment or revenue job cannot explain it. build_orders_enriched v1.0.1 was a recent version bump, but its output is downstream of the skew, not its source."
+           },
+           {
+            "alternative": "",
+            "evidence": [],
+            "reason": ""
+           }
+          ],
+          "ruled_out_placeholder": null,
+          "statement": "A partial outage at the producer src.orders_service: the feed for batch b0030 lacked orders from certain countries (PL and UA went to 0%, and the row count dropped to 512 from a ~590 baseline). raw.orders then carried a skewed country mix, which propagated to staging.orders_enriched and to mart.daily_revenue, where row_count fell to 6 against a median of 8.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: PL 10%->0%, UA 8%->0%, ES 8%->12%",
+           "finding:staging.orders_enriched/b0030/distribution/country/learned: identical shift, so the skew is already present at raw and flows downstream",
+           "finding:mart.daily_revenue/b0030/volume/_/learned/row_count: 6 vs median 8 (z=-8.3)",
+           "profile_history:raw.orders:country: batch b0030 rows=512 vs prior ~550-615; PL and UA absent from the top values",
+           "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0: load_orders v1.0.0 completed with no schema change in its input or output"
+          ]
+         }
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-3ee4-74e7-8a75-78143abb0854-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JKakXzrhfEZQiV7NAk",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3900,
+       "output_tokens": 644,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            " evidence": [],
+            "alternative": "transformation_bug in load_orders, build_orders_enriched, or build_daily_revenue",
+            "reason": "The origin is raw.orders, and load_orders completed with no schema change. The skew is already in raw.orders before any downstream job runs, so a defect in the enrichment or revenue job cannot explain it. build_orders_enriched v1.0.1 was a recent version bump, but its output is downstream of the skew, not its source."
+           },
+           {
+            "alternative": "",
+            "evidence": [],
+            "reason": ""
+           }
+          ],
+          "ruled_out_placeholder": null,
+          "statement": "A partial outage at the producer src.orders_service: the feed for batch b0030 lacked orders from certain countries (PL and UA went to 0%, and the row count dropped to 512 from a ~590 baseline). raw.orders then carried a skewed country mix, which propagated to staging.orders_enriched and to mart.daily_revenue, where row_count fell to 6 against a median of 8.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: PL 10%->0%, UA 8%->0%, ES 8%->12%",
+           "finding:staging.orders_enriched/b0030/distribution/country/learned: identical shift, so the skew is already present at raw and flows downstream",
+           "finding:mart.daily_revenue/b0030/volume/_/learned/row_count: 6 vs median 8 (z=-8.3)",
+           "profile_history:raw.orders:country: batch b0030 rows=512 vs prior ~550-615; PL and UA absent from the top values",
+           "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0: load_orders v1.0.0 completed with no schema change in its input or output"
+          ]
+         }
+        ]
+       },
+       "id": "toolu_01TfJ3fhBLYRPXk3aXPN1MwC",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3900,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 644,
+      "total_tokens": 4544
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01RkcaRTRj52e8BzwFkP1PPo",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders, build_orders_enriched, or build_daily_revenue",
+            "evidence": [
+             "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0",
+             "run:b2686e3f-8cb2-4320-ab6b-ec33ac03ab95",
+             "finding:raw.orders/b0030/distribution/country/learned"
+            ],
+            "reason": "The origin is raw.orders, and load_orders completed with no schema change. The skew is already in raw.orders before any downstream job runs, so a defect in the enrichment or revenue job cannot explain it. build_orders_enriched v1.0.1 was a recent version bump, but its output is downstream of the skew, not its source."
+           }
+          ],
+          "statement": "A partial outage at the producer src.orders_service: the feed for batch b0030 lacked orders from certain countries (PL and UA dropped to 0%, and the row count fell to 512 from a roughly 550-615 baseline). raw.orders carried this skewed country mix, which propagated to staging.orders_enriched and to mart.daily_revenue, where row_count fell to 6 against a median of 8.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: PL 10%->0%, UA 8%->0%, ES 8%->12%",
+           "finding:staging.orders_enriched/b0030/distribution/country/learned: identical shift, so the skew is already present at raw and flows downstream",
+           "finding:mart.daily_revenue/b0030/volume/_/learned/row_count: 6 vs median 8 (z=-8.3)",
+           "profile_history:raw.orders:country: batch b0030 rows=512 vs prior ~550-615; PL and UA absent from the top values",
+           "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0: load_orders v1.0.0 completed with no schema change in its input or output"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service stop emitting orders for PL and UA in batch b0030, or did it change how it encodes country? Producer-side logs or batch counts are needed.",
+         "Is the country skew a one-batch event? Batch b0031 is also low (467 rows, US 37%), so check whether the outage is continuing.",
+         "Did the PL and UA rows disappear, or were they relabeled to other codes? Compare the raw country code set with the producer's code list.",
+         "Change events are unavailable at L1. Confirm there was no producer deploy or schema change in the window before b0030."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-4bdf-762b-af23-4e78e390f7b1-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JKpy3un7xT1Dopqqbk",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4790,
+       "output_tokens": 924,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.55,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders, build_orders_enriched, or build_daily_revenue",
+            "evidence": [
+             "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0",
+             "run:b2686e3f-8cb2-4320-ab6b-ec33ac03ab95",
+             "finding:raw.orders/b0030/distribution/country/learned"
+            ],
+            "reason": "The origin is raw.orders, and load_orders completed with no schema change. The skew is already in raw.orders before any downstream job runs, so a defect in the enrichment or revenue job cannot explain it. build_orders_enriched v1.0.1 was a recent version bump, but its output is downstream of the skew, not its source."
+           }
+          ],
+          "statement": "A partial outage at the producer src.orders_service: the feed for batch b0030 lacked orders from certain countries (PL and UA dropped to 0%, and the row count fell to 512 from a roughly 550-615 baseline). raw.orders carried this skewed country mix, which propagated to staging.orders_enriched and to mart.daily_revenue, where row_count fell to 6 against a median of 8.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: PL 10%->0%, UA 8%->0%, ES 8%->12%",
+           "finding:staging.orders_enriched/b0030/distribution/country/learned: identical shift, so the skew is already present at raw and flows downstream",
+           "finding:mart.daily_revenue/b0030/volume/_/learned/row_count: 6 vs median 8 (z=-8.3)",
+           "profile_history:raw.orders:country: batch b0030 rows=512 vs prior ~550-615; PL and UA absent from the top values",
+           "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0: load_orders v1.0.0 completed with no schema change in its input or output"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did src.orders_service stop emitting orders for PL and UA in batch b0030, or did it change how it encodes country? Producer-side logs or batch counts are needed.",
+         "Is the country skew a one-batch event? Batch b0031 is also low (467 rows, US 37%), so check whether the outage is continuing.",
+         "Did the PL and UA rows disappear, or were they relabeled to other codes? Compare the raw country code set with the producer's code list.",
+         "Change events are unavailable at L1. Confirm there was no producer deploy or schema change in the window before b0030."
+        ]
+       },
+       "id": "toolu_01RkcaRTRj52e8BzwFkP1PPo",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4790,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 924,
+      "total_tokens": 5714
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01LwQNjr76HDtwTdDUBddurd",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders, build_orders_enriched, or build_daily_revenue",
+            "evidence": [
+             "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0",
+             "run:b2686e3f-8cb2-4320-ab6b-ec33ac03ab95",
+             "finding:raw.orders/b0030/distribution/country/learned"
+            ],
+            "reason": "The skew is already present in raw.orders, which is upstream of every job that ran after load_orders. load_orders completed with no schema change, and build_orders_enriched only processes data that is already skewed. A defect downstream cannot create the shift at raw."
+           }
+          ],
+          "statement": "A partial outage at the producer src.orders_service: batch b0030 lacked orders from some countries (PL and UA dropped to 0%, row count fell to 512 from a roughly 550-615 baseline). raw.orders carried this skewed mix, which propagated to staging.orders_enriched and mart.daily_revenue, where row_count fell to 6 against a median of 8.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: PL 10%->0%, UA 8%->0%, ES 8%->12%",
+           "finding:staging.orders_enriched/b0030/distribution/country/learned: identical shift, so the skew is already present at raw",
+           "finding:mart.daily_revenue/b0030/volume/_/learned/row_count: 6 vs median 8 (z=-8.3)",
+           "profile_history:raw.orders:country: b0030 rows=512 vs prior ~550-615; PL and UA absent from top values",
+           "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0: load_orders v1.0.0 completed with no schema change in input or output"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.25,
+          "ruled_out": [],
+          "statement": "The producer changed how it encodes or assigns country for part of the feed, so PL and UA orders were relabeled to other codes. The row count drop would then be a separate effect, or a coincidence.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: total variation 0.18 with PL and UA going to 0% while ES rose",
+           "profile_history:raw.orders:country: the top-value mix changed without a row-count-proportional drop in US"
+          ]
+         },
+         {
+          "cause": "unknown",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "The evidence cannot separate a producer outage from a producer-side relabeling. No change events are available at L1, and the producer was not profiled for b0030.",
+          "supporting_evidence": [
+           "profile:raw.orders@b0030:upstream: src.orders_service not profiled for batch b0030"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did PL and UA rows disappear from the producer output, or were they relabeled? Producer-side row counts by country for b0030 would settle this.",
+         "Is the skew continuing in b0031 (467 rows, US 37%)? A continuing trend points to a lasting producer change, not a one-off outage.",
+         "Was there a producer deploy or schema change before b0030? Change events are unavailable at L1, so this cannot be checked from the current evidence."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-5b9e-75a9-b4b3-0c9e9f48f35a-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JL8BePEeGiB7h8F2Ck",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5800,
+       "output_tokens": 1162,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_outage",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_orders, build_orders_enriched, or build_daily_revenue",
+            "evidence": [
+             "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0",
+             "run:b2686e3f-8cb2-4320-ab6b-ec33ac03ab95",
+             "finding:raw.orders/b0030/distribution/country/learned"
+            ],
+            "reason": "The skew is already present in raw.orders, which is upstream of every job that ran after load_orders. load_orders completed with no schema change, and build_orders_enriched only processes data that is already skewed. A defect downstream cannot create the shift at raw."
+           }
+          ],
+          "statement": "A partial outage at the producer src.orders_service: batch b0030 lacked orders from some countries (PL and UA dropped to 0%, row count fell to 512 from a roughly 550-615 baseline). raw.orders carried this skewed mix, which propagated to staging.orders_enriched and mart.daily_revenue, where row_count fell to 6 against a median of 8.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: PL 10%->0%, UA 8%->0%, ES 8%->12%",
+           "finding:staging.orders_enriched/b0030/distribution/country/learned: identical shift, so the skew is already present at raw",
+           "finding:mart.daily_revenue/b0030/volume/_/learned/row_count: 6 vs median 8 (z=-8.3)",
+           "profile_history:raw.orders:country: b0030 rows=512 vs prior ~550-615; PL and UA absent from top values",
+           "run:9ad66da3-af86-48f8-9189-c91dbe7ff0b0: load_orders v1.0.0 completed with no schema change in input or output"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.25,
+          "ruled_out": [],
+          "statement": "The producer changed how it encodes or assigns country for part of the feed, so PL and UA orders were relabeled to other codes. The row count drop would then be a separate effect, or a coincidence.",
+          "supporting_evidence": [
+           "finding:raw.orders/b0030/distribution/country/learned: total variation 0.18 with PL and UA going to 0% while ES rose",
+           "profile_history:raw.orders:country: the top-value mix changed without a row-count-proportional drop in US"
+          ]
+         },
+         {
+          "cause": "unknown",
+          "confidence": 0.2,
+          "ruled_out": [],
+          "statement": "The evidence cannot separate a producer outage from a producer-side relabeling. No change events are available at L1, and the producer was not profiled for b0030.",
+          "supporting_evidence": [
+           "profile:raw.orders@b0030:upstream: src.orders_service not profiled for batch b0030"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did PL and UA rows disappear from the producer output, or were they relabeled? Producer-side row counts by country for b0030 would settle this.",
+         "Is the skew continuing in b0031 (467 rows, US 37%)? A continuing trend points to a lasting producer change, not a one-off outage.",
+         "Was there a producer deploy or schema change before b0030? Change events are unavailable at L1, so this cannot be checked from the current evidence."
+        ]
+       },
+       "id": "toolu_01LwQNjr76HDtwTdDUBddurd",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5800,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1162,
+      "total_tokens": 6962
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01RoTzHyNPTv3jSGDdRiqNFV",
+       "input": {
+        "actions": [
+         {
+          "artifact": "incident: inc:b0030:raw.orders\nbatch: b0030\nstatus: PARTIAL - do not consume\nreason: src.orders_service outage; PL and UA absent; rows 512 vs baseline 551-615\naffected: raw.orders, staging.orders_enriched, mart.daily_revenue, mart.customer_segments\nactions: mark batch b0030 as quarantined in the catalog; notify team-finance-analytics (tier-1 mart.daily_revenue) and team-marketing-analytics that revenue and segment figures for b0030 are understated for PL and UA until re-delivery",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue is tier-1 and currently shows understated revenue for PL and UA; consumers must not act on it until b0030 is restored. Non-destructive hold, so it is safe to apply immediately.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as partial and hold consumers of mart.daily_revenue and mart.customer_segments"
+         },
+         {
+          "artifact": "Owner: src.orders_service producer team (contact via team-data-platform on-call).\nWhat to do: 1) Confirm the outage window and root cause for the missing PL and UA orders in batch b0030. 2) Re-export batch b0030 with all countries (expected roughly 550-615 rows, including PL and UA at their usual ~10% and ~8% shares). 3) Confirm the re-export to team-data-platform before the platform reloads.\nThen team-data-platform: re-run load_orders for b0030 with the complete export, then re-run build_orders_enriched and build_daily_revenue for b0030, and verify PL and UA shares and row count against the baseline before releasing the quarantine.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The root cause is upstream of raw.orders (a partial producer outage). Only the producer can supply the missing orders; the platform cannot recreate them from the existing skewed data.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Ask team-data-platform's producer owner (src.orders_service) to re-deliver the complete batch b0030"
+         },
+         {
+          "artifact": "dataset: raw.orders\nchecks:\n  - name: country_mix_shift_vs_history\n    type: distribution\n    column: country\n    baseline: trailing 8 batches\n    metric: total_variation\n    severity: sev1\n    threshold: 0.10\n  - name: expected_countries_present\n    type: set_coverage\n    column: country\n    expected: [US, DE, GB, PL, UA, ES]\n    min_share_each: 0.02\n    scope: per batch\n    severity: sev1\n  - name: row_count_vs_history\n    type: row_count\n    baseline: trailing 8 batches\n    min_ratio: 0.85\n    severity: sev2",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The skew (PL 10%->0%, UA 8%->0%) went undetected at the raw layer and only surfaced downstream. A per-batch country coverage and mix check at load time blocks partial batches before they reach staging and marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add a per-country completeness check on raw.orders"
+         },
+         {
+          "artifact": "route: team-data-platform on-call + src.orders_service owner\ntrigger: any failure of checks country_mix_shift_vs_history, expected_countries_present, or row_count_vs_history on raw.orders\nmessage: 'raw.orders batch {batch_id} looks partial: check src.orders_service export completeness before downstream builds run'\nblock_downstream: true (hold load_orders promotion to staging.orders_enriched and mart.daily_revenue until acknowledged)",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Makes a recurrence detectable at ingest, with the producer notified directly, instead of after the revenue mart has been built.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Alert producer owner and platform on-call on partial source batches"
+         }
+        ],
+        "summary": "Batch b0030 is incomplete at the source: PL and UA orders are missing from raw.orders (512 rows vs ~550-615 baseline), and the skew propagated to staging.orders_enriched and mart.daily_revenue. Containment holds the affected mart and staging outputs, correction is an escalation to the producer team to re-deliver b0030 and a re-run of the load and downstream builds, and prevention adds per-country completeness checks on raw.orders so partial batches are caught at load time."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27919-6f31-73ae-9f3a-4c940a14fd43-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JLVdjnRVEG62qqbGFu",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3008,
+       "output_tokens": 1640,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "incident: inc:b0030:raw.orders\nbatch: b0030\nstatus: PARTIAL - do not consume\nreason: src.orders_service outage; PL and UA absent; rows 512 vs baseline 551-615\naffected: raw.orders, staging.orders_enriched, mart.daily_revenue, mart.customer_segments\nactions: mark batch b0030 as quarantined in the catalog; notify team-finance-analytics (tier-1 mart.daily_revenue) and team-marketing-analytics that revenue and segment figures for b0030 are understated for PL and UA until re-delivery",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue is tier-1 and currently shows understated revenue for PL and UA; consumers must not act on it until b0030 is restored. Non-destructive hold, so it is safe to apply immediately.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0030 as partial and hold consumers of mart.daily_revenue and mart.customer_segments"
+         },
+         {
+          "artifact": "Owner: src.orders_service producer team (contact via team-data-platform on-call).\nWhat to do: 1) Confirm the outage window and root cause for the missing PL and UA orders in batch b0030. 2) Re-export batch b0030 with all countries (expected roughly 550-615 rows, including PL and UA at their usual ~10% and ~8% shares). 3) Confirm the re-export to team-data-platform before the platform reloads.\nThen team-data-platform: re-run load_orders for b0030 with the complete export, then re-run build_orders_enriched and build_daily_revenue for b0030, and verify PL and UA shares and row count against the baseline before releasing the quarantine.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The root cause is upstream of raw.orders (a partial producer outage). Only the producer can supply the missing orders; the platform cannot recreate them from the existing skewed data.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.orders",
+          "title": "Ask team-data-platform's producer owner (src.orders_service) to re-deliver the complete batch b0030"
+         },
+         {
+          "artifact": "dataset: raw.orders\nchecks:\n  - name: country_mix_shift_vs_history\n    type: distribution\n    column: country\n    baseline: trailing 8 batches\n    metric: total_variation\n    severity: sev1\n    threshold: 0.10\n  - name: expected_countries_present\n    type: set_coverage\n    column: country\n    expected: [US, DE, GB, PL, UA, ES]\n    min_share_each: 0.02\n    scope: per batch\n    severity: sev1\n  - name: row_count_vs_history\n    type: row_count\n    baseline: trailing 8 batches\n    min_ratio: 0.85\n    severity: sev2",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The skew (PL 10%->0%, UA 8%->0%) went undetected at the raw layer and only surfaced downstream. A per-batch country coverage and mix check at load time blocks partial batches before they reach staging and marts.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Add a per-country completeness check on raw.orders"
+         },
+         {
+          "artifact": "route: team-data-platform on-call + src.orders_service owner\ntrigger: any failure of checks country_mix_shift_vs_history, expected_countries_present, or row_count_vs_history on raw.orders\nmessage: 'raw.orders batch {batch_id} looks partial: check src.orders_service export completeness before downstream builds run'\nblock_downstream: true (hold load_orders promotion to staging.orders_enriched and mart.daily_revenue until acknowledged)",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "Makes a recurrence detectable at ingest, with the producer notified directly, instead of after the revenue mart has been built.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.orders",
+          "title": "Alert producer owner and platform on-call on partial source batches"
+         }
+        ],
+        "summary": "Batch b0030 is incomplete at the source: PL and UA orders are missing from raw.orders (512 rows vs ~550-615 baseline), and the skew propagated to staging.orders_enriched and mart.daily_revenue. Containment holds the affected mart and staging outputs, correction is an escalation to the producer team to re-deliver b0030 and a re-run of the load and downstream builds, and prevention adds per-country completeness checks on raw.orders so partial batches are caught at load time."
+       },
+       "id": "toolu_01RoTzHyNPTv3jSGDdRiqNFV",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3008,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1640,
+      "total_tokens": 4648
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

@@ -1,0 +1,635 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0031:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Pq7YPqZwU2rxbiw9HM1DnT",
+       "input": {
+        "run_id": "6bc3c4af-d20b-42fd-9302-6ea42e81a19c"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Pfytr25LnoTBCf7q2MThDw",
+       "input": {
+        "run_id": "697f4d3d-eb3c-4cf5-87e7-246638c8838c"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01H9boXHMUH3obZZbWYwMjR2",
+       "input": {
+        "dataset": "raw.payments"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27913-6b6f-73bb-be79-c5da78c06606-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HqSZsmu7hKL2WBgNKY",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4054,
+       "output_tokens": 197,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "6bc3c4af-d20b-42fd-9302-6ea42e81a19c"
+       },
+       "id": "toolu_01Pq7YPqZwU2rxbiw9HM1DnT",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "697f4d3d-eb3c-4cf5-87e7-246638c8838c"
+       },
+       "id": "toolu_01Pfytr25LnoTBCf7q2MThDw",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01H9boXHMUH3obZZbWYwMjR2",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4054,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 197,
+      "total_tokens": 4251
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01QtjsRt4YkukSeW1hsMguSF",
+       "input": {
+        "run_id": "2c12afec-a1f7-4533-93c4-d3a67b73bda8"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01J4b72hfrfMEvFwGn64bs8B",
+       "input": {
+        "batches": 3,
+        "column": "payment_id",
+        "dataset": "raw.payments"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27913-7050-77c1-a40e-6006906b3a04-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HqXcjvsDa9s7StJRhM",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4551,
+       "output_tokens": 166,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "2c12afec-a1f7-4533-93c4-d3a67b73bda8"
+       },
+       "id": "toolu_01QtjsRt4YkukSeW1hsMguSF",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "batches": 3,
+        "column": "payment_id",
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01J4b72hfrfMEvFwGn64bs8B",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4551,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 166,
+      "total_tokens": 4717
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01LJKbzJvUQai3Zs57bz3MXY",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "duplicate_load",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change or semantic_change in src.payments_api",
+            "reason": "The payment_id null rate stays 0.0 and the anomaly is in row count and duplicate keys, not in column meaning or type; no change events are available, and the upstream source is not profiled for b0031 so this cannot be confirmed directly."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.1.0 or build_daily_revenue v1.0.2",
+            "reason": "raw.payments is already at 1292 rows with 646 duplicate payment_ids before any downstream job runs, so the defect originates at the raw load. The downstream jobs only propagate it."
+           },
+           {
+            "alternative": "Genuine volume surge (upstream_delay or real traffic growth)",
+            "reason": "Exactly 2x duplication of keys (646 duplicates among 1292) is an artifact of reloading, not organic growth; a real surge would produce unique payment_ids."
+           }
+          ],
+          "statement": "Batch b0031 of raw.payments was loaded twice (the same payments were ingested twice), roughly doubling row count to 1292 versus a baseline of about 576. Each payment_id appears exactly twice (646 duplicates among 1292 rows, i.e. ~646 unique payments, consistent with the normal ~570-row batch size). The duplication propagates downstream to staging.orders_enriched (1310 rows, 646 duplicate order_ids) and inflates mart.daily_revenue order_count and gross_revenue.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0031/volume/_/learned/row_count",
+           "finding:raw.payments/b0031/uniqueness/payment_id/declared",
+           "finding:staging.orders_enriched/b0031/uniqueness/order_id/declared",
+           "finding:mart.daily_revenue/b0031/outlier/order_count/learned/mean",
+           "finding:mart.daily_revenue/b0031/outlier/gross_revenue/learned/mean",
+           "profile_history:raw.payments:rows",
+           "run:6bc3c4af-d20b-42fd-9302-6ea42e81a19c",
+           "run:697f4d3d-eb3c-4cf5-87e7-246638c8838c"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.4,
+          "ruled_out": [
+           {
+            "alternative": "Source-side duplication",
+            "reason": "Two load_payments runs for the same batch within three minutes are the most direct signal of a re-run, which is a load-side mechanism."
+           }
+          ],
+          "statement": "The load_payments v1.0.0 job wrote batch b0031 twice (two runs at 08:06 and 08:09 both processed b0031), which is a pipeline-side defect in the load job rather than in the source.",
+          "supporting_evidence": [
+           "run:6bc3c4af-d20b-42fd-9302-6ea42e81a19c",
+           "run:697f4d3d-eb3c-4cf5-87e7-246638c8838c"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did load_payments run twice for batch b0031 (the two runs at 08:06 and 08:09), or was there a single run? Are the row sets identical?",
+         "Does src.payments_api itself send duplicate payment records for this batch? The upstream source is not profiled for b0031.",
+         "Do the duplicated payment_id rows have identical content, or do they differ (e.g. retries with new timestamps)?",
+         "Was there a retry or manual replay of b0031 that explains the second load?"
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27913-74c4-73ff-88f1-d26fd0b06eb9-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3HqcUgWc5uewVLuSnKU",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4080,
+       "output_tokens": 1211,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "duplicate_load",
+          "confidence": 0.8,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change or semantic_change in src.payments_api",
+            "reason": "The payment_id null rate stays 0.0 and the anomaly is in row count and duplicate keys, not in column meaning or type; no change events are available, and the upstream source is not profiled for b0031 so this cannot be confirmed directly."
+           },
+           {
+            "alternative": "transformation_bug in build_orders_enriched v1.1.0 or build_daily_revenue v1.0.2",
+            "reason": "raw.payments is already at 1292 rows with 646 duplicate payment_ids before any downstream job runs, so the defect originates at the raw load. The downstream jobs only propagate it."
+           },
+           {
+            "alternative": "Genuine volume surge (upstream_delay or real traffic growth)",
+            "reason": "Exactly 2x duplication of keys (646 duplicates among 1292) is an artifact of reloading, not organic growth; a real surge would produce unique payment_ids."
+           }
+          ],
+          "statement": "Batch b0031 of raw.payments was loaded twice (the same payments were ingested twice), roughly doubling row count to 1292 versus a baseline of about 576. Each payment_id appears exactly twice (646 duplicates among 1292 rows, i.e. ~646 unique payments, consistent with the normal ~570-row batch size). The duplication propagates downstream to staging.orders_enriched (1310 rows, 646 duplicate order_ids) and inflates mart.daily_revenue order_count and gross_revenue.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0031/volume/_/learned/row_count",
+           "finding:raw.payments/b0031/uniqueness/payment_id/declared",
+           "finding:staging.orders_enriched/b0031/uniqueness/order_id/declared",
+           "finding:mart.daily_revenue/b0031/outlier/order_count/learned/mean",
+           "finding:mart.daily_revenue/b0031/outlier/gross_revenue/learned/mean",
+           "profile_history:raw.payments:rows",
+           "run:6bc3c4af-d20b-42fd-9302-6ea42e81a19c",
+           "run:697f4d3d-eb3c-4cf5-87e7-246638c8838c"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.4,
+          "ruled_out": [
+           {
+            "alternative": "Source-side duplication",
+            "reason": "Two load_payments runs for the same batch within three minutes are the most direct signal of a re-run, which is a load-side mechanism."
+           }
+          ],
+          "statement": "The load_payments v1.0.0 job wrote batch b0031 twice (two runs at 08:06 and 08:09 both processed b0031), which is a pipeline-side defect in the load job rather than in the source.",
+          "supporting_evidence": [
+           "run:6bc3c4af-d20b-42fd-9302-6ea42e81a19c",
+           "run:697f4d3d-eb3c-4cf5-87e7-246638c8838c"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Did load_payments run twice for batch b0031 (the two runs at 08:06 and 08:09), or was there a single run? Are the row sets identical?",
+         "Does src.payments_api itself send duplicate payment records for this batch? The upstream source is not profiled for b0031.",
+         "Do the duplicated payment_id rows have identical content, or do they differ (e.g. retries with new timestamps)?",
+         "Was there a retry or manual replay of b0031 that explains the second load?"
+        ]
+       },
+       "id": "toolu_01LJKbzJvUQai3Zs57bz3MXY",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4080,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1211,
+      "total_tokens": 5291
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01DGG8bdkuAgLqCUFnvZarfz",
+       "input": {
+        "actions": [
+         {
+          "artifact": "Notify team-finance-analytics and team-marketing-analytics that mart.daily_revenue and mart.customer_segments are overstated for batch b0031 (about 2x order_count and gross_revenue). Ask them to suspend dashboards, exports and finance reporting that read b0031-derived rows until the correction is confirmed.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Revenue and segment figures are inflated by roughly 2x until the duplicate rows are removed; consumers must not act on them while the sev1 is open.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold tier-1 and downstream consumers for batch b0031"
+         },
+         {
+          "artifact": "scheduler: load_payments\n  action: hold\n  batch_filter: batch_id = 'b0031'\n  note: do not re-trigger b0031 until the duplicate-load root cause is confirmed by data-platform on-call",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "The duplicate came from two completed runs of the same batch; preventing a third run stops further duplication while the fix is applied.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Pause load_payments scheduling for batch b0031 re-runs"
+         },
+         {
+          "artifact": "DELETE FROM raw.payments p USING (SELECT ctid AS keep_ctid, payment_id FROM (SELECT ctid, payment_id, row_number() OVER (PARTITION BY payment_id ORDER BY loaded_at, ctid) AS rn FROM raw.payments WHERE batch_id = 'b0031') x WHERE x.rn > 1) d WHERE p.ctid = d.keep_ctid AND p.batch_id = 'b0031'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Each payment_id in b0031 appears exactly twice; keeping the first-loaded copy restores about 646 unique rows, consistent with the normal batch size. Filtered to batch b0031 only.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Remove duplicate b0031 rows from raw.payments"
+         },
+         {
+          "artifact": "DELETE FROM staging.orders_enriched o WHERE o.batch_id = 'b0031' AND o.ctid NOT IN (SELECT min(e.ctid) FROM staging.orders_enriched e WHERE e.batch_id = 'b0031' GROUP BY e.order_id)",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Removes the 646 duplicate order_id rows created from the duplicated payments in b0031, keeping one row per order. Batch-scoped. Follow with the job rerun described in the mart rebuild action if the remaining rows need reconciling against raw.payments.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild staging.orders_enriched rows for b0031 from de-duplicated payments"
+         },
+         {
+          "artifact": "Ask team-data-platform to re-run build_daily_revenue v1.0.2 and the customer_segments build for batch b0031 against the cleaned staging.orders_enriched, replacing the inflated b0031 rows. Verify order_count and gross_revenue return to baseline (about 74 orders and about 5.6k gross per day for the affected date range) before releasing the hold.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Mart rows carry the duplicated counts and must be recomputed from clean upstream data; recomputing is safer than subtracting sums by hand and keeps lineage intact.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild mart.daily_revenue and mart.customer_segments for b0031 after the cleanup"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: no_duplicate_payment_id_per_batch\n    type: uniqueness\n    columns: [payment_id]\n    scope: batch_id\n    severity: sev1\n    block_downstream: true\n  - name: batch_row_count_vs_baseline\n    type: volume\n    metric: row_count\n    baseline: rolling_median_10_batches\n    max_ratio: 1.5\n    severity: sev2",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "A key-uniqueness check per batch and a row-count ratio bound would have caught the 2x batch before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Add duplicate-key and batch-volume checks on raw.payments"
+         },
+         {
+          "artifact": "load_payments v1.0.1 change: before insert, check whether batch_id already exists in raw.payments with status completed; if so, abort with error 'batch already loaded' unless an explicit --replace flag is set, in which case delete the existing batch rows in the same transaction before insert. Add a unique constraint or ledger on (batch_id, source_file_hash) in the load ledger.",
+          "kind": "config",
+          "phase": "prevention",
+          "rationale": "Two completed runs for b0031 at 08:06 and 08:09 show the loader accepts a re-run of an already loaded batch; making the load idempotent removes the cause.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Make load_payments idempotent per batch_id"
+         }
+        ],
+        "summary": "Batch b0031 of raw.payments was loaded twice by load_payments v1.0.0 (two runs 08:06 and 08:09), doubling rows and duplicating every payment_id, which propagated into staging.orders_enriched and mart.daily_revenue/customer_segments. Contain by flagging the affected batch and holding downstream consumers, remove the duplicate b0031 rows from the warehouse, rebuild the downstream batch, and add an idempotency guard and duplicate-batch check so a re-run cannot reload the same batch."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27913-8a7d-768c-ba6f-b30e64c00c04-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3Hr2FRdBAKZtdTNU31Y",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3009,
+       "output_tokens": 2071,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "Notify team-finance-analytics and team-marketing-analytics that mart.daily_revenue and mart.customer_segments are overstated for batch b0031 (about 2x order_count and gross_revenue). Ask them to suspend dashboards, exports and finance reporting that read b0031-derived rows until the correction is confirmed.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "Revenue and segment figures are inflated by roughly 2x until the duplicate rows are removed; consumers must not act on them while the sev1 is open.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold tier-1 and downstream consumers for batch b0031"
+         },
+         {
+          "artifact": "scheduler: load_payments\n  action: hold\n  batch_filter: batch_id = 'b0031'\n  note: do not re-trigger b0031 until the duplicate-load root cause is confirmed by data-platform on-call",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "The duplicate came from two completed runs of the same batch; preventing a third run stops further duplication while the fix is applied.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Pause load_payments scheduling for batch b0031 re-runs"
+         },
+         {
+          "artifact": "DELETE FROM raw.payments p USING (SELECT ctid AS keep_ctid, payment_id FROM (SELECT ctid, payment_id, row_number() OVER (PARTITION BY payment_id ORDER BY loaded_at, ctid) AS rn FROM raw.payments WHERE batch_id = 'b0031') x WHERE x.rn > 1) d WHERE p.ctid = d.keep_ctid AND p.batch_id = 'b0031'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Each payment_id in b0031 appears exactly twice; keeping the first-loaded copy restores about 646 unique rows, consistent with the normal batch size. Filtered to batch b0031 only.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Remove duplicate b0031 rows from raw.payments"
+         },
+         {
+          "artifact": "DELETE FROM staging.orders_enriched o WHERE o.batch_id = 'b0031' AND o.ctid NOT IN (SELECT min(e.ctid) FROM staging.orders_enriched e WHERE e.batch_id = 'b0031' GROUP BY e.order_id)",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Removes the 646 duplicate order_id rows created from the duplicated payments in b0031, keeping one row per order. Batch-scoped. Follow with the job rerun described in the mart rebuild action if the remaining rows need reconciling against raw.payments.",
+          "reversible": false,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Rebuild staging.orders_enriched rows for b0031 from de-duplicated payments"
+         },
+         {
+          "artifact": "Ask team-data-platform to re-run build_daily_revenue v1.0.2 and the customer_segments build for batch b0031 against the cleaned staging.orders_enriched, replacing the inflated b0031 rows. Verify order_count and gross_revenue return to baseline (about 74 orders and about 5.6k gross per day for the affected date range) before releasing the hold.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "Mart rows carry the duplicated counts and must be recomputed from clean upstream data; recomputing is safer than subtracting sums by hand and keeps lineage intact.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Rebuild mart.daily_revenue and mart.customer_segments for b0031 after the cleanup"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: no_duplicate_payment_id_per_batch\n    type: uniqueness\n    columns: [payment_id]\n    scope: batch_id\n    severity: sev1\n    block_downstream: true\n  - name: batch_row_count_vs_baseline\n    type: volume\n    metric: row_count\n    baseline: rolling_median_10_batches\n    max_ratio: 1.5\n    severity: sev2",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "A key-uniqueness check per batch and a row-count ratio bound would have caught the 2x batch before downstream jobs ran.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Add duplicate-key and batch-volume checks on raw.payments"
+         },
+         {
+          "artifact": "load_payments v1.0.1 change: before insert, check whether batch_id already exists in raw.payments with status completed; if so, abort with error 'batch already loaded' unless an explicit --replace flag is set, in which case delete the existing batch rows in the same transaction before insert. Add a unique constraint or ledger on (batch_id, source_file_hash) in the load ledger.",
+          "kind": "config",
+          "phase": "prevention",
+          "rationale": "Two completed runs for b0031 at 08:06 and 08:09 show the loader accepts a re-run of an already loaded batch; making the load idempotent removes the cause.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Make load_payments idempotent per batch_id"
+         }
+        ],
+        "summary": "Batch b0031 of raw.payments was loaded twice by load_payments v1.0.0 (two runs 08:06 and 08:09), doubling rows and duplicating every payment_id, which propagated into staging.orders_enriched and mart.daily_revenue/customer_segments. Contain by flagging the affected batch and holding downstream consumers, remove the duplicate b0031 rows from the warehouse, rebuild the downstream batch, and add an idempotency guard and duplicate-batch check so a re-run cannot reload the same batch."
+       },
+       "id": "toolu_01DGG8bdkuAgLqCUFnvZarfz",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3009,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 2071,
+      "total_tokens": 5080
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

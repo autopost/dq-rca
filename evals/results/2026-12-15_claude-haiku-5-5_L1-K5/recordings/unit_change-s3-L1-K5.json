@@ -1,0 +1,660 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0028:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_016a7oyLAQez31vXLxxuafui",
+       "input": {
+        "dataset": "raw.payments"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01UKeMLx3UhNFRcA3d59kXjo",
+       "input": {
+        "run_id": "fac8f8a0-8093-423a-a561-233d988fa2a1"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791b-3e11-70ef-a7c0-f411c95f8819-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JVEsEKZamkU6dY9vDh",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4597,
+       "output_tokens": 120,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_016a7oyLAQez31vXLxxuafui",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "fac8f8a0-8093-423a-a561-233d988fa2a1"
+       },
+       "id": "toolu_01UKeMLx3UhNFRcA3d59kXjo",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4597,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 120,
+      "total_tokens": 4717
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_019A8YNiq4mn1xiiH38f9MDf",
+       "input": {
+        "run_id": "42371451-1ce8-4af6-affa-302eab1f7b21"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01J3UHznmMCscUF9ADF1Tccr",
+       "input": {
+        "columns": [
+         "amount"
+        ],
+        "dataset": "raw.payments"
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791b-42a2-70ec-a6ce-2d9b341d3640-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JVKFeqH1KB6A9ApQ5r",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4918,
+       "output_tokens": 142,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "42371451-1ce8-4af6-affa-302eab1f7b21"
+       },
+       "id": "toolu_019A8YNiq4mn1xiiH38f9MDf",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "columns": [
+         "amount"
+        ],
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01J3UHznmMCscUF9ADF1Tccr",
+       "name": "sample_rows",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4918,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 142,
+      "total_tokens": 5060
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01H8hWJnsZpTphxhdf1BCha5",
+       "input": {
+        "batches": 3,
+        "column": "amount",
+        "dataset": "raw.payments"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791b-46c1-72e7-8af1-ddaaeb1a5c40-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JVPn1WLNakuZKm3pL4",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5311,
+       "output_tokens": 90,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 3,
+        "column": "amount",
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01H8hWJnsZpTphxhdf1BCha5",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5311,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 90,
+      "total_tokens": 5401
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01SjXiXaK7Y2w8VAgMQjs9Ln",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "semantic_change",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments",
+            "reason": "load_payments ran at v1.0.0 with no version change, and the profile history shows no shift in earlier batches under the same job; the values are already inflated in raw.payments before any downstream job. Upstream of raw is src.payments_api, which is not profiled, so a load-stage bug cannot be fully excluded though."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "reason": "The version change is real, but the raw.payments and staging.orders_enriched amount distributions are already shifted before this job ran (staging ran at 05:15, daily_revenue at 05:20), and the origin is raw.payments, not mart.daily_revenue. The mart shift is a downstream amplification."
+           },
+           {
+            "alternative": "duplicate_load",
+            "reason": "Row count 587 is within the normal range (553-633) and the shift is in the value distribution (p50, p95), not a row multiplication."
+           },
+           {
+            "alternative": "upstream_outage",
+            "reason": "Row count is normal and no nulls; data is arriving, not missing."
+           },
+           {
+            "alternative": "upstream_delay",
+            "reason": "Lag is 1 minute in all batches including b0028; the anomaly is in values, not timing."
+           }
+          ],
+          "statement": "Upstream payments API (src.payments_api) changed the unit or encoding of 'amount' in batch b0028 (e.g., cents instead of currency units, ~100x scale), so raw.payments.amount values are inflated and propagate downstream. The origin is raw.payments, and the p50 jump from ~63 to 5844 (about 92x) with unchanged row count, null rate, and lag points to a scale change rather than a logic error in a job.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0028/outlier/amount/learned/p50: p50 5844 vs baseline 61.01",
+           "profile_history:raw.payments:amount: b0021-b0027 p50 stable 59-64, then b0028 jumps to 5844 with rows=587 (in normal range), null_rate 0.0, lag 1 min",
+           "finding:raw.payments/b0028/range/amount/declared/maximum: max 62203 exceeds declared [0, 10000]",
+           "finding:staging.orders_enriched/b0028/outlier/paid_amount/learned/p50: same shift propagates unchanged to staging, so the shift enters before staging",
+           "run:fac8f8a0-8093-423a-a561-233d988fa2a1: load_payments v1.0.0 unchanged version, completed"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "semantic_change at source",
+            "reason": "Sampled rows are not clearly scaled, which is a point against a uniform unit change; the shift may be partial and concentrated in a subset of rows."
+           }
+          ],
+          "statement": "A defect in the load_payments job or its handling of amounts (e.g., incorrect multiplication or currency conversion) inflated raw.payments.amount in batch b0028.",
+          "supporting_evidence": [
+           "run:fac8f8a0-8093-423a-a561-233d988fa2a1: load_payments processed b0028 and is the only job between src.payments_api and raw.payments",
+           "sample:raw.payments@b0028: sampled values (727, 739, 870, 1117, 1174) look like ordinary amounts, which is inconsistent with a uniform 100x scale"
+          ]
+         }
+        ],
+        "open_questions": "[\"Is the b0028 inflation uniform (all rows scaled ~100x, consistent with cents) or concentrated in a subset of rows (e.g., a specific merchant, currency, or payment type)? Sample only showed 5 low values.\",\"Did src.payments_api change any schema, unit, currency, or encoding for batch b0028? Change events are not available at L1.\",\"Is there a change in load_payments config or currency conversion logic in b0028 that could explain the shift?\",\"Does the max of 62203 correspond to a specific currency or a subset of rows with large values?\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791b-49c7-77f4-a215-949348c6a0d0-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JVT6C2aVLwnfowSFPJ",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4652,
+       "output_tokens": 1400,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "semantic_change",
+          "confidence": 0.6,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments",
+            "reason": "load_payments ran at v1.0.0 with no version change, and the profile history shows no shift in earlier batches under the same job; the values are already inflated in raw.payments before any downstream job. Upstream of raw is src.payments_api, which is not profiled, so a load-stage bug cannot be fully excluded though."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "reason": "The version change is real, but the raw.payments and staging.orders_enriched amount distributions are already shifted before this job ran (staging ran at 05:15, daily_revenue at 05:20), and the origin is raw.payments, not mart.daily_revenue. The mart shift is a downstream amplification."
+           },
+           {
+            "alternative": "duplicate_load",
+            "reason": "Row count 587 is within the normal range (553-633) and the shift is in the value distribution (p50, p95), not a row multiplication."
+           },
+           {
+            "alternative": "upstream_outage",
+            "reason": "Row count is normal and no nulls; data is arriving, not missing."
+           },
+           {
+            "alternative": "upstream_delay",
+            "reason": "Lag is 1 minute in all batches including b0028; the anomaly is in values, not timing."
+           }
+          ],
+          "statement": "Upstream payments API (src.payments_api) changed the unit or encoding of 'amount' in batch b0028 (e.g., cents instead of currency units, ~100x scale), so raw.payments.amount values are inflated and propagate downstream. The origin is raw.payments, and the p50 jump from ~63 to 5844 (about 92x) with unchanged row count, null rate, and lag points to a scale change rather than a logic error in a job.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0028/outlier/amount/learned/p50: p50 5844 vs baseline 61.01",
+           "profile_history:raw.payments:amount: b0021-b0027 p50 stable 59-64, then b0028 jumps to 5844 with rows=587 (in normal range), null_rate 0.0, lag 1 min",
+           "finding:raw.payments/b0028/range/amount/declared/maximum: max 62203 exceeds declared [0, 10000]",
+           "finding:staging.orders_enriched/b0028/outlier/paid_amount/learned/p50: same shift propagates unchanged to staging, so the shift enters before staging",
+           "run:fac8f8a0-8093-423a-a561-233d988fa2a1: load_payments v1.0.0 unchanged version, completed"
+          ]
+         },
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.25,
+          "ruled_out": [
+           {
+            "alternative": "semantic_change at source",
+            "reason": "Sampled rows are not clearly scaled, which is a point against a uniform unit change; the shift may be partial and concentrated in a subset of rows."
+           }
+          ],
+          "statement": "A defect in the load_payments job or its handling of amounts (e.g., incorrect multiplication or currency conversion) inflated raw.payments.amount in batch b0028.",
+          "supporting_evidence": [
+           "run:fac8f8a0-8093-423a-a561-233d988fa2a1: load_payments processed b0028 and is the only job between src.payments_api and raw.payments",
+           "sample:raw.payments@b0028: sampled values (727, 739, 870, 1117, 1174) look like ordinary amounts, which is inconsistent with a uniform 100x scale"
+          ]
+         }
+        ],
+        "open_questions": "[\"Is the b0028 inflation uniform (all rows scaled ~100x, consistent with cents) or concentrated in a subset of rows (e.g., a specific merchant, currency, or payment type)? Sample only showed 5 low values.\",\"Did src.payments_api change any schema, unit, currency, or encoding for batch b0028? Change events are not available at L1.\",\"Is there a change in load_payments config or currency conversion logic in b0028 that could explain the shift?\",\"Does the max of 62203 correspond to a specific currency or a subset of rows with large values?\"]}]"
+       },
+       "id": "toolu_01SjXiXaK7Y2w8VAgMQjs9Ln",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4652,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1400,
+      "total_tokens": 6052
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_014qRwAF8PutoAmR8DrJwdGy",
+       "input": {
+        "actions": [
+         {
+          "artifact": "UPDATE raw.payments SET status = 'quarantined' WHERE batch_id = 'b0028'",
+          "kind": "sql",
+          "phase": "containment",
+          "rationale": "Stops the inflated amounts being consumed while the fix is decided. Reversible by restoring the original status values, which should be captured before running. Note: this overwrites the status field, so a copy of the original statuses should be taken first.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Flag b0028 rows in raw.payments as quarantined"
+         },
+         {
+          "artifact": "notify: team-finance-analytics, team-marketing-analytics, team-data-platform \u2014 mart.daily_revenue, mart.customer_segments and staging.orders_enriched contain batch_id b0028 with amounts inflated ~100x; do not publish or report from these until b0028 is corrected and rebuilt.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue is tier-1 and finance reporting is affected; holding consumers limits damage while downstream rows are rebuilt.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of b0028 in marts and staging"
+         },
+         {
+          "artifact": "Owner: src.payments_api producer team. Confirm whether batch b0028 was emitted with amounts in cents (max 62203, p50 5844 vs baseline ~63). If confirmed, re-emit b0028 in currency units or provide a verified divisor, and state the release change that caused it. Data platform then reloads b0028 via load_payments.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The root cause sits in the producer release, outside the data platform. Only the producer can confirm the unit change and supply correct values.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Payments API owners to confirm and correct the amount encoding for b0028"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100.0 WHERE batch_id = 'b0028'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Only apply after the producer confirms cents encoding; reverses the ~100x inflation for the affected batch only. Downstream marts and staging must then be rebuilt for b0028.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Restore currency-unit scale for b0028 amounts once confirmed as cents"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: amount_p50_within_baseline\n    type: distribution\n    column: amount\n    metric: p50\n    baseline: rolling_median_last_10_batches\n    max_relative_deviation: 0.5\n    severity: sev1\n  - name: amount_max_declared_range\n    type: range\n    column: amount\n    min: 0.0\n    max: 10000.0\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The declared range check already fired on 62203 but the incident was only flagged after propagation. A tight distribution check on p50 would catch a ~100x scale change at the load step before any downstream job runs.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Tighten amount scale check on raw.payments"
+         }
+        ],
+        "summary": "Batch b0028 of raw.payments carries amounts about 100x inflated, most likely because the upstream payments API switched 'amount' to cents for that batch. Contain by quarantining b0028 in raw and downstream marts, correct values by restoring the currency-unit scale only for b0028 after upstream confirms, and escalate to the payments API owners with a scale check added to prevent recurrence."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791b-62c2-7058-b2f8-7475b67813ed-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JVvUDyPkfuURCToH4m",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 2986,
+       "output_tokens": 1310,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "UPDATE raw.payments SET status = 'quarantined' WHERE batch_id = 'b0028'",
+          "kind": "sql",
+          "phase": "containment",
+          "rationale": "Stops the inflated amounts being consumed while the fix is decided. Reversible by restoring the original status values, which should be captured before running. Note: this overwrites the status field, so a copy of the original statuses should be taken first.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Flag b0028 rows in raw.payments as quarantined"
+         },
+         {
+          "artifact": "notify: team-finance-analytics, team-marketing-analytics, team-data-platform \u2014 mart.daily_revenue, mart.customer_segments and staging.orders_enriched contain batch_id b0028 with amounts inflated ~100x; do not publish or report from these until b0028 is corrected and rebuilt.",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "mart.daily_revenue is tier-1 and finance reporting is affected; holding consumers limits damage while downstream rows are rebuilt.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hold consumers of b0028 in marts and staging"
+         },
+         {
+          "artifact": "Owner: src.payments_api producer team. Confirm whether batch b0028 was emitted with amounts in cents (max 62203, p50 5844 vs baseline ~63). If confirmed, re-emit b0028 in currency units or provide a verified divisor, and state the release change that caused it. Data platform then reloads b0028 via load_payments.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The root cause sits in the producer release, outside the data platform. Only the producer can confirm the unit change and supply correct values.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Payments API owners to confirm and correct the amount encoding for b0028"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100.0 WHERE batch_id = 'b0028'",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Only apply after the producer confirms cents encoding; reverses the ~100x inflation for the affected batch only. Downstream marts and staging must then be rebuilt for b0028.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Restore currency-unit scale for b0028 amounts once confirmed as cents"
+         },
+         {
+          "artifact": "dataset: raw.payments\nchecks:\n  - name: amount_p50_within_baseline\n    type: distribution\n    column: amount\n    metric: p50\n    baseline: rolling_median_last_10_batches\n    max_relative_deviation: 0.5\n    severity: sev1\n  - name: amount_max_declared_range\n    type: range\n    column: amount\n    min: 0.0\n    max: 10000.0\n    severity: sev1",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The declared range check already fired on 62203 but the incident was only flagged after propagation. A tight distribution check on p50 would catch a ~100x scale change at the load step before any downstream job runs.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Tighten amount scale check on raw.payments"
+         }
+        ],
+        "summary": "Batch b0028 of raw.payments carries amounts about 100x inflated, most likely because the upstream payments API switched 'amount' to cents for that batch. Contain by quarantining b0028 in raw and downstream marts, correct values by restoring the currency-unit scale only for b0028 after upstream confirms, and escalate to the payments API owners with a scale check added to prevent recurrence."
+       },
+       "id": "toolu_014qRwAF8PutoAmR8DrJwdGy",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 2986,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1310,
+      "total_tokens": 4296
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

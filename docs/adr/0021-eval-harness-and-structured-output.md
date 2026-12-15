@@ -107,6 +107,34 @@ Reading it:
   outside the three allowed).
   These are the errors ADR-0020 exists to catch before a human sees the plan.
 
+## Repeat of L1/K5 (plan rejections recorded)
+
+The second run left L1/K5 with 5/20 plans valid on the first try, against 11/21 to
+57/66 elsewhere, and recorded no reasons. The harness now stores the critique of every
+rejected diagnosis and plan (`diagnosis_rejections`, `plan_rejections` in `runs.jsonl`),
+and L1/K5 was run again at commit `c2c0c84` with its responses recorded
+(`evals/results/2026-12-15_claude-haiku-5-5_L1-K5/`, $0.11):
+
+| Run | RCA top-1 | RCA top-3 | Grounded w/o retry | Plan valid 1st try | Plan complete |
+|---|---|---|---|---|---|
+| Second run | 17/18 | 17/18 | 18/21 | 5/20 | 20/20 |
+| Repeat | 17/18 | 18/18 | 17/21 | 16/20 | 20/20 |
+
+Same model, scenarios, seeds and agent code; only the logging differs. The 5/20 was
+run-to-run variance, not an effect of missing change events or of the tool budget, and
+first-try plan validity over about 20 plans cannot rank configurations.
+
+The rejections of the repeat, 9 in 6 plans:
+
+- job commands or prose in a `backfill` artifact (3): `RERUN …` twice, and a sentence
+  starting "Once staging b0031 is rebuilt…";
+- a missing `rationale` (5, in two plans; one plan repeated it three times);
+- one `EXPLAIN` failure: `payment_status` taken from `raw.payments` instead of
+  `staging.orders_enriched`.
+
+Four of the six plans are `late_arrival`, where the natural fix is a re-run: the
+limitation recorded in `docs/investigation.md`.
+
 ## Alternatives considered
 
 - **Separate lockstep runs per configuration.** Simpler code, twice the simulation

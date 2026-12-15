@@ -222,10 +222,11 @@ What it shows, and what it does not:
   ablation does not rank them.
 - Integration pays off in cost and noise rather than accuracy: at L0 one fault opens
   3.7 incidents on average (a storm along lineage); at L1+ exactly one.
-- First-try plan validity is low with tools, but after retries 191 of 192 plans have
-  all three phases (containment, correction, prevention).
-  The checks catch real errors: several statements in one action, job commands
-  (`RE-RUN`, `REBUILD`) written as SQL, actions missing required fields.
+- First-try plan validity varies from run to run: L1/K5 had 5/20 in this run and 16/20
+  in a repeat, so its differences between configurations are noise. After retries 191 of
+  192 plans have all three phases (containment, correction, prevention). The checks
+  catch real errors: job commands (`RERUN`, `REBUILD`) or prose written as SQL, several
+  statements in one action, a column taken from the wrong table, missing fields.
 - The first full run scored 9–16 of 18; its analysis, and the two fixes it led to, are in
   [ADR-0021](docs/adr/0021-eval-harness-and-structured-output.md).
 - The scenarios are synthetic and few. They test the reasoning chain end to end; they

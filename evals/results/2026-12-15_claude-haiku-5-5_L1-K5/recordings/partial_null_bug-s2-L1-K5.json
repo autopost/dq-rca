@@ -1,0 +1,978 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0031:staging.orders_enriched": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01Gw9AbW3WMXDHBQxnyCRhLv",
+       "input": {
+        "dataset": "staging.orders_enriched"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01NQF8JCmfdNBi1Quf4CLUJp",
+       "input": {
+        "run_a": "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+        "run_b": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-cb11-7202-b014-f6176c1cbef7-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JCa4umeGGwXcWSKCxb",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3558,
+       "output_tokens": 174,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "dataset": "staging.orders_enriched"
+       },
+       "id": "toolu_01Gw9AbW3WMXDHBQxnyCRhLv",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+        "run_b": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "id": "toolu_01NQF8JCmfdNBi1Quf4CLUJp",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3558,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 174,
+      "total_tokens": 3732
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_015pMtsV9tEHHkQKLKE6Pqr5",
+       "input": {
+        "run_id": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-d00b-7123-8f91-815046904610-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JCfBjhGhgfU6J6TKY5",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3957,
+       "output_tokens": 66,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "run:77722327-3a84-430a-bb44-26e433cc4dd3"
+       },
+       "id": "toolu_015pMtsV9tEHHkQKLKE6Pqr5",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3957,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 66,
+      "total_tokens": 4023
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01H38GSSBpdQkjy7vPdPGPPT",
+       "input": {
+        "columns": [
+         "country"
+        ],
+        "dataset": "staging.orders_enriched",
+        "limit": 5
+       },
+       "name": "sample_rows",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-d3d7-70ab-a64c-5d385afacf7c-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JCjNFhA8RXLZ7t9spo",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4134,
+       "output_tokens": 96,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "columns": [
+         "country"
+        ],
+        "dataset": "staging.orders_enriched",
+        "limit": 5
+       },
+       "id": "toolu_01H38GSSBpdQkjy7vPdPGPPT",
+       "name": "sample_rows",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4134,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 96,
+      "total_tokens": 4230
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01RKAF6C53NaniyeMwLv9oCa",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "open_questions": [
+           "Diff build_orders_enriched v1.0.2 vs v1.1.0 code, especially the country lookup or join logic.",
+           "Are the null rows concentrated on a particular source (src.orders_service vs raw.orders) or join key? Only the upstream null check was run, not a per-key breakdown.",
+           "Did the downstream jobs (build_customer_segments v1.1.0 and build_daily_revenue) also pick up the nulls in b0031? They ran after the origin, so they are likely downstream effects."
+          ],
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "schema_diff:77722327..77722327"
+            ],
+            "reason": "Upstream profile shows raw.orders and raw.payments with no nulls and no schema change at the input level; the null appears only in the output of the v1.1.0 job."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Upstream row counts are normal (566 and 553 rows) and lag is steady at 10 min across all batches."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:staging.orders_enriched:country",
+             "sample_rows:staging.orders_enriched@b0031"
+            ],
+            "reason": "Nulls are not a re-coded value; the null rate jumps from 0 in b0024-b0030 to 14.8% in one batch, which points to a discrete break, and the remaining country values look like normal codes (DE)."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed for batch b0031, changed from v1.0.2) is leaving 'country' null for about 15% of rows in staging.orders_enriched. Both inputs arrived clean, so the nulls are introduced inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "lineage:staging.orders_enriched"
+          ]
+         }
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-d7bb-70cf-83b2-251856c5a55f-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JCobzmfuEfujQgiqDL",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4336,
+       "output_tokens": 831,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "open_questions": [
+           "Diff build_orders_enriched v1.0.2 vs v1.1.0 code, especially the country lookup or join logic.",
+           "Are the null rows concentrated on a particular source (src.orders_service vs raw.orders) or join key? Only the upstream null check was run, not a per-key breakdown.",
+           "Did the downstream jobs (build_customer_segments v1.1.0 and build_daily_revenue) also pick up the nulls in b0031? They ran after the origin, so they are likely downstream effects."
+          ],
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "schema_diff:77722327..77722327"
+            ],
+            "reason": "Upstream profile shows raw.orders and raw.payments with no nulls and no schema change at the input level; the null appears only in the output of the v1.1.0 job."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Upstream row counts are normal (566 and 553 rows) and lag is steady at 10 min across all batches."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:staging.orders_enriched:country",
+             "sample_rows:staging.orders_enriched@b0031"
+            ],
+            "reason": "Nulls are not a re-coded value; the null rate jumps from 0 in b0024-b0030 to 14.8% in one batch, which points to a discrete break, and the remaining country values look like normal codes (DE)."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed for batch b0031, changed from v1.0.2) is leaving 'country' null for about 15% of rows in staging.orders_enriched. Both inputs arrived clean, so the nulls are introduced inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "lineage:staging.orders_enriched"
+          ]
+         }
+        ]
+       },
+       "id": "toolu_01RKAF6C53NaniyeMwLv9oCa",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4336,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 831,
+      "total_tokens": 5167
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01MfKJkfpd7XugtrJwpgvUeF",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "schema_diff:77722327..77722327"
+            ],
+            "reason": "Upstream profile shows raw.orders and raw.payments with no nulls and no schema change at the input level; the null appears only in the output of the v1.1.0 job."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Upstream row counts are normal (566 and 553 rows) and lag is steady at 10 min across all batches."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:staging.orders_enriched:country",
+             "sample_rows:staging.orders_enriched@b0031"
+            ],
+            "reason": "Nulls are not a re-coded value; the null rate jumps from 0 in b0024-b0030 to 14.8% in one batch, which points to a discrete break, and the remaining country values look like normal codes (DE)."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed for batch b0031, changed from v1.0.2) is leaving 'country' null for about 15% of rows in staging.orders_enriched. Both inputs arrived clean, so the nulls are introduced inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "lineage:staging.orders_enriched"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Diff build_orders_enriched v1.0.2 vs v1.1.0 code, especially the country lookup or join logic.",
+         "Are the null rows concentrated on a particular source (src.orders_service vs raw.orders) or join key? Only the upstream null check was run, not a per-key breakdown.",
+         "Did the downstream jobs (build_customer_segments v1.1.0 and build_daily_revenue) also pick up the nulls in b0031? They ran after the origin, so they are likely downstream effects."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-e76c-7340-b43c-5b73afea292d-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JD6mctoWG6Xhxw1Xi1",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5379,
+       "output_tokens": 872,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "schema_diff:77722327..77722327"
+            ],
+            "reason": "Upstream profile shows raw.orders and raw.payments with no nulls and no schema change at the input level; the null appears only in the output of the v1.1.0 job."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Upstream row counts are normal (566 and 553 rows) and lag is steady at 10 min across all batches."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:staging.orders_enriched:country",
+             "sample_rows:staging.orders_enriched@b0031"
+            ],
+            "reason": "Nulls are not a re-coded value; the null rate jumps from 0 in b0024-b0030 to 14.8% in one batch, which points to a discrete break, and the remaining country values look like normal codes (DE)."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed for batch b0031, changed from v1.0.2) is leaving 'country' null for about 15% of rows in staging.orders_enriched. Both inputs arrived clean, so the nulls are introduced inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "lineage:staging.orders_enriched"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Diff build_orders_enriched v1.0.2 vs v1.1.0 code, especially the country lookup or join logic.",
+         "Are the null rows concentrated on a particular source (src.orders_service vs raw.orders) or join key? Only the upstream null check was run, not a per-key breakdown.",
+         "Did the downstream jobs (build_customer_segments v1.1.0 and build_daily_revenue) also pick up the nulls in b0031? They ran after the origin, so they are likely downstream effects."
+        ]
+       },
+       "id": "toolu_01MfKJkfpd7XugtrJwpgvUeF",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5379,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 872,
+      "total_tokens": 6251
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01G2DJ5SpLj95QJh1G3S1eFo",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream"
+            ],
+            "reason": "Upstream profile shows raw.orders and raw.payments with no nulls and no schema change at the input level; the null appears only in the output of the v1.1.0 job."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Upstream row counts are normal (566 and 553 rows) and lag is steady at 10 min across all batches."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Nulls are not a re-coded value; the null rate jumps from 0 in b0024-b0030 to 14.8% in one batch, which points to a discrete break rather than a recoding."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed for batch b0031, changed from v1.0.2) is leaving 'country' null for about 15% of rows in staging.orders_enriched. Both inputs arrived clean, so the nulls are introduced inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "lineage:staging.orders_enriched",
+           "profile:staging.orders_enriched@b0031:upstream"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Diff build_orders_enriched v1.0.2 vs v1.1.0 code, especially the country lookup or join logic.",
+         "Are the null rows concentrated on a particular source (src.orders_service vs raw.orders) or join key? Only the upstream null check was run, not a per-key breakdown.",
+         "Did the downstream jobs (build_customer_segments v1.1.0 and build_daily_revenue) also pick up the nulls in b0031? They ran after the origin, so they are likely downstream effects."
+        ]
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-f35a-739a-af8e-aad7d6d38f6b-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JDKrRSU51ru8GNBzAa",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 6348,
+       "output_tokens": 848,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "transformation_bug",
+          "confidence": 0.7,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream"
+            ],
+            "reason": "Upstream profile shows raw.orders and raw.payments with no nulls and no schema change at the input level; the null appears only in the output of the v1.1.0 job."
+           },
+           {
+            "alternative": "upstream_outage or upstream_delay",
+            "evidence": [
+             "profile:staging.orders_enriched@b0031:upstream",
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Upstream row counts are normal (566 and 553 rows) and lag is steady at 10 min across all batches."
+           },
+           {
+            "alternative": "semantic_change",
+            "evidence": [
+             "profile_history:staging.orders_enriched:country"
+            ],
+            "reason": "Nulls are not a re-coded value; the null rate jumps from 0 in b0024-b0030 to 14.8% in one batch, which points to a discrete break rather than a recoding."
+           }
+          ],
+          "statement": "A defect in build_orders_enriched v1.1.0 (deployed for batch b0031, changed from v1.0.2) is leaving 'country' null for about 15% of rows in staging.orders_enriched. Both inputs arrived clean, so the nulls are introduced inside the job.",
+          "supporting_evidence": [
+           "finding:staging.orders_enriched/b0031/null_rate/country/learned/null_rate",
+           "finding:staging.orders_enriched/b0031/null_rate/country/declared",
+           "profile_history:staging.orders_enriched:country",
+           "run:77722327-3a84-430a-bb44-26e433cc4dd3",
+           "lineage:staging.orders_enriched",
+           "profile:staging.orders_enriched@b0031:upstream"
+          ]
+         }
+        ],
+        "open_questions": [
+         "Diff build_orders_enriched v1.0.2 vs v1.1.0 code, especially the country lookup or join logic.",
+         "Are the null rows concentrated on a particular source (src.orders_service vs raw.orders) or join key? Only the upstream null check was run, not a per-key breakdown.",
+         "Did the downstream jobs (build_customer_segments v1.1.0 and build_daily_revenue) also pick up the nulls in b0031? They ran after the origin, so they are likely downstream effects."
+        ]
+       },
+       "id": "toolu_01G2DJ5SpLj95QJh1G3S1eFo",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 6348,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 848,
+      "total_tokens": 7196
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01AWYuz7jbDke3JAKeJPXjLi",
+       "input": {
+        "actions": [
+         {
+          "artifact": "quarantine:\n  dataset: staging.orders_enriched\n  batch_id: b0031\n  status: quarantined\n  reason: country null_rate 14.8% (job build_orders_enriched v1.1.0)\nhold_consumers:\n  - mart.customer_segments (batch b0031 must not be published)\n  - mart.daily_revenue (batch b0031 must not be published; tier-1 finance consumers notified)\n",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null-country rows from reaching the tier-1 revenue mart and the segments mart while the cause is fixed. No data is changed, so it is reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Flag batch b0031 as quarantined and hold downstream marts"
+         },
+         {
+          "artifact": "Owner: team-data-platform. Pause scheduled runs of build_orders_enriched v1.1.0 until the defect is fixed. Confirm with the release owner whether any batch after b0031 has run on v1.1.0 and quarantine it the same way.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The defect is in the job and will repeat on every new batch while v1.1.0 is active.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Pause further runs of build_orders_enriched v1.1.0"
+         },
+         {
+          "artifact": "job: build_orders_enriched\nfrom_version: 1.1.0\nto_version: 1.0.2\nactions:\n  - deploy v1.0.2 (last version with 0% null country in b0024-b0030)\n  - re-run batch b0031 from raw.orders (566 rows) and raw.payments (553 rows)\n  - diff v1.1.0 vs v1.0.2 country mapping/join logic and record the defect before re-release\nverify:\n  - staging.orders_enriched b0031 country null_rate == 0\n  - row count for b0031 is in the normal range (about 550-620)",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Reverting to the known-good version restores clean country values. Fixing the defect in v1.1.0 before re-release addresses the root cause, not just the symptom.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.2 and re-run batch b0031"
+         },
+         {
+          "artifact": "team-data-platform: after the re-run of b0031 passes verification, release the hold on mart.daily_revenue and mart.customer_segments and rebuild batch b0031 in both marts from the corrected staging rows.\nteam-finance-analytics: check whether any b0031 daily_revenue figures by country were already read or reported with null country, and restate if so.\nteam-marketing-analytics: rebuild the b0031 customer segments once staging is corrected.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The marts hold b0031 only through the quarantine; the rebuild and restatement need the owning teams. Tier-1 revenue exposure makes the finance check necessary.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hand-over to team-finance-analytics and team-marketing-analytics to re-publish after re-run"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: country_not_null\n    type: null_rate\n    column: country\n    max: 0.0\n    severity: sev2\n    block_publish: true\n  - name: country_null_rate_drift\n    type: learned\n    column: country\n    metric: null_rate\n    z_threshold: 3\n    block_publish: true\n",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The declared check already allowed 0.0% but did not block publish, so the break reached the marts. Making the check blocking stops the next recurrence before it propagates.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Tighten country null check on staging.orders_enriched"
+         },
+         {
+          "artifact": "alert:\n  name: orders_enriched_release_regression\n  trigger: any run of build_orders_enriched with a new version, or country null_rate > 0 on staging.orders_enriched\n  route: team-data-platform on-call\n  require: post-release comparison of output null rates against the previous version before the batch publishes\n",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "A version change should be gated by a comparison against the previous version so a regression like this is caught on the first batch, not after publish.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Alert on job version changes and output null-rate jumps"
+         }
+        ],
+        "summary": "Contain the bad batch by flagging staging.orders_enriched b0031 and holding the downstream marts that read it, then roll back the build_orders_enriched job to v1.0.2 and re-run b0031. Prevent recurrence with a tightened null check on country and a release gate on the job version."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a27917-ff17-71dd-a8bf-0bad93e9c6c8-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JDYeN8jS7iH3ZpjkNs",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 2971,
+       "output_tokens": 1766,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "quarantine:\n  dataset: staging.orders_enriched\n  batch_id: b0031\n  status: quarantined\n  reason: country null_rate 14.8% (job build_orders_enriched v1.1.0)\nhold_consumers:\n  - mart.customer_segments (batch b0031 must not be published)\n  - mart.daily_revenue (batch b0031 must not be published; tier-1 finance consumers notified)\n",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops the null-country rows from reaching the tier-1 revenue mart and the segments mart while the cause is fixed. No data is changed, so it is reversible.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Flag batch b0031 as quarantined and hold downstream marts"
+         },
+         {
+          "artifact": "Owner: team-data-platform. Pause scheduled runs of build_orders_enriched v1.1.0 until the defect is fixed. Confirm with the release owner whether any batch after b0031 has run on v1.1.0 and quarantine it the same way.",
+          "kind": "escalation",
+          "phase": "containment",
+          "rationale": "The defect is in the job and will repeat on every new batch while v1.1.0 is active.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Pause further runs of build_orders_enriched v1.1.0"
+         },
+         {
+          "artifact": "job: build_orders_enriched\nfrom_version: 1.1.0\nto_version: 1.0.2\nactions:\n  - deploy v1.0.2 (last version with 0% null country in b0024-b0030)\n  - re-run batch b0031 from raw.orders (566 rows) and raw.payments (553 rows)\n  - diff v1.1.0 vs v1.0.2 country mapping/join logic and record the defect before re-release\nverify:\n  - staging.orders_enriched b0031 country null_rate == 0\n  - row count for b0031 is in the normal range (about 550-620)",
+          "kind": "config",
+          "phase": "correction",
+          "rationale": "Reverting to the known-good version restores clean country values. Fixing the defect in v1.1.0 before re-release addresses the root cause, not just the symptom.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Roll back build_orders_enriched to v1.0.2 and re-run batch b0031"
+         },
+         {
+          "artifact": "team-data-platform: after the re-run of b0031 passes verification, release the hold on mart.daily_revenue and mart.customer_segments and rebuild batch b0031 in both marts from the corrected staging rows.\nteam-finance-analytics: check whether any b0031 daily_revenue figures by country were already read or reported with null country, and restate if so.\nteam-marketing-analytics: rebuild the b0031 customer segments once staging is corrected.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The marts hold b0031 only through the quarantine; the rebuild and restatement need the owning teams. Tier-1 revenue exposure makes the finance check necessary.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Hand-over to team-finance-analytics and team-marketing-analytics to re-publish after re-run"
+         },
+         {
+          "artifact": "dataset: staging.orders_enriched\nchecks:\n  - name: country_not_null\n    type: null_rate\n    column: country\n    max: 0.0\n    severity: sev2\n    block_publish: true\n  - name: country_null_rate_drift\n    type: learned\n    column: country\n    metric: null_rate\n    z_threshold: 3\n    block_publish: true\n",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The declared check already allowed 0.0% but did not block publish, so the break reached the marts. Making the check blocking stops the next recurrence before it propagates.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Tighten country null check on staging.orders_enriched"
+         },
+         {
+          "artifact": "alert:\n  name: orders_enriched_release_regression\n  trigger: any run of build_orders_enriched with a new version, or country null_rate > 0 on staging.orders_enriched\n  route: team-data-platform on-call\n  require: post-release comparison of output null rates against the previous version before the batch publishes\n",
+          "kind": "alert",
+          "phase": "prevention",
+          "rationale": "A version change should be gated by a comparison against the previous version so a regression like this is caught on the first batch, not after publish.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "staging.orders_enriched",
+          "title": "Alert on job version changes and output null-rate jumps"
+         }
+        ],
+        "summary": "Contain the bad batch by flagging staging.orders_enriched b0031 and holding the downstream marts that read it, then roll back the build_orders_enriched job to v1.0.2 and re-run b0031. Prevent recurrence with a tightened null check on country and a release gate on the job version."
+       },
+       "id": "toolu_01AWYuz7jbDke3JAKeJPXjLi",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 2971,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1766,
+      "total_tokens": 4737
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}

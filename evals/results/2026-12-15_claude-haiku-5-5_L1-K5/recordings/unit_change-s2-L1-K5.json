@@ -1,0 +1,1120 @@
+{
+ "commit": "c2c0c84",
+ "incidents": {
+  "inc:b0032:raw.payments": [
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01UBtdnwo6KjHThCpJDHrNZC",
+       "input": {
+        "run_id": "d3833b76-0942-4bf7-85c8-9270a24ce95b"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01DCJtuGcyUtsdZqeycPT2fe",
+       "input": {
+        "dataset": "raw.payments"
+       },
+       "name": "get_upstream_profile",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791a-b13e-7373-89f2-056264aac32f-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JSaQ9ZvcGaHfJQawXb",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4592,
+       "output_tokens": 121,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "d3833b76-0942-4bf7-85c8-9270a24ce95b"
+       },
+       "id": "toolu_01UBtdnwo6KjHThCpJDHrNZC",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01DCJtuGcyUtsdZqeycPT2fe",
+       "name": "get_upstream_profile",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4592,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 121,
+      "total_tokens": 4713
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01MpvR9m2FGp5DwDLQEZEN82",
+       "input": {
+        "batches": 3,
+        "column": "amount",
+        "dataset": "raw.payments"
+       },
+       "name": "get_profile_history",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01XZLTCu2eMaxdbwoLsD8RQj",
+       "input": {
+        "run_a": "d3833b76-0942-4bf7-85c8-9270a24ce95b",
+        "run_b": "d3833b76-0942-4bf7-85c8-9270a24ce95b"
+       },
+       "name": "compare_schemas",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791a-b602-706b-8bbb-27caacd7b144-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JSfJaLx1SXidse1hrB",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4915,
+       "output_tokens": 212,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "batches": 3,
+        "column": "amount",
+        "dataset": "raw.payments"
+       },
+       "id": "toolu_01MpvR9m2FGp5DwDLQEZEN82",
+       "name": "get_profile_history",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_a": "d3833b76-0942-4bf7-85c8-9270a24ce95b",
+        "run_b": "d3833b76-0942-4bf7-85c8-9270a24ce95b"
+       },
+       "id": "toolu_01XZLTCu2eMaxdbwoLsD8RQj",
+       "name": "compare_schemas",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4915,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 212,
+      "total_tokens": 5127
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01QMT5E76a9ipudtZexqmwkj",
+       "input": {
+        "run_id": "7c161af4-36a4-4d4f-a561-2bd5b646ce6a"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      },
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01HhqGa4MZN3cGAKwsYBfZiV",
+       "input": {
+        "run_id": "1e3c3768-6e86-43ea-b9e2-51340f6470a7"
+       },
+       "name": "get_run_details",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791a-bb21-758f-95be-13bcb64fdfd6-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JSkwA7SEbDMCpkYaAV",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 5396,
+       "output_tokens": 142,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "run_id": "7c161af4-36a4-4d4f-a561-2bd5b646ce6a"
+       },
+       "id": "toolu_01QMT5E76a9ipudtZexqmwkj",
+       "name": "get_run_details",
+       "type": "tool_call"
+      },
+      {
+       "args": {
+        "run_id": "1e3c3768-6e86-43ea-b9e2-51340f6470a7"
+       },
+       "id": "toolu_01HhqGa4MZN3cGAKwsYBfZiV",
+       "name": "get_run_details",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 5396,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 142,
+      "total_tokens": 5538
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01D9GnD3cgbo5TA4bMBRNFDd",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments v1.0.0",
+            "evidence": [
+             "schema_diff:d3833b76..d3833b76",
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "The load_payments schema diff shows no change in input or output, and the run completed normally. The shift appears in the raw layer, which that job writes. The job version did not change, so a deploy-related defect is less likely, though it is not fully excluded because the job's internal logic was not inspected."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:7c161af4-36a4-4d4f-a561-2bd5b646ce6a",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "This is downstream of raw.payments and the anomaly is already present in raw.payments, so the job cannot be the origin. It may amplify the problem (gross_revenue z = +1893) but does not explain the raw values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is 566, in line with prior batches (537 to 597). The shift is in the value distribution, not the volume, so duplicated rows would not produce a 100x shift in the median."
+           },
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is normal and null rate is 0.0, so no partial loss of delivery is indicated."
+           }
+          ],
+          "statement": "The origin is raw.payments, where the 'amount' column in batch b0032 arrived with a changed scale or meaning at the source (src.payments_api). The p50 jumped from about 60 to 5799 in one batch while the row count stayed normal, and the maximum (85607) exceeds the declared range [0, 10000]. This looks like the producer switching units (for example cents instead of currency units, which would be a factor of about 100) or a type/format change. The downstream symptoms in staging.orders_enriched, mart.daily_revenue and mart.customer_segments all trace back to this column.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "lineage:raw.payments"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.35,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "reason": "The schema diff for load_payments shows no change, but that diff only covers the pipeline job and not the source schema, so a source-side schema change cannot be excluded from this evidence."
+           }
+          ],
+          "statement": "Alternatively, the producer kept the same schema but changed the meaning of 'amount' (for example minor units or a different currency), which would produce the same shift without a schema change.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "profile_history:raw.payments:amount"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.payments_api change the amount field's type, unit, or currency in batch b0032? The source was not profiled for this batch, so this is the key gap.\",\"Are the high-value rows concentrated in specific payment methods, merchants, or currencies? That would point to a partial change or a different unit.\",\"Did any change event exist for src.payments_api around 2026-03-03 09:00? Integration level L1 has none, so this cannot be checked from the given evidence.\",\"Was the load_payments job logic (for example a cents-to-units conversion) modified without a version bump?\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791a-c09c-72ad-81ac-66498722d3d3-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JSrwKAt1yj6YoD8F8U",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 4827,
+       "output_tokens": 1324,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments v1.0.0",
+            "evidence": [
+             "schema_diff:d3833b76..d3833b76",
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "The load_payments schema diff shows no change in input or output, and the run completed normally. The shift appears in the raw layer, which that job writes. The job version did not change, so a deploy-related defect is less likely, though it is not fully excluded because the job's internal logic was not inspected."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:7c161af4-36a4-4d4f-a561-2bd5b646ce6a",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "This is downstream of raw.payments and the anomaly is already present in raw.payments, so the job cannot be the origin. It may amplify the problem (gross_revenue z = +1893) but does not explain the raw values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is 566, in line with prior batches (537 to 597). The shift is in the value distribution, not the volume, so duplicated rows would not produce a 100x shift in the median."
+           },
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is normal and null rate is 0.0, so no partial loss of delivery is indicated."
+           }
+          ],
+          "statement": "The origin is raw.payments, where the 'amount' column in batch b0032 arrived with a changed scale or meaning at the source (src.payments_api). The p50 jumped from about 60 to 5799 in one batch while the row count stayed normal, and the maximum (85607) exceeds the declared range [0, 10000]. This looks like the producer switching units (for example cents instead of currency units, which would be a factor of about 100) or a type/format change. The downstream symptoms in staging.orders_enriched, mart.daily_revenue and mart.customer_segments all trace back to this column.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "lineage:raw.payments"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.35,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "reason": "The schema diff for load_payments shows no change, but that diff only covers the pipeline job and not the source schema, so a source-side schema change cannot be excluded from this evidence."
+           }
+          ],
+          "statement": "Alternatively, the producer kept the same schema but changed the meaning of 'amount' (for example minor units or a different currency), which would produce the same shift without a schema change.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "profile_history:raw.payments:amount"
+          ]
+         }
+        ],
+        "open_questions": "[\"Did src.payments_api change the amount field's type, unit, or currency in batch b0032? The source was not profiled for this batch, so this is the key gap.\",\"Are the high-value rows concentrated in specific payment methods, merchants, or currencies? That would point to a partial change or a different unit.\",\"Did any change event exist for src.payments_api around 2026-03-03 09:00? Integration level L1 has none, so this cannot be checked from the given evidence.\",\"Was the load_payments job logic (for example a cents-to-units conversion) modified without a version bump?\"]}]"
+       },
+       "id": "toolu_01D9GnD3cgbo5TA4bMBRNFDd",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 4827,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1324,
+      "total_tokens": 6151
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01DjHaVMHEod8bwWZinYad4f",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments v1.0.0",
+            "evidence": [
+             "schema_diff:d3833b76..d3833b76",
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "The load_payments schema diff shows no change in input or output, and the run completed normally. The job version did not change. The internal logic was not inspected, so a defect cannot be fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:7c161af4-36a4-4d4f-a561-2bd5b646ce6a",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "This job is downstream of raw.payments, and the anomaly is already in raw.payments, so it cannot be the origin. It may amplify the problem but does not explain the raw values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is 566, within the normal range of prior batches (537 to 597). The change is in the value distribution, and duplicated rows would not shift the median about 100x."
+           },
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is normal and null rate is 0.0, so there is no sign of lost or missing delivery."
+           }
+          ],
+          "statement": "The origin is raw.payments, where the 'amount' values in batch b0032 changed scale or meaning. The p50 jumped from about 60 to 5799 in a single batch while row count and null rate stayed normal, and the maximum (85607) exceeds the declared range [0, 10000]. The most likely mechanism is an unannounced change at the source (src.payments_api) such as a unit change (for example cents rather than currency units, roughly a 100x factor) or a type/format change in amount. Downstream symptoms in staging.orders_enriched, mart.daily_revenue and mart.customer_segments all trace back to this column. Confidence is moderate because the source was not profiled and no change events are available.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "lineage:raw.payments",
+           "upstream_profile:raw.payments@b0032 (src.payments_api not profiled for batch b0032)"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.35,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "reason": "The load_payments schema diff shows no change, but that diff covers only the pipeline job and not the source schema, so a source-side schema change cannot be excluded from this evidence. This is why the two hypotheses are weighted similarly."
+           }
+          ],
+          "statement": "The source may have kept the same schema but changed what 'amount' means (for example minor units or a different currency). This would produce the same magnitude shift without any schema change, and is the main alternative to the schema-change hypothesis.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "profile_history:raw.payments:amount"
+          ]
+         }
+        ],
+        "open_questions": "[\"No further information is available. The source payments API was not profiled for batch b0032, so it is still unknown whether the producer changed the amount field's type, unit, or currency.\", \"The distinction between a schema change and a semantic change (unit or currency) cannot be resolved from the evidence. Source-side profiles or documentation for b0032 would settle it.\", \"Whether the load_payments job logic changed without a version bump was not verified, and no change events are available at this integration level.\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791a-d981-7391-b876-bf8bbc8d2d7f-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JTLGco71omFJ8UB5JU",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 6269,
+       "output_tokens": 1379,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments v1.0.0",
+            "evidence": [
+             "schema_diff:d3833b76..d3833b76",
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "The load_payments schema diff shows no change in input or output, and the run completed normally. The job version did not change. The internal logic was not inspected, so a defect cannot be fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:7c161af4-36a4-4d4f-a561-2bd5b646ce6a",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "This job is downstream of raw.payments, and the anomaly is already in raw.payments, so it cannot be the origin. It may amplify the problem but does not explain the raw values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is 566, within the normal range of prior batches (537 to 597). The change is in the value distribution, and duplicated rows would not shift the median about 100x."
+           },
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is normal and null rate is 0.0, so there is no sign of lost or missing delivery."
+           }
+          ],
+          "statement": "The origin is raw.payments, where the 'amount' values in batch b0032 changed scale or meaning. The p50 jumped from about 60 to 5799 in a single batch while row count and null rate stayed normal, and the maximum (85607) exceeds the declared range [0, 10000]. The most likely mechanism is an unannounced change at the source (src.payments_api) such as a unit change (for example cents rather than currency units, roughly a 100x factor) or a type/format change in amount. Downstream symptoms in staging.orders_enriched, mart.daily_revenue and mart.customer_segments all trace back to this column. Confidence is moderate because the source was not profiled and no change events are available.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "lineage:raw.payments",
+           "upstream_profile:raw.payments@b0032 (src.payments_api not profiled for batch b0032)"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.35,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "reason": "The load_payments schema diff shows no change, but that diff covers only the pipeline job and not the source schema, so a source-side schema change cannot be excluded from this evidence. This is why the two hypotheses are weighted similarly."
+           }
+          ],
+          "statement": "The source may have kept the same schema but changed what 'amount' means (for example minor units or a different currency). This would produce the same magnitude shift without any schema change, and is the main alternative to the schema-change hypothesis.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "profile_history:raw.payments:amount"
+          ]
+         }
+        ],
+        "open_questions": "[\"No further information is available. The source payments API was not profiled for batch b0032, so it is still unknown whether the producer changed the amount field's type, unit, or currency.\", \"The distinction between a schema change and a semantic change (unit or currency) cannot be resolved from the evidence. Source-side profiles or documentation for b0032 would settle it.\", \"Whether the load_payments job logic changed without a version bump was not verified, and no change events are available at this integration level.\"]}]"
+       },
+       "id": "toolu_01DjHaVMHEod8bwWZinYad4f",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 6269,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1379,
+      "total_tokens": 7648
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_0167q7m3yaBaet5KjTACQ7PK",
+       "input": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments v1.0.0",
+            "evidence": [
+             "schema_diff:d3833b76..d3833b76",
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "The load_payments schema diff shows no change in input or output, and the run completed normally. The job version did not change. The internal logic was not inspected, so a defect cannot be fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:7c161af4-36a4-4d4f-a561-2bd5b646ce6a",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "This job is downstream of raw.payments, and the anomaly is already in raw.payments, so it cannot be the origin. It may amplify the problem but does not explain the raw values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is 566, within the normal range of prior batches (537 to 597). The change is in the value distribution, and duplicated rows would not shift the median about 100x."
+           },
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is normal and null rate is 0.0, so there is no sign of lost or missing delivery."
+           }
+          ],
+          "statement": "The origin is raw.payments, where the 'amount' values in batch b0032 changed scale or meaning. The p50 jumped from about 60 to 5799 in a single batch while row count and null rate stayed normal, and the maximum (85607) exceeds the declared range [0, 10000]. The most likely mechanism is an unannounced change at the source (src.payments_api) such as a unit change (for example cents rather than currency units, roughly a 100x factor) or a type/format change in amount. Downstream symptoms in staging.orders_enriched, mart.daily_revenue and mart.customer_segments all trace back to this column. Confidence is moderate because the source was not profiled and no change events are available.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "lineage:raw.payments"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.35,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "reason": "The load_payments schema diff shows no change, but that diff covers only the pipeline job and not the source schema, so a source-side schema change cannot be excluded from this evidence. This is why the two hypotheses are weighted similarly."
+           }
+          ],
+          "statement": "The source may have kept the same schema but changed what 'amount' means (for example minor units or a different currency). This would produce the same magnitude shift without any schema change, and is the main alternative to the schema-change hypothesis.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "profile_history:raw.payments:amount"
+          ]
+         }
+        ],
+        "open_questions": "[\"No further information is available. The source payments API was not profiled for batch b0032, so it is still unknown whether the producer changed the amount field's type, unit, or currency.\", \"The distinction between a schema change and a semantic change (unit or currency) cannot be resolved from the evidence. Source-side profiles or documentation for b0032 would settle it.\", \"Whether the load_payments job logic changed without a version bump was not verified, and no change events are available at this integration level.\"]}]"
+       },
+       "name": "submit_diagnosis",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791a-efde-73c0-b585-e866c81ec885-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JTkg4DvbxVprAxSf5q",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 7770,
+       "output_tokens": 1342,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "hypotheses": [
+         {
+          "cause": "upstream_schema_change",
+          "confidence": 0.5,
+          "ruled_out": [
+           {
+            "alternative": "transformation_bug in load_payments v1.0.0",
+            "evidence": [
+             "schema_diff:d3833b76..d3833b76",
+             "run:d3833b76-0942-4bf7-85c8-9270a24ce95b"
+            ],
+            "reason": "The load_payments schema diff shows no change in input or output, and the run completed normally. The job version did not change. The internal logic was not inspected, so a defect cannot be fully excluded."
+           },
+           {
+            "alternative": "transformation_bug in build_daily_revenue v1.1.0",
+            "evidence": [
+             "run:7c161af4-36a4-4d4f-a561-2bd5b646ce6a",
+             "finding:mart.daily_revenue/b0032/outlier/gross_revenue/learned/mean"
+            ],
+            "reason": "This job is downstream of raw.payments, and the anomaly is already in raw.payments, so it cannot be the origin. It may amplify the problem but does not explain the raw values."
+           },
+           {
+            "alternative": "duplicate_load",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is 566, within the normal range of prior batches (537 to 597). The change is in the value distribution, and duplicated rows would not shift the median about 100x."
+           },
+           {
+            "alternative": "upstream_outage",
+            "evidence": [
+             "profile_history:raw.payments:amount"
+            ],
+            "reason": "Row count is normal and null rate is 0.0, so there is no sign of lost or missing delivery."
+           }
+          ],
+          "statement": "The origin is raw.payments, where the 'amount' values in batch b0032 changed scale or meaning. The p50 jumped from about 60 to 5799 in a single batch while row count and null rate stayed normal, and the maximum (85607) exceeds the declared range [0, 10000]. The most likely mechanism is an unannounced change at the source (src.payments_api) such as a unit change (for example cents rather than currency units, roughly a 100x factor) or a type/format change in amount. Downstream symptoms in staging.orders_enriched, mart.daily_revenue and mart.customer_segments all trace back to this column. Confidence is moderate because the source was not profiled and no change events are available.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "finding:raw.payments/b0032/range/amount/declared/maximum",
+           "profile_history:raw.payments:amount",
+           "finding:staging.orders_enriched/b0032/outlier/paid_amount/learned/p50",
+           "lineage:raw.payments"
+          ]
+         },
+         {
+          "cause": "semantic_change",
+          "confidence": 0.35,
+          "ruled_out": [
+           {
+            "alternative": "upstream_schema_change",
+            "reason": "The load_payments schema diff shows no change, but that diff covers only the pipeline job and not the source schema, so a source-side schema change cannot be excluded from this evidence. This is why the two hypotheses are weighted similarly."
+           }
+          ],
+          "statement": "The source may have kept the same schema but changed what 'amount' means (for example minor units or a different currency). This would produce the same magnitude shift without any schema change, and is the main alternative to the schema-change hypothesis.",
+          "supporting_evidence": [
+           "finding:raw.payments/b0032/outlier/amount/learned/p50",
+           "profile_history:raw.payments:amount"
+          ]
+         }
+        ],
+        "open_questions": "[\"No further information is available. The source payments API was not profiled for batch b0032, so it is still unknown whether the producer changed the amount field's type, unit, or currency.\", \"The distinction between a schema change and a semantic change (unit or currency) cannot be resolved from the evidence. Source-side profiles or documentation for b0032 would settle it.\", \"Whether the load_payments job logic changed without a version bump was not verified, and no change events are available at this integration level.\"]}]"
+       },
+       "id": "toolu_0167q7m3yaBaet5KjTACQ7PK",
+       "name": "submit_diagnosis",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 7770,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1342,
+      "total_tokens": 9112
+     }
+    },
+    "type": "ai"
+   },
+   {
+    "data": {
+     "additional_kwargs": {},
+     "content": [
+      {
+       "caller": {
+        "type": "direct"
+       },
+       "id": "toolu_01WKsopEfYwLnGSQE5xU33xF",
+       "input": {
+        "actions": [
+         {
+          "artifact": "alert:\n  name: quarantine_b0032_payments\n  scope: [raw.payments, staging.orders_enriched, mart.daily_revenue, mart.customer_segments]\n  filter: batch_id = 'b0032'\n  severity: sev1\n  action: hold consumers; do not publish b0032-derived rows to dashboards or finance reports until cleared\n  notify: [team-data-platform, team-finance-analytics, team-marketing-analytics]",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops tier-1 finance reporting from consuming the ~100x inflated gross_revenue while the root cause is confirmed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0032 as quarantined across the lineage"
+         },
+         {
+          "artifact": "schedule:\n  job: build_daily_revenue\n  version: v1.1.0\n  action: pause\n  resume_when: b0032 is corrected or excluded and the amount source is confirmed\n  note: keep v1.0.1 as the active version if a rebuild is needed",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Prevents further propagation of inflated revenue into mart.daily_revenue and mart.customer_segments while the source issue is open.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Pause the scheduled build_daily_revenue v1.1.0 run for new batches"
+         },
+         {
+          "artifact": "To team-data-platform and the src.payments_api owner: batch b0032 of payments has amount p50 5799 vs baseline ~60, max 85607 (declared range [0,10000]), with row count and nulls normal. Please (1) check whether the API changed amount to minor units (cents) or changed format/type in the release around 2026-03-03 09:00; (2) confirm the correct conversion factor for b0032 only; (3) if confirmed, reissue or re-extract b0032 from the source, or approve a scoped rescale of raw.payments.amount for batch_id='b0032'. Do not rescale until the factor is confirmed. Report back on whether b0031 and earlier are unaffected.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The origin is outside the data platform and the diagnosis is only moderately confident; the owner must confirm the unit change before any values are corrected.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Confirm the amount change at src.payments_api and decide the correction"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100 WHERE batch_id = 'b0032' AND amount > 10000",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Conditional on owner confirmation that b0032 is in cents; the filter limits the update to the out-of-range rows of the affected batch. Downstream batches must then be rebuilt from raw.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Rescale b0032 amounts in raw.payments after confirmation (do not run until the factor is confirmed)"
+         },
+         {
+          "artifact": "check:\n  dataset: raw.payments\n  column: amount\n  name: amount_median_drift\n  type: learned_or_fixed\n  rule: p50 of amount per batch within 0.5x to 2x of trailing 10-batch median\n  also: max(amount) <= 10000 enforced as a blocking check (not warning)\n  on_fail: block publication of batch to staging and marts, page team-data-platform",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing range check flagged the outlier but did not block publication; a median-drift check would have caught a 100x shift on the first batch.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Add a distribution check on raw.payments.amount per batch"
+         },
+         {
+          "artifact": "Ask src.payments_api owners to add a contract: any change to units, currency scale, or type of amount must be announced at least one release in advance to team-data-platform, with a schema/unit version field in the payload. Ask team-data-platform to add a contract test for amount unit on the ingest side.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The root cause is an unannounced source change; a contract prevents silent recurrence.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Require source change notification from payments API"
+         }
+        ],
+        "summary": "Quarantine batch b0032 in raw.payments and its downstream copies (staging.orders_enriched, mart.daily_revenue, mart.customer_segments) so consumers stop reading inflated amounts, then escalate to team-data-platform and src.payments_api owners to confirm the unit/format change before any value correction. Values are not rescaled automatically because the diagnosis is only 50% confident and the true unit change is unverified."
+       },
+       "name": "submit_plan",
+       "toolset_name": null,
+       "type": "tool_use"
+      }
+     ],
+     "id": "lc_run--01a2791b-0214-778c-8ecd-394753fdd514-0",
+     "invalid_tool_calls": [],
+     "name": null,
+     "response_metadata": {
+      "container": null,
+      "diagnostics": null,
+      "finish_reason": "tool_use",
+      "finish_state": "complete",
+      "id": "msg_011Ci3JU6ZPdCTGuPwMMZ2Gk",
+      "model": "claude-haiku-5-5",
+      "model_name": "claude-haiku-5-5",
+      "model_provider": "anthropic",
+      "normalized_finish_reason": "tool_call",
+      "stop_details": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+       "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "cache_creation_input_tokens": 0,
+       "cache_read_input_tokens": 0,
+       "inference_geo": "global",
+       "input_tokens": 3110,
+       "output_tokens": 1711,
+       "output_tokens_details": {
+        "thinking_tokens": 0
+       },
+       "server_tool_use": null,
+       "service_tier": "standard",
+       "speed": "standard"
+      }
+     },
+     "tool_calls": [
+      {
+       "args": {
+        "actions": [
+         {
+          "artifact": "alert:\n  name: quarantine_b0032_payments\n  scope: [raw.payments, staging.orders_enriched, mart.daily_revenue, mart.customer_segments]\n  filter: batch_id = 'b0032'\n  severity: sev1\n  action: hold consumers; do not publish b0032-derived rows to dashboards or finance reports until cleared\n  notify: [team-data-platform, team-finance-analytics, team-marketing-analytics]",
+          "kind": "alert",
+          "phase": "containment",
+          "rationale": "Stops tier-1 finance reporting from consuming the ~100x inflated gross_revenue while the root cause is confirmed.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Flag batch b0032 as quarantined across the lineage"
+         },
+         {
+          "artifact": "schedule:\n  job: build_daily_revenue\n  version: v1.1.0\n  action: pause\n  resume_when: b0032 is corrected or excluded and the amount source is confirmed\n  note: keep v1.0.1 as the active version if a rebuild is needed",
+          "kind": "config",
+          "phase": "containment",
+          "rationale": "Prevents further propagation of inflated revenue into mart.daily_revenue and mart.customer_segments while the source issue is open.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "mart.daily_revenue",
+          "title": "Pause the scheduled build_daily_revenue v1.1.0 run for new batches"
+         },
+         {
+          "artifact": "To team-data-platform and the src.payments_api owner: batch b0032 of payments has amount p50 5799 vs baseline ~60, max 85607 (declared range [0,10000]), with row count and nulls normal. Please (1) check whether the API changed amount to minor units (cents) or changed format/type in the release around 2026-03-03 09:00; (2) confirm the correct conversion factor for b0032 only; (3) if confirmed, reissue or re-extract b0032 from the source, or approve a scoped rescale of raw.payments.amount for batch_id='b0032'. Do not rescale until the factor is confirmed. Report back on whether b0031 and earlier are unaffected.",
+          "kind": "escalation",
+          "phase": "correction",
+          "rationale": "The origin is outside the data platform and the diagnosis is only moderately confident; the owner must confirm the unit change before any values are corrected.",
+          "reversible": true,
+          "risk": "medium",
+          "target_dataset": "raw.payments",
+          "title": "Confirm the amount change at src.payments_api and decide the correction"
+         },
+         {
+          "artifact": "UPDATE raw.payments SET amount = amount / 100 WHERE batch_id = 'b0032' AND amount > 10000",
+          "kind": "backfill",
+          "phase": "correction",
+          "rationale": "Conditional on owner confirmation that b0032 is in cents; the filter limits the update to the out-of-range rows of the affected batch. Downstream batches must then be rebuilt from raw.",
+          "reversible": true,
+          "risk": "high",
+          "target_dataset": "raw.payments",
+          "title": "Rescale b0032 amounts in raw.payments after confirmation (do not run until the factor is confirmed)"
+         },
+         {
+          "artifact": "check:\n  dataset: raw.payments\n  column: amount\n  name: amount_median_drift\n  type: learned_or_fixed\n  rule: p50 of amount per batch within 0.5x to 2x of trailing 10-batch median\n  also: max(amount) <= 10000 enforced as a blocking check (not warning)\n  on_fail: block publication of batch to staging and marts, page team-data-platform",
+          "kind": "check",
+          "phase": "prevention",
+          "rationale": "The existing range check flagged the outlier but did not block publication; a median-drift check would have caught a 100x shift on the first batch.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Add a distribution check on raw.payments.amount per batch"
+         },
+         {
+          "artifact": "Ask src.payments_api owners to add a contract: any change to units, currency scale, or type of amount must be announced at least one release in advance to team-data-platform, with a schema/unit version field in the payload. Ask team-data-platform to add a contract test for amount unit on the ingest side.",
+          "kind": "escalation",
+          "phase": "prevention",
+          "rationale": "The root cause is an unannounced source change; a contract prevents silent recurrence.",
+          "reversible": true,
+          "risk": "low",
+          "target_dataset": "raw.payments",
+          "title": "Require source change notification from payments API"
+         }
+        ],
+        "summary": "Quarantine batch b0032 in raw.payments and its downstream copies (staging.orders_enriched, mart.daily_revenue, mart.customer_segments) so consumers stop reading inflated amounts, then escalate to team-data-platform and src.payments_api owners to confirm the unit/format change before any value correction. Values are not rescaled automatically because the diagnosis is only 50% confident and the true unit change is unverified."
+       },
+       "id": "toolu_01WKsopEfYwLnGSQE5xU33xF",
+       "name": "submit_plan",
+       "type": "tool_call"
+      }
+     ],
+     "type": "ai",
+     "usage_metadata": {
+      "input_token_details": {
+       "cache_creation": 0,
+       "cache_read": 0,
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "input_tokens": 3110,
+      "output_token_details": {
+       "reasoning": 0
+      },
+      "output_tokens": 1711,
+      "total_tokens": 4821
+     }
+    },
+    "type": "ai"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-12-15"
+}
