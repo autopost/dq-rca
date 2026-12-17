@@ -1,0 +1,53 @@
+<!-- Source of social-preview.png (README banner and GitHub social preview). Render at 1280x640:
+     chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1280,640 \
+       --screenshot=social-preview.png file://$PWD/social-preview.html -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at 85% 15%, #2e1065 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, #0c4a6e 0%, transparent 50%), #0b1120;
+    color: #e2e8f0; padding: 64px 72px; position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .grid { position: absolute; inset: 0; opacity: .07;
+    background-image: linear-gradient(#94a3b8 1px, transparent 1px), linear-gradient(90deg, #94a3b8 1px, transparent 1px);
+    background-size: 40px 40px; }
+  .eyebrow { position: absolute; top: 64px; left: 72px; font: 600 20px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #38bdf8; letter-spacing: .12em; }
+  h1 { font-size: 112px; font-weight: 800; letter-spacing: -.03em; margin-top: 18px; color: #f8fafc; }
+  h1 span { color: #a78bfa; }
+  .sub { font-size: 34px; font-weight: 500; color: #cbd5e1; margin-top: 8px; max-width: 1140px; line-height: 1.25; }
+  .flow { display: flex; align-items: center; gap: 6px; margin-top: 64px; justify-content: space-between; }
+  .n { padding: 26px 14px; border-radius: 14px; font-size: 24px; font-weight: 600; line-height: 1.2;
+       background: #1e293b; border: 2px solid #475569; color: #e2e8f0; white-space: nowrap; }
+  .n small { display: block; font-size: 15px; font-weight: 500; color: #94a3b8; margin-top: 6px; }
+  .agent { background: #2e1065; border-color: #8b5cf6; }
+  .agent small { color: #c4b5fd; }
+  .check { background: #052e1c; border-color: #10b981; }
+  .check small { color: #6ee7b7; }
+  .human { background: #0c4a6e; border-color: #38bdf8; }
+  .human small { color: #7dd3fc; }
+  .a { color: #64748b; font-size: 20px; }
+  .stats { position: absolute; left: 72px; right: 72px; bottom: 56px; display: flex; gap: 56px; white-space: nowrap; align-items: baseline;
+           font-size: 22px; color: #94a3b8; }
+  .stats b { color: #f8fafc; font-size: 30px; margin-right: 8px; }
+  .stack { position: absolute; top: 64px; right: 72px; font: 500 18px/20px ui-monospace, "SF Mono", Menlo, monospace; color: #64748b; }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="stack">LangGraph · Postgres · any LLM</div>
+  <div class="eyebrow">AGENTIC ROOT-CAUSE ANALYSIS</div>
+  <h1>DQ<span>-</span>RCA</h1>
+  <div class="sub">From a data-quality alert to a grounded diagnosis and a checked fix</div>
+  <div class="flow">
+    <div class="n">Detection<small>no LLM</small></div><div class="a">→</div>
+    <div class="n agent">Agent 1<small>Root-cause diagnoser</small></div><div class="a">→</div>
+    <div class="n check">Grounding<small>cited evidence exists</small></div><div class="a">→</div>
+    <div class="n agent">Agent 2<small>Remediation proposer</small></div><div class="a">→</div>
+    <div class="n check">SQL check<small>policy + EXPLAIN</small></div><div class="a">→</div>
+    <div class="n human">Human<small>approves</small></div>
+  </div>
+</body></html>

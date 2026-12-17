@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/social-preview.png" alt="DQ-RCA: from a data-quality alert to a grounded diagnosis and a checked fix" width="100%"></p>
+
 # DQ-RCA — Root-Cause Analysis for Data-Quality Incidents
 
 [![CI](https://github.com/autopost/dq-rca/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/autopost/dq-rca/actions/workflows/ci.yml)
